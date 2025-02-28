@@ -1,0 +1,28 @@
+header {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+}
+
+#logo {
+  position: absolute;
+  left: 0px;
+}
+
+#header-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  width: 150px;
+  margin-left: calc(50vw - 75px);
+}
+
+footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: absolute;
+  bottom: 0px;
+  width: 100%;
+}
