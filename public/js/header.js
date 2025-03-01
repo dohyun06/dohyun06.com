@@ -1,15 +1,13 @@
-const socket = io();
-
 const info = document.querySelector('#info');
 const project = document.querySelector('#project');
-const plan = document.querySelector('#play');
+const plan = document.querySelector('#plan');
 
 info.addEventListener('click', () => {
-  socket.emit('move', '/info');
+  window.location.href = '/info';
 });
 project.addEventListener('click', () => {
-  socket.emit('move', '/project');
+  window.location.href = '/project';
 });
 plan.addEventListener('click', () => {
-  socket.emit('move', '/plan');
+  window.location.href = '/plan';
 });
