@@ -22,6 +22,10 @@ header {
   margin-left: calc(50vw - 75px);
 }
 
+main {
+  padding-top: 100px;
+}
+
 footer {
   display: flex;
   flex-direction: column;

@@ -37,6 +37,7 @@ socket.on('loadPlan', (goals) => {
 
 socket.emit('timetable');
 socket.on('loadTimetable', (subjects) => {
+  console.log(subjects);
   const colors = ['#f3b0c3', '#ffccb6', '#ffffb5', '#cbaacb', '#abdee6', '#ff968a', '#eceae4', '#97c1a9', '#fee1e8'];
   let map = new Map();
   let cols = document.querySelectorAll('td');

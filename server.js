@@ -6,8 +6,6 @@ import express from 'express';
 import dotenv from 'dotenv';
 import prisma from './db/prisma.js';
 import { Builder, Browser, By, Key, until } from 'selenium-webdriver';
-import chrome from 'selenium-webdriver/chrome.js';
-import { exec } from 'child_process';
 
 dotenv.config();
 
@@ -60,13 +58,6 @@ wss.on('connection', (socket) => {
 
   socket.on('timetable', async () => {
     let subjects = [];
-
-    // exec(
-    //   `"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" --remote-debugging-port=9222 --user-data-dir="C:\\chromeCookie"`
-    // );
-    // const option = new chrome.Options();
-    // option.options_['debuggerAddress'] = '127.0.0.1:9222';
-    // const driver = await new Builder().forBrowser('chorme').setChromeOptions(option).build();
 
     const driver = await new Builder().forBrowser(Browser.CHROME).build();
 
