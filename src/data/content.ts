@@ -1,0 +1,273 @@
+import type { L } from "../i18n";
+
+export type Org = "Infoteam" | "AunionAI" | "Personal";
+
+export interface Project {
+  icon: string;
+  title: string;
+  org: Org;
+  description: L;
+  tags: string[];
+  note: L;
+}
+
+export const projects: Project[] = [
+  {
+    icon: "🔐",
+    title: "Infoteam Account",
+    org: "Infoteam",
+    description: {
+      en: "A centralized identity provider (SSO) for GIST students — one login for every campus service. Full OAuth 2.1 + OpenID Connect with PKCE, refresh & client-credentials flows, WebAuthn passkeys, and phone verification.",
+      ko: "GIST 학생을 위한 통합 인증(SSO) 서버 — 하나의 로그인으로 모든 교내 서비스를 이용합니다. PKCE·리프레시·클라이언트 자격증명 플로우를 포함한 OAuth 2.1 + OpenID Connect, WebAuthn 패스키, 휴대폰 인증까지 구현했습니다.",
+    },
+    tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun"],
+    note: { en: "OAuth 2.1 · OIDC · Passkeys", ko: "OAuth 2.1 · OIDC · 패스키" },
+  },
+  {
+    icon: "📢",
+    title: "Ziggle",
+    org: "Infoteam",
+    description: {
+      en: "A notice-aggregation platform for the GIST community. A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability.",
+      ko: "GIST 구성원을 위한 공지 통합 플랫폼. 전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다.",
+    },
+    tags: ["NestJS", "Monorepo", "BullMQ", "Prisma", "FCM", "DeepL", "OTel"],
+    note: { en: "Crawler · Queues · Observability", ko: "크롤러 · 큐 · 관측성" },
+  },
+  {
+    icon: "🎵",
+    title: "stemify",
+    org: "Personal",
+    description: {
+      en: "Upload a track (or paste a YouTube link) and split it into per-instrument stems. AI separation runs once at upload; all solo / mute / mix happens client-side via the Web Audio API — no server round-trips. Demucs 6-stem + karaoke-MR worker.",
+      ko: "음원을 올리거나 유튜브 링크를 붙여넣으면 악기별 stem으로 분리합니다. AI 분리는 업로드 시 한 번만 수행하고, 이후 솔로·뮤트·믹스는 모두 브라우저의 Web Audio API로 처리해 서버 재요청이 없습니다. Demucs 6분리 + 노래방 MR 워커.",
+    },
+    tags: ["React 19", "Web Audio", "NestJS", "FastAPI", "Demucs", "Caddy", "Docker"],
+    note: { en: "AI audio · Real-time mixing", ko: "AI 오디오 · 실시간 믹싱" },
+  },
+  {
+    icon: "🏠",
+    title: "House Move-Out",
+    org: "Infoteam",
+    description: {
+      en: "A dormitory move-out inspection system for GIST dorms — students book inspection slots, inspectors manage availability, admins oversee it all. Runs serverless on AWS Lambda with KMS-encrypted secrets, audit logs, and Excel / PDF exports.",
+      ko: "GIST 기숙사 퇴사 점검 시스템 — 학생은 점검 시간을 예약하고, 점검관은 가능 시간을 관리하며, 관리자는 전체를 관장합니다. AWS Lambda 위 서버리스로 동작하며 KMS 암호화 시크릿, 감사 로그, Excel/PDF 내보내기를 지원합니다.",
+    },
+    tags: ["NestJS", "AWS Lambda", "Prisma", "KMS", "k6", "PostgreSQL"],
+    note: { en: "Serverless · Scheduling · k6 load-tested", ko: "서버리스 · 예약 · k6 부하테스트" },
+  },
+  {
+    icon: "🎬",
+    title: "AunionAI Dub",
+    org: "AunionAI",
+    description: {
+      en: "An end-to-end AI auto-dubbing platform: source separation → ASR → translation → TTS → voice conversion → re-mux. 10+ specialized GPU microservices with scene-based parallelism, a Spring Boot backend, payments, and real-time WebSocket progress.",
+      ko: "엔드투엔드 AI 자동 더빙 플랫폼: 음원 분리 → 음성 인식 → 번역 → 음성 합성 → 음성 변환 → 재합성. 장면 단위 병렬 처리를 하는 10개 이상의 GPU 마이크로서비스, Spring Boot 백엔드, 결제, 실시간 WebSocket 진행률을 갖췄습니다.",
+    },
+    tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
+    note: { en: "AI pipeline · Orchestration · Production", ko: "AI 파이프라인 · 오케스트레이션 · 프로덕션" },
+  },
+  {
+    icon: "📰",
+    title: "News",
+    org: "Infoteam",
+    description: {
+      en: "Backend for a student-newspaper publishing platform. Editors create and manage categorized articles behind an editor-role guard, readers browse — with distinct reader vs. editor authorization and presigned S3 image uploads.",
+      ko: "학보사 발행 플랫폼의 백엔드. 에디터 역할 가드 뒤에서 편집자가 카테고리별 기사를 작성·관리하고, 독자는 열람합니다. 독자와 편집자 권한을 분리하고 presigned S3 이미지 업로드를 지원합니다.",
+    },
+    tags: ["NestJS", "Drizzle", "PostgreSQL", "JWT", "AWS S3", "Bun"],
+    note: { en: "Drizzle ORM · Role-based access", ko: "Drizzle ORM · 역할 기반 접근제어" },
+  },
+];
+
+export const orgLabels: Record<Org, L> = {
+  Infoteam: { en: "Infoteam", ko: "인포팀" },
+  AunionAI: { en: "AunionAI", ko: "AunionAI" },
+  Personal: { en: "Personal", ko: "개인" },
+};
+
+export const orgStyles: Record<Org, string> = {
+  Infoteam: "text-[#7aa2f7] border-[#7aa2f7]/30",
+  AunionAI: "text-[#e0af68] border-[#e0af68]/30",
+  Personal: "text-accent border-accent-dim",
+};
+
+export interface SkillGroup {
+  emoji: string;
+  title: L;
+  items: string[];
+}
+
+export const skills: SkillGroup[] = [
+  {
+    emoji: "💬",
+    title: { en: "Languages", ko: "언어" },
+    items: ["C", "C++", "C#", "Java", "TypeScript", "JavaScript", "Python", "HTML", "CSS"],
+  },
+  {
+    emoji: "🎨",
+    title: { en: "Frontend", ko: "프론트엔드" },
+    items: ["React", "React Native", "Expo", "Tailwind CSS", "D3.js", "Vite"],
+  },
+  {
+    emoji: "⚙️",
+    title: { en: "Backend", ko: "백엔드" },
+    items: [
+      "NestJS", "Node.js", "Express", "Spring", "FastAPI", "Socket.io",
+      "Prisma", "Drizzle", "PostgreSQL", "MySQL", "OAuth", "WebAuthn", "JWT", "Flyway",
+    ],
+  },
+  {
+    emoji: "🚀",
+    title: { en: "DevOps", ko: "데브옵스" },
+    items: [
+      "Docker", "Kubernetes", "AWS", "Oracle Cloud", "Vercel",
+      "Redis", "ArgoCD", "GitHub Actions", "Nginx", "Caddy",
+    ],
+  },
+  {
+    emoji: "🧪",
+    title: { en: "ML / Data", ko: "ML / 데이터" },
+    items: ["NumPy", "Pandas", "TensorFlow", "Keras", "Jupyter", "Qiskit"],
+  },
+  {
+    emoji: "🛠️",
+    title: { en: "Tools", ko: "도구" },
+    items: ["Git", "GitHub", "Linear", "Figma", "Postman", "Swagger", "Notion", "PostHog"],
+  },
+];
+
+export interface TimelineItem {
+  date: string;
+  title: L;
+  org: L;
+  dim?: boolean;
+}
+
+export const timeline: TimelineItem[] = [
+  {
+    date: "2025.09 — present",
+    title: { en: "Backend Developer", ko: "백엔드 개발자" },
+    org: { en: "AunionAI — AI auto-dubbing platform", ko: "AunionAI — AI 자동 더빙 플랫폼" },
+  },
+  {
+    date: "2025.08",
+    title: {
+      en: "Honam IS Hackathon — Encouragement Award",
+      ko: "호남 IS 해커톤 — 장려상",
+    },
+    org: {
+      en: "& University Student Startup Idea Competition — Special Award (Shimter)",
+      ko: "& 대학생 창업 아이디어 경진대회 — 특별상 (Shimter)",
+    },
+  },
+  {
+    date: "2025.06 — 2025.07",
+    title: {
+      en: "Quantum Computation Hackathon — 2nd Place (Mentor Award)",
+      ko: "양자컴퓨팅 해커톤 — 2위 (멘토상)",
+    },
+    org: {
+      en: "Problem 3 · 2025 Quantum Computing Hackathon",
+      ko: "Problem 3 · 2025 양자컴퓨팅 해커톤",
+    },
+  },
+  {
+    date: "2025.03 — present",
+    title: { en: "Front / Backend Developer", ko: "프론트 / 백엔드 개발자" },
+    org: { en: "Infoteam — GIST in-house development team", ko: "인포팀 — GIST 교내 개발팀" },
+  },
+  {
+    date: "2025.03 — present",
+    title: { en: "Undergraduate", ko: "학부생" },
+    org: {
+      en: "Gwangju Institute of Science and Technology (GIST)",
+      ko: "광주과학기술원 (GIST)",
+    },
+    dim: true,
+  },
+];
+
+export interface Stat {
+  num: string;
+  label: L;
+}
+
+export const stats: Stat[] = [
+  { num: "103K+", label: { en: "Lines of code written", ko: "작성한 코드 라인" } },
+  { num: "6", label: { en: "Featured projects", ko: "대표 프로젝트" } },
+  { num: "2", label: { en: "Teams — Infoteam & AunionAI", ko: "소속 팀 — 인포팀 & AunionAI" } },
+  { num: "3+", label: { en: "Hackathon awards", ko: "해커톤 수상" } },
+];
+
+/** Static UI strings keyed by section. */
+export const ui = {
+  nav: {
+    about: { en: "About", ko: "소개" },
+    projects: { en: "Projects", ko: "프로젝트" },
+    skills: { en: "Skills", ko: "기술" },
+    experience: { en: "Experience", ko: "경력" },
+    contact: { en: "Contact", ko: "연락처" },
+  },
+  hero: {
+    badge: { en: "Available for collaboration", ko: "협업 가능" },
+    title1: { en: "Hi, I'm Dohyun.", ko: "안녕하세요, 김도현입니다." },
+    title2Pre: { en: "I build ", ko: "확장 가능한 " },
+    title2Accent: { en: "backends", ko: "백엔드" },
+    title2Post: { en: " that scale.", ko: "를 만듭니다." },
+    sub: {
+      en: "GIST undergraduate and FE/BE developer at Infoteam & AunionAI. I design identity providers, notice platforms, and AI audio pipelines — mostly in NestJS, Spring, and Python.",
+      ko: "GIST 학부생이자 Infoteam · AunionAI의 FE/BE 개발자입니다. 인증 서버, 공지 플랫폼, AI 오디오 파이프라인을 주로 NestJS · Spring · Python으로 설계합니다.",
+    },
+    cta: { en: "View Projects →", ko: "프로젝트 보기 →" },
+  },
+  about: {
+    kicker: { en: "01 — About", ko: "01 — 소개" },
+    title: { en: "A developer who ships full systems.", ko: "완성된 시스템을 만드는 개발자." },
+    p1: {
+      en: "I'm an undergraduate at GIST and a full-stack developer working across two teams — Infoteam, GIST's in-house dev group, and AunionAI, where I build production AI systems.",
+      ko: "저는 GIST 학부생이자 두 팀에서 활동하는 풀스택 개발자입니다 — GIST 교내 개발팀 Infoteam, 그리고 프로덕션 AI 시스템을 만드는 AunionAI입니다.",
+    },
+    p2: {
+      en: "My work spans OAuth 2.1 / OpenID Connect identity providers, crawler-driven notice platforms, dormitory logistics on serverless infrastructure, and GPU-heavy AI dubbing & stem-separation pipelines. I care about type-safe contracts, clean queues, and infrastructure that just works.",
+      ko: "제 작업은 OAuth 2.1 / OpenID Connect 인증 서버, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, 그리고 GPU 집약적인 AI 더빙·음원 분리 파이프라인을 아우릅니다. 타입 안전한 계약, 깔끔한 큐, 그리고 문제없이 돌아가는 인프라를 중요하게 생각합니다.",
+    },
+    p3: {
+      en: "I've written 100K+ lines across C/C++, Java, TypeScript, and Python — and I like moving between the browser, the server, and the model.",
+      ko: "C/C++, Java, TypeScript, Python으로 10만 줄 이상을 작성했고, 브라우저·서버·모델 사이를 오가는 일을 좋아합니다.",
+    },
+  },
+  projects: {
+    kicker: { en: "02 — Projects", ko: "02 — 프로젝트" },
+    title: { en: "Things I've built.", ko: "제가 만든 것들." },
+    desc: {
+      en: "Production backends and full-stack systems — from GIST-wide SSO to AI-powered media pipelines.",
+      ko: "GIST 전역 SSO부터 AI 미디어 파이프라인까지 — 프로덕션 백엔드와 풀스택 시스템입니다.",
+    },
+  },
+  skills: {
+    kicker: { en: "03 — Stack", ko: "03 — 기술 스택" },
+    title: { en: "Tools of the trade.", ko: "사용하는 도구들." },
+  },
+  experience: {
+    kicker: { en: "04 — Journey", ko: "04 — 여정" },
+    title: { en: "Experience & awards.", ko: "경력 & 수상." },
+    present: { en: "present", ko: "현재" },
+  },
+  contact: {
+    title: { en: "Let's build something.", ko: "함께 만들어요." },
+    desc: {
+      en: "Open to collaboration, interesting problems, and good conversations about backends, systems, and AI.",
+      ko: "협업, 흥미로운 문제, 그리고 백엔드·시스템·AI에 대한 좋은 대화를 언제나 환영합니다.",
+    },
+    github: { en: "GitHub ↗", ko: "GitHub ↗" },
+    email: { en: "Email me", ko: "이메일 보내기" },
+    infoteam: { en: "Infoteam ↗", ko: "Infoteam ↗" },
+  },
+  footer: {
+    text: {
+      en: "© 2026 Dohyun Kim — built from scratch with React, Vite & Tailwind.",
+      ko: "© 2026 김도현 — React · Vite · Tailwind로 직접 제작.",
+    },
+  },
+} satisfies Record<string, Record<string, L>>;
