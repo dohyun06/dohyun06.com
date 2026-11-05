@@ -35,6 +35,7 @@ npm run preview  # 빌드 결과 미리보기
 ## Docker Compose 로 실행
 
 ```bash
+docker network create proxy  # 최초 1회
 docker compose up -d --build
 ```
 

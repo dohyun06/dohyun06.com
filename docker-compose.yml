@@ -7,4 +7,10 @@ services:
     container_name: dohyun-portfolio
     ports:
       - "8080:80"
+    networks:
+      - proxy
     restart: unless-stopped
+
+networks:
+  proxy:
+    external: true
