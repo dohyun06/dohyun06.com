@@ -178,7 +178,6 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { num: "103K+", label: { en: "Lines of code written", ko: "작성한 코드 라인" } },
   { num: "6", label: { en: "Featured projects", ko: "대표 프로젝트" } },
   { num: "2", label: { en: "Teams — Infoteam & AunionAI", ko: "소속 팀 — 인포팀 & AunionAI" } },
   { num: "3+", label: { en: "Hackathon awards", ko: "해커톤 수상" } },
@@ -216,8 +215,8 @@ export const ui = {
       ko: "제 작업은 OAuth 2.1 / OpenID Connect 인증 서버, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, 그리고 GPU 집약적인 AI 더빙·음원 분리 파이프라인을 아우릅니다. 타입 안전한 계약, 깔끔한 큐, 그리고 문제없이 돌아가는 인프라를 중요하게 생각합니다.",
     },
     p3: {
-      en: "I've written 100K+ lines across C/C++, Java, TypeScript, and Python — and I like moving between the browser, the server, and the model.",
-      ko: "C/C++, Java, TypeScript, Python으로 10만 줄 이상을 작성했고, 브라우저·서버·모델 사이를 오가는 일을 좋아합니다.",
+      en: "I work across C/C++, Java, TypeScript, and Python, and I like moving between the browser, the server, and the model.",
+      ko: "C/C++, Java, TypeScript, Python을 다루며, 브라우저·서버·모델 사이를 오가는 일을 좋아합니다.",
     },
   },
   projects: {
