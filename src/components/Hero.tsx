@@ -21,8 +21,6 @@ export default function Hero() {
     <header id="top" className="mx-auto max-w-[1120px] px-6 pb-16 pt-16 md:pb-28 md:pt-32">
       <h1 className="text-balance text-[2.5rem] font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-[4.8rem]">
         {t(ui.hero.title1, lang)}
-        <br />
-        {t(ui.hero.title2Pre, lang)}{t(ui.hero.title2Accent, lang)}{t(ui.hero.title2Post, lang)}
       </h1>
       <p className="mt-6 max-w-[62ch] text-[1.16rem] text-mute">{t(ui.hero.sub, lang)}</p>
       <div className="mt-7 flex flex-wrap gap-2.5">

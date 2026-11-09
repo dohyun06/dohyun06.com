@@ -15,7 +15,7 @@ OWN-WORLD: White ground, near-black ink, grey secondary, Seoul-metro colours for
 
 STORY: The reader learns who Dohyun is, scans six numbered projects with their stacks as station strips, sees shared technology as interchanges on the map, then has contact links.
 
-FIRST VIEWPORT: Large two-line headline at top of the content column, sub copy beneath, primary and GitHub actions beneath that. On desktop the fixed left route rail lists five section stations; the map is not in this viewport.
+FIRST VIEWPORT: Large one-line greeting headline at top of the content column, sub copy beneath, primary and GitHub actions beneath that. On desktop the fixed left route rail lists five section stations; the map is not in this viewport.
 
 FORM: Grounded candidate 2 (Seoul subway diagram) fused with the category standard, by user decision. seed:7532e28596fd8484. Signature interaction: the rail fills with scroll and marks the current station; the map highlights a line on hover or focus.
 

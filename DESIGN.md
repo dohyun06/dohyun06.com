@@ -176,7 +176,7 @@ Whether line-1 blue stays as the page's route colour is an open decision. The Pr
 **Character:** One neutral Korean-Latin sans used plainly. Confidence comes from size and weight steps.
 
 ### Hierarchy
-- **Display** (700, 2.5rem on phones, 3.75rem from 640px, 4.8rem from 1024px, 1.08, -0.03em): The two-line hero headline only.
+- **Display** (700, 2.5rem on phones, 3.75rem from 640px, 4.8rem from 1024px, 1.08, -0.03em): The hero greeting only.
 - **Headline** (700, 1.6rem, 1.25, -0.025em): Section titles.
 - **Title** (700, 1.3rem, 1.65, -0.025em): Project names.
 - **Lead** (400, 1.16rem, 1.65): Hero sub copy in mute, up to 62ch.

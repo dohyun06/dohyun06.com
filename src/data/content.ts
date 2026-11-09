@@ -195,9 +195,6 @@ export const ui = {
   hero: {
     badge: { en: "Available for collaboration", ko: "협업 가능" },
     title1: { en: "Hi, I'm Dohyun.", ko: "안녕하세요, 김도현입니다." },
-    title2Pre: { en: "I build ", ko: "확장 가능한 " },
-    title2Accent: { en: "backends", ko: "백엔드" },
-    title2Post: { en: " that scale.", ko: "를 만듭니다." },
     sub: {
       en: "GIST undergraduate, FE/BE developer at Infoteam, and researcher at AunionAI. I design identity providers, notice platforms, and AI audio pipelines — mostly in NestJS, Spring, and Python.",
       ko: "GIST 학부생이자 Infoteam의 FE/BE 개발자, AunionAI의 연구원입니다. 인증 서버, 공지 플랫폼, AI 오디오 파이프라인을 주로 NestJS · Spring · Python으로 설계합니다.",
