@@ -22,7 +22,7 @@ export default function Hero() {
       <h1 className="text-balance text-[2.5rem] font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-[4.8rem]">
         {t(ui.hero.title1, lang)}
       </h1>
-      <p className="mt-6 max-w-[62ch] text-[1.16rem] text-mute">{t(ui.hero.sub, lang)}</p>
+      <p className="mt-6 max-w-[62ch] text-[1.16rem] text-mute text-pretty">{t(ui.hero.sub, lang)}</p>
       <div className="mt-7 flex flex-wrap gap-2.5">
         <a className={primaryClass} href="#projects">{t(ui.hero.cta, lang)}<Arrow /></a>
         <a className={buttonClass} href="https://github.com/dohyun06" target="_blank" rel="noopener">GitHub<Arrow external /></a>
