@@ -131,7 +131,7 @@ export interface TimelineItem {
 export const timeline: TimelineItem[] = [
   {
     date: "2025.09 — present",
-    title: { en: "Backend Developer", ko: "백엔드 개발자" },
+    title: { en: "Researcher", ko: "연구원" },
     org: { en: "AunionAI — AI auto-dubbing platform", ko: "AunionAI — AI 자동 더빙 플랫폼" },
   },
   {
@@ -200,16 +200,16 @@ export const ui = {
     title2Accent: { en: "backends", ko: "백엔드" },
     title2Post: { en: " that scale.", ko: "를 만듭니다." },
     sub: {
-      en: "GIST undergraduate and FE/BE developer at Infoteam & AunionAI. I design identity providers, notice platforms, and AI audio pipelines — mostly in NestJS, Spring, and Python.",
-      ko: "GIST 학부생이자 Infoteam · AunionAI의 FE/BE 개발자입니다. 인증 서버, 공지 플랫폼, AI 오디오 파이프라인을 주로 NestJS · Spring · Python으로 설계합니다.",
+      en: "GIST undergraduate, FE/BE developer at Infoteam, and researcher at AunionAI. I design identity providers, notice platforms, and AI audio pipelines — mostly in NestJS, Spring, and Python.",
+      ko: "GIST 학부생이자 Infoteam의 FE/BE 개발자, AunionAI의 연구원입니다. 인증 서버, 공지 플랫폼, AI 오디오 파이프라인을 주로 NestJS · Spring · Python으로 설계합니다.",
     },
     cta: { en: "View Projects", ko: "프로젝트 보기" },
   },
   about: {
     title: { en: "A developer who ships full systems.", ko: "완성된 시스템을 만드는 개발자." },
     p1: {
-      en: "I'm an undergraduate at GIST and a full-stack developer working across two teams — Infoteam, GIST's in-house dev group, and AunionAI, where I build production AI systems.",
-      ko: "저는 GIST 학부생이자 두 팀에서 활동하는 풀스택 개발자입니다 — GIST 교내 개발팀 Infoteam, 그리고 프로덕션 AI 시스템을 만드는 AunionAI입니다.",
+      en: "I'm an undergraduate at GIST working across two teams — a full-stack developer at Infoteam, GIST's in-house dev group, and a researcher at AunionAI, where I build production AI systems.",
+      ko: "저는 두 팀에서 활동하는 GIST 학부생입니다 — GIST 교내 개발팀 Infoteam의 풀스택 개발자이자, 프로덕션 AI 시스템을 만드는 AunionAI의 연구원입니다.",
     },
     p2: {
       en: "My work spans OAuth 2.1 / OpenID Connect identity providers, crawler-driven notice platforms, dormitory logistics on serverless infrastructure, and GPU-heavy AI dubbing & stem-separation pipelines. I care about type-safe contracts, clean queues, and infrastructure that just works.",
