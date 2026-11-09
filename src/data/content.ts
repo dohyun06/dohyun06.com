@@ -3,7 +3,6 @@ import type { L } from "../i18n";
 export type Org = "Infoteam" | "AunionAI" | "Personal";
 
 export interface Project {
-  icon: string;
   title: string;
   org: Org;
   description: L;
@@ -13,7 +12,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    icon: "🔐",
     title: "Infoteam Account",
     org: "Infoteam",
     description: {
@@ -24,7 +22,6 @@ export const projects: Project[] = [
     note: { en: "OAuth 2.1 · OIDC · Passkeys", ko: "OAuth 2.1 · OIDC · 패스키" },
   },
   {
-    icon: "📢",
     title: "Ziggle",
     org: "Infoteam",
     description: {
@@ -35,7 +32,6 @@ export const projects: Project[] = [
     note: { en: "Crawler · Queues · Observability", ko: "크롤러 · 큐 · 관측성" },
   },
   {
-    icon: "🎵",
     title: "stemify",
     org: "Personal",
     description: {
@@ -46,7 +42,6 @@ export const projects: Project[] = [
     note: { en: "AI audio · Real-time mixing", ko: "AI 오디오 · 실시간 믹싱" },
   },
   {
-    icon: "🏠",
     title: "House Move-Out",
     org: "Infoteam",
     description: {
@@ -57,7 +52,6 @@ export const projects: Project[] = [
     note: { en: "Serverless · Scheduling · k6 load-tested", ko: "서버리스 · 예약 · k6 부하테스트" },
   },
   {
-    icon: "🎬",
     title: "AunionAI Dub",
     org: "AunionAI",
     description: {
@@ -68,7 +62,6 @@ export const projects: Project[] = [
     note: { en: "AI pipeline · Orchestration · Production", ko: "AI 파이프라인 · 오케스트레이션 · 프로덕션" },
   },
   {
-    icon: "📰",
     title: "News",
     org: "Infoteam",
     description: {
@@ -86,31 +79,25 @@ export const orgLabels: Record<Org, L> = {
   Personal: { en: "Personal", ko: "개인" },
 };
 
-export const orgStyles: Record<Org, string> = {
-  Infoteam: "text-[#7aa2f7] border-[#7aa2f7]/30",
-  AunionAI: "text-[#e0af68] border-[#e0af68]/30",
-  Personal: "text-accent border-accent-dim",
-};
+/** Seoul metro colour of line N for project N, and the number colour readable on it. */
+export const lineColors = ["#0052a4", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f"];
+export const lineInk = ["#fff", "#111827", "#111827", "#111827", "#000", "#111827"];
 
 export interface SkillGroup {
-  emoji: string;
   title: L;
   items: string[];
 }
 
 export const skills: SkillGroup[] = [
   {
-    emoji: "💬",
     title: { en: "Languages", ko: "언어" },
     items: ["C", "C++", "C#", "Java", "TypeScript", "JavaScript", "Python", "HTML", "CSS"],
   },
   {
-    emoji: "🎨",
     title: { en: "Frontend", ko: "프론트엔드" },
     items: ["React", "React Native", "Expo", "Tailwind CSS", "D3.js", "Vite"],
   },
   {
-    emoji: "⚙️",
     title: { en: "Backend", ko: "백엔드" },
     items: [
       "NestJS", "Node.js", "Express", "Spring", "FastAPI", "Socket.io",
@@ -118,7 +105,6 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    emoji: "🚀",
     title: { en: "DevOps", ko: "데브옵스" },
     items: [
       "Docker", "Kubernetes", "AWS", "Oracle Cloud", "Vercel",
@@ -126,12 +112,10 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    emoji: "🧪",
     title: { en: "ML / Data", ko: "ML / 데이터" },
     items: ["NumPy", "Pandas", "TensorFlow", "Keras", "Jupyter", "Qiskit"],
   },
   {
-    emoji: "🛠️",
     title: { en: "Tools", ko: "도구" },
     items: ["Git", "GitHub", "Linear", "Figma", "Postman", "Swagger", "Notion", "PostHog"],
   },
@@ -219,10 +203,9 @@ export const ui = {
       en: "GIST undergraduate and FE/BE developer at Infoteam & AunionAI. I design identity providers, notice platforms, and AI audio pipelines — mostly in NestJS, Spring, and Python.",
       ko: "GIST 학부생이자 Infoteam · AunionAI의 FE/BE 개발자입니다. 인증 서버, 공지 플랫폼, AI 오디오 파이프라인을 주로 NestJS · Spring · Python으로 설계합니다.",
     },
-    cta: { en: "View Projects →", ko: "프로젝트 보기 →" },
+    cta: { en: "View Projects", ko: "프로젝트 보기" },
   },
   about: {
-    kicker: { en: "01 — About", ko: "01 — 소개" },
     title: { en: "A developer who ships full systems.", ko: "완성된 시스템을 만드는 개발자." },
     p1: {
       en: "I'm an undergraduate at GIST and a full-stack developer working across two teams — Infoteam, GIST's in-house dev group, and AunionAI, where I build production AI systems.",
@@ -238,19 +221,23 @@ export const ui = {
     },
   },
   projects: {
-    kicker: { en: "02 — Projects", ko: "02 — 프로젝트" },
     title: { en: "Things I've built.", ko: "제가 만든 것들." },
     desc: {
       en: "Production backends and full-stack systems — from GIST-wide SSO to AI-powered media pipelines.",
       ko: "GIST 전역 SSO부터 AI 미디어 파이프라인까지 — 프로덕션 백엔드와 풀스택 시스템입니다.",
     },
   },
+  map: {
+    title: { en: "How the systems connect.", ko: "시스템은 이렇게 이어집니다." },
+    desc: {
+      en: "Each line is a project and each station a technology. Projects sharing a technology meet at an interchange.",
+      ko: "노선은 프로젝트, 역은 기술입니다. 같은 기술을 쓰는 프로젝트는 환승역에서 만납니다.",
+    },
+  },
   skills: {
-    kicker: { en: "03 — Stack", ko: "03 — 기술 스택" },
     title: { en: "Tools of the trade.", ko: "사용하는 도구들." },
   },
   experience: {
-    kicker: { en: "04 — Journey", ko: "04 — 여정" },
     title: { en: "Experience & awards.", ko: "경력 & 수상." },
     present: { en: "present", ko: "현재" },
   },
@@ -260,9 +247,9 @@ export const ui = {
       en: "Open to collaboration, interesting problems, and good conversations about backends, systems, and AI.",
       ko: "협업, 흥미로운 문제, 그리고 백엔드·시스템·AI에 대한 좋은 대화를 언제나 환영합니다.",
     },
-    github: { en: "GitHub ↗", ko: "GitHub ↗" },
+    github: { en: "GitHub", ko: "GitHub" },
     email: { en: "Email me", ko: "이메일 보내기" },
-    infoteam: { en: "Infoteam ↗", ko: "Infoteam ↗" },
+    infoteam: { en: "Infoteam", ko: "Infoteam" },
   },
   footer: {
     text: {

@@ -5,9 +5,9 @@
 ## Features
 
 - ⚡️ Vite + React 19 + TypeScript (strict)
-- 🎨 Tailwind CSS v4 (`@tailwindcss/vite`) — 다크 테마, 그린 액센트
+- 🎨 Tailwind CSS v4 (`@tailwindcss/vite`) — 라이트 테마, 지하철 노선도 그래픽
 - 🌐 한국어 / 영어 토글 (`localStorage` 저장 + 브라우저 언어 자동 감지)
-- 📱 반응형 레이아웃, 스크롤 리빌 애니메이션
+- 📱 반응형 레이아웃
 - 🐳 Docker Compose 원커맨드 실행 (멀티스테이지 빌드 → nginx 정적 서빙)
 
 ## 프로젝트 구성

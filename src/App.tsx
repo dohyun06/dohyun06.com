@@ -4,6 +4,7 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
+import StackMap from "./components/StackMap";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
@@ -11,8 +12,8 @@ import Contact from "./components/Contact";
 function Footer() {
   const { lang } = useLang();
   return (
-    <footer className="border-t border-line-soft py-8 text-center text-sm text-faint">
-      <p className="font-mono">{t(ui.footer.text, lang)}</p>
+    <footer className="mx-auto max-w-[1120px] border-t border-rule px-6 py-8 text-[0.86rem] text-mute">
+      {t(ui.footer.text, lang)}
     </footer>
   );
 }
@@ -20,16 +21,19 @@ function Footer() {
 export default function App() {
   return (
     <LangProvider>
-      <Nav />
-      <main>
+      <>
+        <Nav />
         <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
+        <main>
+          <Projects />
+          <About />
+          <StackMap />
+          <Skills />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer />
+      </>
     </LangProvider>
   );
 }
