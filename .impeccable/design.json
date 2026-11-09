@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-05T16:35:30+00:00",
+  "title": "Design System: Dohyun Kim Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "blue": {
+        "role": "primary",
+        "displayName": "Route Blue",
+        "canonical": "#0052a4",
+        "tonalRamp": [
+          "#000b1f",
+          "#01244d",
+          "#024082",
+          "#1760b3",
+          "#3e83d9",
+          "#63a7fe",
+          "#a6ccfe",
+          "#e4f0ff"
+        ]
+      },
+      "blue-dark": {
+        "role": "primary",
+        "displayName": "Deep Route Blue",
+        "canonical": "#003f80",
+        "tonalRamp": [
+          "#000b1f",
+          "#01244d",
+          "#024081",
+          "#2a62a6",
+          "#4c84cb",
+          "#6ea8f1",
+          "#a6ccfe",
+          "#e4f0ff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#060b16",
+          "#1d2535",
+          "#3a4253",
+          "#586174",
+          "#798296",
+          "#9ba5ba",
+          "#c0c9dc",
+          "#eaeff7"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Slate Mute",
+        "canonical": "#4b5563",
+        "tonalRamp": [
+          "#060b14",
+          "#1d2632",
+          "#394350",
+          "#586270",
+          "#788392",
+          "#9ba6b6",
+          "#c0cad8",
+          "#eaeff6"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Grey",
+        "canonical": "#e5e7eb",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404245",
+          "#5f6165",
+          "#808286",
+          "#a3a5a9",
+          "#c7c9cc",
+          "#eeeef0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "line-1": {
+        "role": "secondary",
+        "displayName": "Line 1 Blue",
+        "canonical": "#0052a4",
+        "tonalRamp": [
+          "#000b1f",
+          "#01244d",
+          "#024082",
+          "#1760b3",
+          "#3e83d9",
+          "#63a7fe",
+          "#a6ccfe",
+          "#e4f0ff"
+        ]
+      },
+      "line-2": {
+        "role": "secondary",
+        "displayName": "Line 2 Green",
+        "canonical": "#00a84d",
+        "tonalRamp": [
+          "#001003",
+          "#022e11",
+          "#045022",
+          "#057535",
+          "#069c48",
+          "#39c266",
+          "#79e494",
+          "#cefdd6"
+        ]
+      },
+      "line-3": {
+        "role": "secondary",
+        "displayName": "Line 3 Orange",
+        "canonical": "#ef7c1c",
+        "tonalRamp": [
+          "#170600",
+          "#3d1a01",
+          "#683001",
+          "#954a07",
+          "#c6630b",
+          "#f58125",
+          "#feb78b",
+          "#ffeadd"
+        ]
+      },
+      "line-4": {
+        "role": "secondary",
+        "displayName": "Line 4 Sky",
+        "canonical": "#00a5de",
+        "tonalRamp": [
+          "#000d16",
+          "#00293b",
+          "#044863",
+          "#056a90",
+          "#078ebf",
+          "#27b3ed",
+          "#84d5ff",
+          "#ddf2ff"
+        ]
+      },
+      "line-5": {
+        "role": "secondary",
+        "displayName": "Line 5 Violet",
+        "canonical": "#996cac",
+        "tonalRamp": [
+          "#16001f",
+          "#380d47",
+          "#572d68",
+          "#784d8a",
+          "#9b6eae",
+          "#bf90d3",
+          "#e0b7f2",
+          "#f8e8ff"
+        ]
+      },
+      "line-6": {
+        "role": "secondary",
+        "displayName": "Line 6 Ochre",
+        "canonical": "#cd7c2f",
+        "tonalRamp": [
+          "#150700",
+          "#3a1d01",
+          "#633502",
+          "#8f4e01",
+          "#bb6c18",
+          "#e28f44",
+          "#ffb87d",
+          "#ffeada"
+        ]
+      },
+      "line-5-ink": {
+        "role": "neutral",
+        "displayName": "Line 5 Numeral Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The two-line hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero sub copy."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "About paragraphs and the contact note."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Project descriptions and skills lists."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button labels."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Legend chips and the language toggle."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Project organisation labels and the footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Station strip names."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Line numbers in project badges."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-colors",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Colour changes on buttons, chips, and the language toggle."
+      },
+      {
+        "name": "station-current",
+        "value": "200ms ease, scale(1.12)",
+        "purpose": "Rail station fill and growth when its section becomes current; removed under reduced motion."
+      },
+      {
+        "name": "line-dim",
+        "value": "200ms ease, opacity 0.14",
+        "purpose": "Dims non-selected map lines; removed under reduced motion."
+      },
+      {
+        "name": "anchor-scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "In-page navigation, only when the reader has no reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "undecided": [
+      "Whether line-1 blue stays as the page's route colour is an open decision. The Primary entries above record what ships today, and they do not establish a rule for future surfaces.",
+      "Pretendard is currently loaded from jsDelivr (static CSS, v1.3.9). Whether it stays there or becomes self-hosted is an open decision. The fallback stack above is what readers see if the font does not load."
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action in a group, such as the hero's jump to projects.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#projects\">View Projects<svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M1 7h12M8 2l5 5-5 5\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: color .15s, background-color .15s, border-color .15s; border: 1px solid var(--color-blue); background: var(--color-blue); color: #fff; } .ds-btn-primary:hover { border-color: var(--color-blue-dark); background: var(--color-blue-dark); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline-bordered action, mostly for external links.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"https://github.com/dohyun06\">GitHub<svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M3 11l8-8M5 3h6v6\"/></svg></a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: color .15s, background-color .15s, border-color .15s; border: 1px solid var(--color-rule); color: var(--color-ink); } .ds-btn-secondary:hover { border-color: var(--color-ink); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Chip",
+      "kind": "chip",
+      "refersTo": "line-chip",
+      "description": "Stack map legend button that highlights or selects one project line.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"false\"><i style=\"background:#00a84d;color:#111827\">2</i>Ziggle</button><button class=\"ds-chip\" aria-pressed=\"true\"><i style=\"background:#0052a4;color:#fff\">1</i>Infoteam Account</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border: 1px solid var(--color-rule); border-radius: 9999px; background: none; color: var(--color-ink); font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: color .15s, background-color .15s, border-color .15s; } .ds-chip i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 0.75rem; font-weight: 800; font-style: normal; } .ds-chip:hover { border-color: var(--color-ink); } .ds-chip[aria-pressed=\"true\"] { border-color: var(--color-ink); background: var(--color-ink); color: #fff; } .ds-chip:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Project Header",
+      "kind": "custom",
+      "refersTo": "line-badge",
+      "description": "Numbered line badge beside a project name, with the organisation at the far end.",
+      "html": "<header class=\"ds-project\"><i style=\"background:#996cac;color:#000\">5</i><h3>AunionAI Dub</h3><span>AunionAI</span></header>",
+      "css": ".ds-project { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-sans); color: var(--color-ink); } .ds-project i { display: grid; flex: none; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 0.82rem; font-weight: 800; font-style: normal; } .ds-project h3 { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.025em; } .ds-project span { margin-left: auto; font-size: 0.86rem; color: var(--color-mute); }"
+    },
+    {
+      "name": "Station Strip",
+      "kind": "custom",
+      "description": "A project's stack as ring stations on its line colour; shared technologies turn ink.",
+      "html": "<ol class=\"ds-stops\" style=\"--line:#00a84d\"><li class=\"hub\">NestJS</li><li>BullMQ</li><li class=\"hub\">Prisma</li><li>FCM</li></ol>",
+      "css": ".ds-stops { display: flex; flex-wrap: wrap; row-gap: 10px; margin: 0; padding: 0; list-style: none; font-family: var(--font-sans); } .ds-stops li { position: relative; padding: 19px 16px 0 0; font-size: 0.82rem; font-weight: 600; color: var(--color-mute); } .ds-stops li::before { content: \"\"; position: absolute; top: 5px; left: 0; right: 0; height: 5px; background: var(--line); } .ds-stops li::after { content: \"\"; position: absolute; top: 1px; left: 0; width: 13px; height: 13px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 3px solid var(--line); } .ds-stops li:last-child::before { display: none; } .ds-stops li.hub { color: var(--color-ink); } .ds-stops li.hub::after { border-color: var(--color-ink); }"
+    },
+    {
+      "name": "Route Timeline",
+      "kind": "custom",
+      "description": "Experience entries as stations on a vertical route line.",
+      "html": "<ol class=\"ds-route\"><li><time>2025.09 - present</time><b>Researcher</b><span>AunionAI</span></li><li><time>2025.03 - present</time><b>FE/BE Developer</b><span>Infoteam</span></li></ol>",
+      "css": ".ds-route { margin: 0; padding: 0; list-style: none; font-family: var(--font-sans); color: var(--color-ink); } .ds-route li { position: relative; display: grid; padding: 0 0 26px 36px; } .ds-route li::before { content: \"\"; position: absolute; left: 8px; top: 6px; bottom: -6px; width: 5px; background: var(--color-blue); } .ds-route li:last-child::before { display: none; } .ds-route li::after { content: \"\"; position: absolute; left: 1px; top: 5px; width: 19px; height: 19px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 4px solid var(--color-blue); } .ds-route time { font-size: 0.84rem; font-variant-numeric: tabular-nums; color: var(--color-mute); } .ds-route b { font-size: 1.08rem; }"
+    },
+    {
+      "name": "Route Rail",
+      "kind": "nav",
+      "description": "Desktop navigation: a track that fills with scroll and marks the current section. Shown here at a fixed 50% fill rather than fixed to the viewport.",
+      "html": "<nav class=\"ds-rail\" style=\"--progress:.5\" aria-label=\"Sections\"><ol><li><a href=\"#projects\">Projects</a></li><li><a href=\"#about\" aria-current=\"true\">About</a></li><li><a href=\"#skills\">Skills</a></li></ol></nav>",
+      "css": ".ds-rail { position: relative; display: flex; align-items: center; width: 190px; height: 320px; padding-left: 28px; box-sizing: border-box; font-family: var(--font-sans); } .ds-rail::before, .ds-rail::after { content: \"\"; position: absolute; top: 0; bottom: 0; left: 37px; width: 6px; background: var(--color-rule); } .ds-rail::after { background: var(--color-blue); transform-origin: top; transform: scaleY(var(--progress)); } .ds-rail ol { position: relative; z-index: 1; display: grid; gap: 44px; margin: 0; padding: 0; list-style: none; } .ds-rail a { display: flex; align-items: center; gap: 12px; font-size: 0.92rem; font-weight: 600; color: var(--color-mute); text-decoration: none; } .ds-rail a::before { content: \"\"; flex: none; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 4px solid var(--color-ink); transition: background .2s, transform .2s; } .ds-rail a:hover { color: var(--color-ink); } .ds-rail a[aria-current] { font-weight: 800; color: var(--color-ink); } .ds-rail a[aria-current]::before { background: var(--color-ink); transform: scale(1.12); } .ds-rail a:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }"
+    },
+    {
+      "name": "Stack Map Excerpt",
+      "kind": "custom",
+      "description": "Two project lines bending at 45 degrees and meeting at an ink interchange; hovering a line dims the other.",
+      "html": "<svg class=\"ds-map\" viewBox=\"0 0 520 170\" role=\"img\" aria-label=\"Two project lines meeting at a shared technology\"><line x1=\"330\" x2=\"330\" y1=\"70\" y2=\"124\" class=\"ds-map-link\"/><text x=\"330\" y=\"46\" text-anchor=\"middle\" class=\"ds-map-hub\">NestJS</text><g class=\"ds-map-line\"><path d=\"M90 40H240L270 70H470\" stroke=\"#0052a4\" class=\"ds-map-track\"/><circle cx=\"30\" cy=\"40\" r=\"17\" fill=\"#0052a4\"/><text x=\"30\" y=\"46\" text-anchor=\"middle\" class=\"ds-map-num\" fill=\"#fff\">1</text><circle cx=\"90\" cy=\"40\" r=\"7\" stroke=\"#0052a4\" class=\"ds-map-stop\"/><circle cx=\"330\" cy=\"70\" r=\"10\" stroke=\"#111827\" class=\"ds-map-stop\"/></g><g class=\"ds-map-line\"><path d=\"M90 150H270L296 124H470\" stroke=\"#00a84d\" class=\"ds-map-track\"/><circle cx=\"30\" cy=\"150\" r=\"17\" fill=\"#00a84d\"/><text x=\"30\" y=\"156\" text-anchor=\"middle\" class=\"ds-map-num\" fill=\"#111827\">2</text><circle cx=\"90\" cy=\"150\" r=\"7\" stroke=\"#00a84d\" class=\"ds-map-stop\"/><circle cx=\"330\" cy=\"124\" r=\"10\" stroke=\"#111827\" class=\"ds-map-stop\"/></g></svg>",
+      "css": ".ds-map { display: block; width: 100%; max-width: 520px; height: auto; font-family: var(--font-sans); } .ds-map-track { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; } .ds-map-stop { fill: #fff; stroke-width: 3.5; } .ds-map-link { stroke: var(--color-ink); stroke-width: 3; } .ds-map-hub { font-size: 19px; font-weight: 800; fill: var(--color-ink); } .ds-map-num { font-size: 17px; font-weight: 800; } .ds-map-line { transition: opacity .2s; } .ds-map:hover .ds-map-line { opacity: .14; } .ds-map .ds-map-line:hover { opacity: 1; } @media (prefers-reduced-motion: reduce) { .ds-map-line { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Page Is One Route",
+    "overview": "The portfolio reads like a clean metro diagram printed on white paper. A reader travels one line from the headline to the contact links, and every transit mark on the way stands for something real: a section, a technology, a project, a step in a career. Transit graphics are the only imagery in the system. There are no screenshots, illustrations, or background textures.\n\nThe density is that of a well-set document. Generous section padding and a narrow reading column leave room for hiring readers who scan quickly, while the projects list and stack map hold the detail for anyone who stays. Korean and English share one layout and one type family.\n\nThe system refuses the dark terminal portfolio and the bento card grid. Structure comes from hairline rules and whitespace, and colour comes from the real Seoul metro lines.",
+    "keyCharacteristics": [
+      "White ground, near-black ink, grey secondary text, and six Seoul metro line colours.",
+      "One type family at every level, with weight doing most of the hierarchy work.",
+      "Hairline dividers and no cards or shadows.",
+      "Ring stations and numbered round line badges as the recurring signature.",
+      "A scroll-filled route rail on desktop and a stack map where shared technologies become interchanges."
+    ],
+    "rules": [
+      {
+        "name": "The Numbered Line Rule",
+        "body": "Project N always wears Seoul metro line N's colour, on its badge, its station strip, its map line, and its legend chip. Colour identifies a project and is never chosen for mood.",
+        "section": "colors"
+      },
+      {
+        "name": "The Interchange Ink Rule",
+        "body": "A technology shared by several projects belongs to no single line, so its station and label turn ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Pretendard sets everything, including the text inside the stack map's SVG. Hierarchy comes from size and weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Keep-All Rule",
+        "body": "Text breaks with `word-break: keep-all` and `overflow-wrap: anywhere`, so Korean wraps at word boundaries and long tokens still cannot overflow. Every layout must hold in both languages.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Grouping is done with 1px hairlines and whitespace. If a block seems to need a container, give it a rule and more space.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every ring station a real referent: a technology, a section, or a career step.",
+      "Do pair each line colour with its recorded numeral colour, using true black only on Line 5.",
+      "Do separate sections and projects with 1px hairline rules and whitespace.",
+      "Do keep the 2px route blue outline with its 3px offset on every keyboard focus state.",
+      "Do reserve the height of any text that appears on interaction, as the map's note line does.",
+      "Do check every layout in both Korean and English."
+    ],
+    "donts": [
+      "Don't build a dark terminal portfolio or a bento card grid; the direction refuses both.",
+      "Don't wrap projects or sections in filled or bordered cards. Borders belong to buttons and chips.",
+      "Don't add box shadows. Depth in this system is layering and opacity only.",
+      "Don't use metro colours as decoration or reassign them; a line colour always identifies its numbered project.",
+      "Don't put white numerals on Lines 2 to 6, where they fall below 4.5:1.",
+      "Don't set running text in a metro line colour.",
+      "Don't add a second type family."
+    ]
+  }
+}
