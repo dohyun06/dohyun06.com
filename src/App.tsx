@@ -1,6 +1,7 @@
 import { LangProvider, t, useLang } from "./i18n";
 import { ui } from "./data/content";
 import Nav from "./components/Nav";
+import RouteRail from "./components/RouteRail";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
@@ -21,7 +22,8 @@ function Footer() {
 export default function App() {
   return (
     <LangProvider>
-      <>
+      <RouteRail />
+      <div className="lg:pl-[190px]">
         <Nav />
         <Hero />
         <main>
@@ -33,7 +35,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
-      </>
+      </div>
     </LangProvider>
   );
 }

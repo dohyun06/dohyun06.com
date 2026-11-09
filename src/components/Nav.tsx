@@ -22,12 +22,13 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-40 bg-white/95" aria-label={lang === "en" ? "Main" : "주요 메뉴"}>
+    <nav className="sticky top-0 z-40 bg-white/95 lg:static" aria-label={lang === "en" ? "Main" : "주요 메뉴"}>
       <div className="mx-auto flex max-w-[1120px] items-center gap-4 px-6 py-3">
         <a href="#top" className="font-bold">{lang === "ko" ? "김도현" : "Dohyun Kim"}</a>
         <div className="ml-auto"><LangToggle /></div>
+        {/* From lg up the route rail is the navigation. */}
         <button
-          className="-mr-2 grid h-10 w-10 place-items-center"
+          className="-mr-2 grid h-10 w-10 place-items-center lg:hidden"
           aria-label={lang === "en" ? "Menu" : "메뉴"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -38,7 +39,7 @@ export default function Nav() {
         </button>
       </div>
       {open && (
-        <div className="flex flex-col border-t border-rule px-6 py-2">
+        <div className="flex flex-col border-t border-rule px-6 py-2 lg:hidden">
           {sections.map((k) => (
             <a key={k} href={`#${k}`} className="py-2 text-mute hover:text-ink" onClick={() => setOpen(false)}>
               {t(ui.nav[k], lang)}
