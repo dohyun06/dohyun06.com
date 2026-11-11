@@ -48,7 +48,7 @@ docker compose down
 
 ## 배포
 
-`main`에 push하면 `.github/workflows/deploy.yml`이 빌드를 확인한 뒤 SSH로 서버의 `~/Portfolio`를 그 커밋으로 맞추고 `docker compose up -d --build`를 실행합니다. 컨테이너가 새로 만들어지면 `proxy` 네트워크(Caddy, `../infra`)에 다시 연결합니다.
+GitHub에서 release를 publish하면 `.github/workflows/deploy.yml`이 빌드를 확인한 뒤 SSH로 서버의 `~/Portfolio`를 그 release의 커밋으로 맞추고 `docker compose up -d --build`를 실행합니다. 컨테이너가 새로 만들어지면 `proxy` 네트워크(Caddy, `../infra`)에 다시 연결합니다.
 
 저장소 시크릿 `SSH_KEY`, `SSH_KNOWN_HOSTS`, `SSH_TARGET`이 필요합니다(blog, infra와 같은 값).
 
