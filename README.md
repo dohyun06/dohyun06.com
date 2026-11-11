@@ -46,6 +46,12 @@ docker compose up -d --build
 docker compose down
 ```
 
+## 배포
+
+`main`에 push하면 `.github/workflows/deploy.yml`이 빌드를 확인한 뒤 SSH로 서버의 `~/Portfolio`를 그 커밋으로 맞추고 `docker compose up -d --build`를 실행합니다. 컨테이너가 새로 만들어지면 `proxy` 네트워크(Caddy, `../infra`)에 다시 연결합니다.
+
+저장소 시크릿 `SSH_KEY`, `SSH_KNOWN_HOSTS`, `SSH_TARGET`이 필요합니다(blog, infra와 같은 값).
+
 ## 수록 프로젝트
 
 - **Infoteam Account** — GIST 통합 인증(SSO), OAuth 2.1 / OIDC (Infoteam)
