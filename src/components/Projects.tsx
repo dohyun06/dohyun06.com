@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import Section from "./Section";
+import { useDrawIn } from "./useDrawIn";
 import { Arrow } from "./Hero";
 import { hubs } from "./StackMap";
 import { t, useLang } from "../i18n";
@@ -25,11 +27,21 @@ export default function Projects() {
           </header>
           <p className="mt-1.5 max-w-[70ch] font-semibold">{t(p.summary, lang)}</p>
           <p className="mt-1 max-w-[70ch] text-mute">{t(p.description, lang)}</p>
-          <ol className="stops mt-4 flex flex-wrap gap-y-2.5">
-            {p.tags.map((tag) => <li key={tag} className={hubs.includes(tag) ? "hub" : ""}>{tag}</li>)}
-          </ol>
+          <Stops tags={p.tags} />
         </article>
       ))}
     </Section>
+  );
+}
+
+function Stops({ tags }: { tags: string[] }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const draw = useDrawIn(ref);
+  return (
+    <ol ref={ref} className={`stops ${draw} mt-4 flex flex-wrap gap-y-2.5`}>
+      {tags.map((tag, k) => (
+        <li key={tag} className={hubs.includes(tag) ? "hub" : ""} style={{ "--k": k } as React.CSSProperties}>{tag}</li>
+      ))}
+    </ol>
   );
 }

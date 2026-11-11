@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { t, useLang } from "../i18n";
+import { useDrawIn } from "./useDrawIn";
 import { lineColors, lineInk, projects, ui } from "../data/content";
 
 // Tags used by more than one project become interchange columns.
@@ -32,20 +33,7 @@ export default function StackMap() {
   const [selected, setSelected] = useState<number | null>(null);
   const shown = hover ?? selected;
   const scroller = useRef<HTMLDivElement>(null);
-  const [draw, setDraw] = useState<"" | "armed" | "drawn">("");
-
-  // Lay the lines down the first time the map comes into view; reduced motion keeps it static.
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    setDraw("armed");
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      setDraw("drawn");
-      io.disconnect();
-    }, { threshold: 0.35 });
-    io.observe(scroller.current!);
-    return () => io.disconnect();
-  }, []);
+  const draw = useDrawIn(scroller);
 
   useEffect(() => {
     const el = scroller.current!;
@@ -72,7 +60,7 @@ export default function StackMap() {
         <h2 className="text-balance text-[1.6rem] font-bold leading-tight tracking-tight">{t(ui.map.title, lang)}</h2>
         <p className="mt-2.5 max-w-[62ch] text-[0.95rem] text-mute">{t(ui.map.desc, lang)}</p>
       </div>
-      <div ref={scroller} className={`map-scroller map-${draw || "static"} mx-auto mt-4 max-w-[1392px] overflow-x-auto`} tabIndex={0} role="img" aria-label={t(ui.map.desc, lang)}>
+      <div ref={scroller} className={`map-scroller ${draw} mx-auto mt-4 max-w-[1392px] overflow-x-auto`} tabIndex={0} role="img" aria-label={t(ui.map.desc, lang)}>
         <svg viewBox="0 0 1440 610" className="mx-auto block h-auto w-full min-w-[1100px]" aria-hidden>
           {hubs.map((hub, k) => {
             const ys = projects.flatMap((p, i) => (p.tags.includes(hub) ? [midY(i)] : []));
