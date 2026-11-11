@@ -71,7 +71,6 @@ export default function Nav() {
   return (
     <nav className="sticky top-0 z-40 bg-paper/95 lg:static" aria-label={lang === "en" ? "Main" : "주요 메뉴"}>
       <div className="mx-auto flex max-w-[1120px] items-center gap-4 px-6 py-3">
-        <a href="#top" className="font-bold">{lang === "ko" ? "김도현" : "Dohyun Kim"}</a>
         <div className="ml-auto flex items-center gap-1"><ThemeToggle /><LangToggle /></div>
         {/* From lg up the route rail is the navigation. */}
         <button

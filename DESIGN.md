@@ -257,7 +257,7 @@ Legend chips under the stack map select a line.
 
 ### Navigation
 - **Route rail (from 1024px):** A fixed 190px rail with five stations spaced 44px apart, labelled at 0.92rem, 600, in mute. A 6px grey track fills with route blue as the page scrolls, reaching each station exactly as its section becomes current. The current station fills with ink and grows to 1.12 scale over 200ms, and its label turns ink at 800.
-- **Top bar:** Name in bold, a 40px theme toggle (18px stroke moon, or sun while dark, in mute turning route blue on hover), language toggle, and on small screens a 40px menu button. It is sticky at 95% white below 1024px and static above.
+- **Top bar:** A 40px theme toggle (18px stroke moon, or sun while dark, in mute turning route blue on hover), language toggle, and on small screens a 40px menu button. It is sticky at 95% white below 1024px and static above.
 - **Mobile menu:** A hairline-topped stack of mute links that turn ink on hover and close on selection.
 
 ### Line Badge

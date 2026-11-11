@@ -137,7 +137,7 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    title: { en: "DevOps", ko: "데브옵스" },
+    title: { en: "DevOps", ko: "DevOps" },
     items: [
       "Docker", "Kubernetes", "AWS", "Oracle Cloud", "Vercel",
       "Redis", "ArgoCD", "GitHub Actions", "Nginx", "Caddy",
