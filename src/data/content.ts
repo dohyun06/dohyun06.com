@@ -196,7 +196,7 @@ export const timeline: TimelineItem[] = [
   {
     date: "2025.03 — present",
     kind: "work",
-    title: { en: "Front / Backend Developer", ko: "프론트 / 백엔드 개발자" },
+    title: { en: "Full-stack Developer", ko: "풀스택 개발자" },
     org: { en: "Infoteam — GIST in-house development team", ko: "인포팀 — GIST 교내 개발팀" },
   },
   {
@@ -235,8 +235,8 @@ export const ui = {
     badge: { en: "Available for collaboration", ko: "협업 가능" },
     title1: { en: "Hi, I'm Dohyun.", ko: "안녕하세요, 김도현입니다." },
     sub: {
-      en: "I study at GIST, build campus services at Infoteam, and AI audio systems at AunionAI.",
-      ko: "GIST에서 공부하며 Infoteam에서는 교내 서비스를, AunionAI에서는 AI 오디오 시스템을 만듭니다.",
+      en: "I study at GIST, build campus services at Infoteam, and research AI audio systems at AunionAI.",
+      ko: "GIST에서 공부하며 Infoteam에서는 교내 서비스를 만들고, AunionAI에서는 AI 오디오 시스템을 연구합니다.",
     },
     cta: { en: "View Projects", ko: "프로젝트 보기" },
   },
@@ -290,8 +290,8 @@ export const ui = {
     back: { en: "Portfolio", ko: "포트폴리오" },
     print: { en: "Print / PDF", ko: "인쇄 / PDF" },
     role: {
-      en: "FE/BE Developer · GIST undergraduate",
-      ko: "FE/BE 개발자 · GIST 학부생",
+      en: "Full-stack Developer · GIST undergraduate",
+      ko: "풀스택 개발자 · GIST 학부생",
     },
     work: { en: "Experience", ko: "경력" },
     projects: { en: "Projects", ko: "프로젝트" },
