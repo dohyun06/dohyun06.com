@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { Arrow, buttonClass } from "./Hero";
-import { LangToggle, ThemeToggle } from "./Nav";
+import { LangToggle } from "./Nav";
 import { t, useLang, type L } from "../i18n";
-import { lineColors, lineInk, orgLabels, projects, skills, timeline, ui, type TimelineItem } from "../data/content";
+import { orgLabels, projects, skills, timeline, ui, type TimelineItem } from "../data/content";
 
 const contacts = [
   { label: "dohyun06b@gmail.com", href: "mailto:dohyun06b@gmail.com" },
@@ -11,13 +10,26 @@ const contacts = [
   { label: "dohyun06.is-a.dev/blog", href: "https://dohyun06.is-a.dev/blog/" },
 ];
 
+// The CV is a plain document to submit, so it stays out of the site's metro theme.
 function Block({ title, children }: { title: L; children: ReactNode }) {
   const { lang } = useLang();
   return (
-    <section className="grid gap-x-8 gap-y-3 border-t border-rule py-6 sm:grid-cols-[120px_1fr] print:break-inside-avoid-page">
-      <h2 className="text-[1.05rem] font-bold tracking-tight">{t(title, lang)}</h2>
-      <div className="min-w-0">{children}</div>
+    <section className="mt-7">
+      <h2 className="border-b border-black pb-1 text-[0.95rem] font-bold uppercase tracking-[0.06em]">{t(title, lang)}</h2>
+      <div className="mt-3">{children}</div>
     </section>
+  );
+}
+
+function Row({ title, sub, right }: { title: ReactNode; sub?: ReactNode; right?: ReactNode }) {
+  return (
+    <div className="flex items-baseline justify-between gap-6">
+      <div className="min-w-0">
+        <b>{title}</b>
+        {sub && <div className="text-[#4b5563]">{sub}</div>}
+      </div>
+      {right && <span className="shrink-0 text-[0.9rem] tabular-nums text-[#4b5563]">{right}</span>}
+    </div>
   );
 }
 
@@ -25,75 +37,62 @@ function Entries({ kind }: { kind: TimelineItem["kind"] }) {
   const { lang } = useLang();
   const present = t(ui.experience.present, lang);
   return (
-    <ul className="grid gap-3">
+    <div className="grid gap-2.5">
       {timeline.filter((e) => e.kind === kind).map((e) => (
-        <li key={e.title.en} className="flex flex-wrap items-baseline justify-between gap-x-6">
-          <div>
-            <b>{t(e.title, lang)}</b>
-            <p className="text-[0.95rem] text-mute">{t(e.org, lang)}</p>
-          </div>
-          <time className="text-[0.86rem] tabular-nums text-mute">{e.date.replace("present", present)}</time>
-        </li>
+        <Row key={e.title.en} title={t(e.title, lang)} sub={t(e.org, lang)} right={<time>{e.date.replace("present", present)}</time>} />
       ))}
-    </ul>
+    </div>
   );
 }
 
-/** One-page CV at /cv: the portfolio's facts set as a printable document. */
+/** One-page CV at /cv: the portfolio's facts set as a document to submit. */
 export default function Cv() {
   const { lang } = useLang();
   return (
-    <>
-      <nav className="mx-auto flex max-w-[860px] items-center gap-1 px-6 py-3 print:hidden">
-        <a href="/" className="text-sm font-semibold text-mute hover:text-ink">← {t(ui.cv.back, lang)}</a>
-        <div className="ml-auto flex items-center gap-1">
-          <ThemeToggle />
-          <LangToggle />
-          <button onClick={() => print()} className={`${buttonClass} ml-2 px-3 py-1.5 text-sm`}>{t(ui.cv.print, lang)}</button>
-        </div>
+    <div className="min-h-screen bg-white text-[#111]">
+      <nav className="mx-auto flex max-w-[800px] items-center gap-2 px-6 py-3 text-sm print:hidden">
+        <a href="/" className="font-semibold text-[#4b5563] hover:text-black">← {t(ui.cv.back, lang)}</a>
+        <div className="ml-auto"><LangToggle /></div>
+        <button onClick={() => print()} className="rounded border border-[#d1d5db] px-3 py-1.5 font-semibold hover:border-black">{t(ui.cv.print, lang)}</button>
       </nav>
 
-      <main className="mx-auto max-w-[860px] px-6 pb-16 pt-8 print:p-0">
-        <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pb-6">
-          <div>
-            <h1 className="text-[2.4rem] font-bold leading-[1.1] tracking-[-0.03em]">{lang === "ko" ? "김도현" : "Dohyun Kim"}</h1>
-            <p className="mt-2 text-[1.05rem] text-mute">{t(ui.cv.role, lang)}</p>
-          </div>
-          <ul className="grid gap-0.5 text-[0.9rem] sm:text-right">
-            {contacts.map((c) => (
-              <li key={c.href}><a href={c.href} className="hover:text-blue">{c.label}</a></li>
+      <main className="mx-auto max-w-[800px] px-6 pb-16 pt-6 text-[0.95rem] leading-[1.55] print:p-0">
+        <header>
+          <h1 className="text-[2rem] font-bold leading-tight tracking-[-0.02em]">{lang === "ko" ? "김도현" : "Dohyun Kim"}</h1>
+          <p className="mt-1">{t(ui.cv.role, lang)}</p>
+          <p className="mt-1 text-[0.9rem] text-[#4b5563]">
+            {contacts.map((c, i) => (
+              <span key={c.href}>{i > 0 && " · "}<a href={c.href} className="hover:underline">{c.label}</a></span>
             ))}
-          </ul>
+          </p>
         </header>
-        <div className="cv-route" aria-hidden />
 
         <Block title={ui.cv.work}><Entries kind="work" /></Block>
 
         <Block title={ui.cv.projects}>
-          <div className="grid gap-5">
-            {projects.map((p, i) => (
+          <div className="grid gap-4">
+            {projects.map((p) => (
               <article key={p.title} className="print:break-inside-avoid">
-                <header className="flex flex-wrap items-center gap-2">
-                  <i className="grid h-[22px] w-[22px] flex-none place-items-center rounded-full text-xs font-extrabold not-italic" style={{ background: lineColors[i], color: lineInk[i] }}>{i + 1}</i>
-                  <h3 className="font-bold">
-                    {p.url ? <a href={p.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:underline">{p.title}<span className="print:hidden"><Arrow external /></span></a> : p.title}
-                  </h3>
-                  <span className="ml-auto text-[0.86rem] text-mute">{t(orgLabels[p.org], lang)}</span>
-                </header>
-                <p className="mt-1 font-semibold">{t(p.summary, lang)}</p>
-                <p className="mt-0.5 text-[0.95rem] text-mute">{t(p.description, lang)}</p>
-                <p className="mt-1 text-[0.86rem] text-mute">{p.tags.join(" · ")}</p>
+                <Row
+                  title={<>{p.title}<span className="font-normal text-[#4b5563]"> · {t(orgLabels[p.org], lang)}</span></>}
+                  right={p.url?.replace(/^https?:\/\//, "")}
+                />
+                <ul className="mt-1 list-disc pl-5 marker:text-[#9ca3af]">
+                  <li>{t(p.summary, lang)}</li>
+                  <li>{t(p.description, lang)}</li>
+                  <li className="text-[#4b5563]">{p.tags.join(", ")}</li>
+                </ul>
               </article>
             ))}
           </div>
         </Block>
 
         <Block title={ui.cv.skills}>
-          <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-[110px_1fr]">
+          <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-[110px_1fr]">
             {skills.map((g) => (
               <div key={g.title.en} className="contents">
                 <dt className="font-semibold">{t(g.title, lang)}</dt>
-                <dd className="mb-2 text-mute sm:mb-0">{g.items.join(", ")}</dd>
+                <dd className="mb-1.5 sm:mb-0">{g.items.join(", ")}</dd>
               </div>
             ))}
           </dl>
@@ -102,6 +101,6 @@ export default function Cv() {
         <Block title={ui.cv.awards}><Entries kind="award" /></Block>
         <Block title={ui.cv.education}><Entries kind="education" /></Block>
       </main>
-    </>
+    </div>
   );
 }
