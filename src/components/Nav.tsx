@@ -4,7 +4,7 @@ import { ui } from "../data/content";
 
 export const sections = ["projects", "about", "skills", "experience", "contact"] as const;
 
-function LangToggle() {
+export function LangToggle() {
   const { lang, toggle } = useLang();
   return (
     <button
@@ -17,7 +17,7 @@ function LangToggle() {
   );
 }
 
-function ThemeToggle() {
+export function ThemeToggle() {
   const { lang } = useLang();
   const [dark, setDark] = useState(() => document.documentElement.getAttribute("saved-theme") === "dark");
 

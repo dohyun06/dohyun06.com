@@ -155,6 +155,8 @@ export const skills: SkillGroup[] = [
 
 export interface TimelineItem {
   date: string;
+  /** Section the entry belongs to on the CV. */
+  kind: "work" | "award" | "education";
   title: L;
   org: L;
   dim?: boolean;
@@ -163,11 +165,13 @@ export interface TimelineItem {
 export const timeline: TimelineItem[] = [
   {
     date: "2025.09 — present",
+    kind: "work",
     title: { en: "Researcher", ko: "연구원" },
     org: { en: "AunionAI — AI auto-dubbing platform", ko: "AunionAI — AI 자동 더빙 플랫폼" },
   },
   {
     date: "2025.08",
+    kind: "award",
     title: {
       en: "Honam IS Hackathon — Encouragement Award",
       ko: "호남 IS 해커톤 — 장려상",
@@ -179,6 +183,7 @@ export const timeline: TimelineItem[] = [
   },
   {
     date: "2025.06 — 2025.07",
+    kind: "award",
     title: {
       en: "Quantum Computation Hackathon — 2nd Place (Mentor Award)",
       ko: "양자컴퓨팅 해커톤 — 2위 (멘토상)",
@@ -190,11 +195,13 @@ export const timeline: TimelineItem[] = [
   },
   {
     date: "2025.03 — present",
+    kind: "work",
     title: { en: "Front / Backend Developer", ko: "프론트 / 백엔드 개발자" },
     org: { en: "Infoteam — GIST in-house development team", ko: "인포팀 — GIST 교내 개발팀" },
   },
   {
     date: "2025.03 — present",
+    kind: "education",
     title: { en: "Undergraduate", ko: "학부생" },
     org: {
       en: "Gwangju Institute of Science and Technology (GIST)",
@@ -278,6 +285,19 @@ export const ui = {
     github: { en: "GitHub", ko: "GitHub" },
     email: { en: "Email me", ko: "이메일 보내기" },
     infoteam: { en: "Infoteam", ko: "Infoteam" },
+  },
+  cv: {
+    back: { en: "Portfolio", ko: "포트폴리오" },
+    print: { en: "Print / PDF", ko: "인쇄 / PDF" },
+    role: {
+      en: "FE/BE Developer · GIST undergraduate",
+      ko: "FE/BE 개발자 · GIST 학부생",
+    },
+    work: { en: "Experience", ko: "경력" },
+    projects: { en: "Projects", ko: "프로젝트" },
+    skills: { en: "Skills", ko: "기술" },
+    awards: { en: "Awards", ko: "수상" },
+    education: { en: "Education", ko: "학력" },
   },
   footer: {
     text: {

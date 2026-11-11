@@ -272,6 +272,9 @@ Experience entries on a vertical 5px bar with 19px ring stations and 26px betwee
 ### Stack Map
 The signature diagram: six project lines fan out on the left, bend at 45 degrees into a tight band, and cross five interchange columns where projects share a technology. Interchanges are larger ink-ringed stations joined by a 3-unit ink link. Map type is set in viewBox units so it scales with the diagram: interchange names at 19 and weight 800, station names at 14 and weight 600, line numbers at 17 and weight 800. Hovering a line, or hovering or focusing its chip, dims the others to 14% opacity over 200ms, and motion is removed under reduced-motion preferences.
 
+### CV (/cv)
+The same facts as a one-page document. An 860px sheet with the name, role, and contact links, a route-blue line starting at a ring station, then hairline-separated sections with a 120px label column: experience, projects (line badge, summary, description, stack as plain text), skills, awards, education. A screen-only bar carries the back link, theme and language toggles, and a print action. Print always uses the light palette on A4 with 14mm margins.
+
 ## Do's and Don'ts
 
 ### Do:
