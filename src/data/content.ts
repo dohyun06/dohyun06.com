@@ -127,7 +127,7 @@ export const skills: SkillGroup[] = [
   },
   {
     title: { en: "Frontend", ko: "프론트엔드" },
-    items: ["React", "React Native", "Expo", "Tailwind CSS", "D3.js", "Vite"],
+    items: ["React", "React Native", "Expo", "Preact", "Quartz", "Tailwind CSS", "Sass", "D3.js", "Vite"],
   },
   {
     title: { en: "Backend", ko: "백엔드" },
