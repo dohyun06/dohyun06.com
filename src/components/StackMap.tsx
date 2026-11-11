@@ -77,13 +77,13 @@ export default function StackMap() {
               onMouseLeave={() => setHover(null)}
               onClick={() => setSelected(selected === i ? null : i)}
             >
-              <path d={l.d} stroke={lineColors[i]} className="map-track" />
+              <path d={l.d} style={{ stroke: lineColors[i] }} className="map-track" />
               <path d={l.d} className="map-hit" />
-              <circle cx={30} cy={leftY(i)} r={17} fill={lineColors[i]} />
-              <text x={30} y={leftY(i) + 6} textAnchor="middle" className="map-num" fill={lineInk[i]}>{i + 1}</text>
+              <circle cx={30} cy={leftY(i)} r={17} style={{ fill: lineColors[i] }} />
+              <text x={30} y={leftY(i) + 6} textAnchor="middle" className="map-num" style={{ fill: lineInk[i] }}>{i + 1}</text>
               {l.stops.map((s) => (
                 <g key={s.name}>
-                  <circle cx={s.x} cy={s.y} r={s.hub ? 10 : 7} className="map-stop" stroke={s.hub ? "#111827" : lineColors[i]} />
+                  <circle cx={s.x} cy={s.y} r={s.hub ? 10 : 7} className="map-stop" style={{ stroke: s.hub ? "var(--color-ink)" : lineColors[i] }} />
                   {!s.hub && <text x={s.x} y={s.y - 16} textAnchor="middle" className="map-name">{s.name}</text>}
                 </g>
               ))}
@@ -103,7 +103,7 @@ export default function StackMap() {
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(i)}
               onBlur={() => setHover(null)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-rule py-1 pl-1 pr-3 text-sm font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rule py-1 pl-1 pr-3 text-sm font-semibold transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
             >
               <i className="grid h-[22px] w-[22px] place-items-center rounded-full text-xs font-extrabold not-italic" style={{ background: lineColors[i], color: lineInk[i] }}>{i + 1}</i>
               {p.title}
