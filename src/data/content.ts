@@ -290,8 +290,8 @@ export const ui = {
     back: { en: "Portfolio", ko: "포트폴리오" },
     print: { en: "Print / PDF", ko: "인쇄 / PDF" },
     role: {
-      en: "Full-stack Developer · GIST undergraduate",
-      ko: "풀스택 개발자 · GIST 학부생",
+      en: "Full-stack Developer · AI Researcher · GIST undergraduate",
+      ko: "풀스택 개발자 · AI 연구원 · GIST 학부생",
     },
     work: { en: "Experience", ko: "경력" },
     projects: { en: "Projects", ko: "프로젝트" },
