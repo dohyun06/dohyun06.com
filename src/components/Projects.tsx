@@ -1,4 +1,5 @@
 import Section from "./Section";
+import { Arrow } from "./Hero";
 import { hubs } from "./StackMap";
 import { t, useLang } from "../i18n";
 import { lineColors, lineInk, orgLabels, projects, ui } from "../data/content";
@@ -17,10 +18,13 @@ export default function Projects() {
             <i className="grid h-[26px] w-[26px] flex-none place-items-center rounded-full bg-[var(--line)] text-[0.82rem] font-extrabold not-italic" style={{ color: lineInk[i] }}>
               {i + 1}
             </i>
-            <h3 className="text-[1.3rem] font-bold tracking-tight">{p.title}</h3>
+            <h3 className="text-[1.3rem] font-bold tracking-tight">
+              {p.url ? <a href={p.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:underline">{p.title}<Arrow external /></a> : p.title}
+            </h3>
             <span className="ml-auto whitespace-nowrap text-[0.86rem] text-mute">{t(orgLabels[p.org], lang)}</span>
           </header>
-          <p className="mt-1.5 max-w-[70ch]">{t(p.description, lang)}</p>
+          <p className="mt-1.5 max-w-[70ch] font-semibold">{t(p.summary, lang)}</p>
+          <p className="mt-1 max-w-[70ch] text-mute">{t(p.description, lang)}</p>
           <ol className="stops mt-4 flex flex-wrap gap-y-2.5">
             {p.tags.map((tag) => <li key={tag} className={hubs.includes(tag) ? "hub" : ""}>{tag}</li>)}
           </ol>
