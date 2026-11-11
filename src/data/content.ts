@@ -4,6 +4,7 @@ export type Org = "Infoteam" | "AunionAI" | "Personal";
 
 export interface Project {
   title: string;
+  url: string;
   org: Org;
   /** What the service is, for someone who has never used it. */
   summary: L;
@@ -15,6 +16,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Infoteam Account",
+    url: "https://account.gistory.me",
     org: "Infoteam",
     summary: {
       en: "GIST's single sign-on — one account to log in to every campus service.",
@@ -29,6 +31,7 @@ export const projects: Project[] = [
   },
   {
     title: "Ziggle",
+    url: "https://ziggle.gistory.me",
     org: "Infoteam",
     summary: {
       en: "GIST's notice board — every campus announcement in one app, with push alerts.",
@@ -43,10 +46,11 @@ export const projects: Project[] = [
   },
   {
     title: "stemify",
+    url: "https://github.com/dohyun06/stemify",
     org: "Personal",
     summary: {
-      en: "Split any song into instrument tracks and practice along — solo the bass, mute the vocals.",
-      ko: "노래를 악기별 트랙으로 나눠 연습하는 웹앱 — 베이스만 듣거나 보컬만 끌 수 있습니다.",
+      en: "Split any song into instrument tracks and practice along — solo or mute any instrument.",
+      ko: "노래를 악기별 트랙으로 나눠 연습하는 웹앱 — 원하는 악기만 골라 듣거나 뺄 수 있습니다.",
     },
     description: {
       en: "AI separation runs once at upload; all solo / mute / mix happens client-side via the Web Audio API — no server round-trips. Demucs 6-stem + karaoke-MR worker.",
@@ -57,6 +61,7 @@ export const projects: Project[] = [
   },
   {
     title: "House Move-Out",
+    url: "https://moving-out.gistory.me",
     org: "Infoteam",
     summary: {
       en: "Online booking for GIST dorm move-out inspections.",
@@ -71,6 +76,7 @@ export const projects: Project[] = [
   },
   {
     title: "AunionAI Dub",
+    url: "https://app.aunionai.ai",
     org: "AunionAI",
     summary: {
       en: "Automatic AI dubbing — upload a video and get it back in another language, in the same voice.",
@@ -85,6 +91,7 @@ export const projects: Project[] = [
   },
   {
     title: "News",
+    url: "https://gistnews.co.kr",
     org: "Infoteam",
     summary: {
       en: "The GIST student newspaper's website, where editors publish and readers browse articles.",
