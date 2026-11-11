@@ -19,7 +19,7 @@ export default function Projects() {
               {i + 1}
             </i>
             <h3 className="text-[1.3rem] font-bold tracking-tight">
-              <a href={p.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:underline">{p.title}<Arrow external /></a>
+              {p.url ? <a href={p.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:underline">{p.title}<Arrow external /></a> : p.title}
             </h3>
             <span className="ml-auto whitespace-nowrap text-[0.86rem] text-mute">{t(orgLabels[p.org], lang)}</span>
           </header>

@@ -4,7 +4,7 @@ export type Org = "Infoteam" | "AunionAI" | "Personal";
 
 export interface Project {
   title: string;
-  url: string;
+  url?: string;
   org: Org;
   /** What the service is, for someone who has never used it. */
   summary: L;
@@ -46,7 +46,6 @@ export const projects: Project[] = [
   },
   {
     title: "stemify",
-    url: "https://github.com/dohyun06/stemify",
     org: "Personal",
     summary: {
       en: "Split any song into instrument tracks and practice along — solo or mute any instrument.",
