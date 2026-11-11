@@ -26,6 +26,7 @@ export default function Hero() {
       <div className="mt-7 flex flex-wrap gap-2.5">
         <a className={primaryClass} href="#projects">{t(ui.hero.cta, lang)}<Arrow /></a>
         <a className={buttonClass} href="https://github.com/dohyun06" target="_blank" rel="noopener">GitHub<Arrow external /></a>
+        <a className={buttonClass} href="/blog/">{lang === "ko" ? "블로그" : "Blog"}<Arrow /></a>
       </div>
     </header>
   );
