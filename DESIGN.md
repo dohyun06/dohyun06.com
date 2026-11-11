@@ -15,6 +15,14 @@ colors:
   line-5: "#996cac"
   line-6: "#cd7c2f"
   line-5-ink: "#000000"
+  night-paper: "#0d1424"
+  night-ink: "#e5e9f0"
+  night-mute: "#9ca6b5"
+  night-rule: "#253045"
+  night-blue: "#4d90e0"
+  night-blue-hover: "#7aaeec"
+  night-line-1: "#4d90e0"
+  night-line-1-ink: "#0d1424"
 typography:
   display:
     fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
@@ -128,7 +136,7 @@ The portfolio reads like a clean metro diagram printed on white paper. A reader 
 
 The density is that of a well-set document. Generous section padding and a narrow reading column leave room for hiring readers who scan quickly, while the projects list and stack map hold the detail for anyone who stays. Korean and English share one layout and one type family.
 
-The system refuses the dark terminal portfolio and the bento card grid. Structure comes from hairline rules and whitespace, and colour comes from the real Seoul metro lines.
+The system refuses the dark terminal portfolio and the bento card grid. Its dark theme is the same white page printed at night, not a different personality. Structure comes from hairline rules and whitespace, and colour comes from the real Seoul metro lines.
 
 **Key Characteristics:**
 - White ground, near-black ink, grey secondary text, and six Seoul metro line colours.
@@ -159,7 +167,20 @@ A neutral document palette carries the page, and saturated metro colours appear 
 - **Hairline Grey** (#e5e7eb): Section and project dividers, secondary button and chip borders, the unfilled rail.
 - **Paper** (#ffffff): The page ground, the hollow centre of every ring station, and text on filled controls.
 
+### Night Route (dark theme)
+The dark theme swaps the neutrals and keeps every rule. The page's ink becomes the ground, so the night ground is a deep navy from the ink family rather than neutral black.
+- **Night Paper** (#0d1424): The ground, ring-station centres, and text on filled controls, exactly where Paper sits in light.
+- **Night Ink** (#e5e9f0): Everything Ink carries in light, at 15:1 on the ground.
+- **Night Mute** (#9ca6b5): Supporting copy, at 7.5:1.
+- **Night Hairline** (#253045): Dividers, borders, and the unfilled rail.
+- **Night Route Blue** (#4d90e0): Line 1 and the route colour together, lifted because #0052a4 reaches only 2.4:1 on the night ground. Primary actions fill with it and take Night Paper text (5.6:1); hover lightens to #7aaeec. Line 1 numerals turn Night Paper.
+- Lines 2 to 6 keep their light values and numeral colours; each reaches at least 4.4:1 on the night ground.
+
+The theme follows the operating system until the visitor uses the top bar toggle. The choice is stored under the `theme` key and set as `saved-theme` on the root element before first paint, the same contract as the blog's Quartz theme, so one choice holds across the domain.
+
 ### Named Rules
+**The Night Print Rule.** Dark is a palette swap, never a restyle. No glows, no gradients, no neon line colours; layout, shapes, and every rule here stay as they are in light.
+
 **The Numbered Line Rule.** Project N always wears Seoul metro line N's colour, on its badge, its station strip, its map line, and its legend chip. Colour identifies a project and is never chosen for mood.
 
 **The Interchange Ink Rule.** A technology shared by several projects belongs to no single line, so its station and label turn ink.
@@ -236,7 +257,7 @@ Legend chips under the stack map select a line.
 
 ### Navigation
 - **Route rail (from 1024px):** A fixed 190px rail with five stations spaced 44px apart, labelled at 0.92rem, 600, in mute. A 6px grey track fills with route blue as the page scrolls, reaching each station exactly as its section becomes current. The current station fills with ink and grows to 1.12 scale over 200ms, and its label turns ink at 800.
-- **Top bar:** Name in bold, language toggle, and on small screens a 40px menu button. It is sticky at 95% white below 1024px and static above.
+- **Top bar:** Name in bold, a 40px theme toggle (18px stroke moon, or sun while dark, in mute turning route blue on hover), language toggle, and on small screens a 40px menu button. It is sticky at 95% white below 1024px and static above.
 - **Mobile menu:** A hairline-topped stack of mute links that turn ink on hover and close on selection.
 
 ### Line Badge
@@ -259,7 +280,8 @@ The signature diagram: six project lines fan out on the left, bend at 45 degrees
 - **Do** separate sections and projects with 1px hairline rules and whitespace.
 - **Do** keep the 2px route blue outline with its 3px offset on every keyboard focus state.
 - **Do** reserve the height of any text that appears on interaction, as the map's note line does.
-- **Do** check every layout in both Korean and English.
+- **Do** check every layout in both Korean and English, and in both light and night themes.
+- **Do** reference colour tokens rather than literal hex, so the night palette reaches every element, SVG strokes included.
 
 ### Don't:
 - **Don't** build a dark terminal portfolio or a bento card grid; the direction refuses both.

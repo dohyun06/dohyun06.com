@@ -112,8 +112,8 @@ export const orgLabels: Record<Org, L> = {
 };
 
 /** Seoul metro colour of line N for project N, and the number colour readable on it. */
-export const lineColors = ["#0052a4", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f"];
-export const lineInk = ["#fff", "#111827", "#111827", "#111827", "#000", "#111827"];
+export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f"];
+export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827"];
 
 export interface SkillGroup {
   title: L;

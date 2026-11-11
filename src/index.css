@@ -6,7 +6,22 @@
   --color-rule: #e5e7eb;
   --color-blue: #0052a4;
   --color-blue-dark: #003f80;
+  --color-paper: #fff;
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+:root { --line-1: #0052a4; --line-1-ink: #fff; }
+/* Night route: the light page's ink becomes the ground; line 1 and the route blue lift to stay visible on it. */
+:root[saved-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #e5e9f0;
+  --color-mute: #9ca6b5;
+  --color-rule: #253045;
+  --color-blue: #4d90e0;
+  --color-blue-dark: #7aaeec;
+  --color-paper: #0d1424;
+  --line-1: #4d90e0;
+  --line-1-ink: #0d1424;
 }
 
 html { scroll-padding-top: 72px; }
@@ -14,7 +29,7 @@ html { scroll-padding-top: 72px; }
 @media (min-width: 64rem) { html { scroll-padding-top: 24px; } }
 
 body {
-  background: #fff;
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   line-height: 1.65;
@@ -22,14 +37,14 @@ body {
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--color-blue); color: #fff; }
+::selection { background: var(--color-blue); color: var(--color-paper); }
 :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
 button { cursor: pointer; }
 
 /* Station strip under each project */
 .stops li { position: relative; padding: 19px 16px 0 0; font-size: 0.82rem; font-weight: 600; color: var(--color-mute); }
 .stops li::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 5px; background: var(--line); }
-.stops li::after { content: ""; position: absolute; top: 1px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 3px solid var(--line); }
+.stops li::after { content: ""; position: absolute; top: 1px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--color-paper); border: 3px solid var(--line); }
 .stops li:last-child::before { display: none; }
 /* On phones each wrapped row runs to the edge, so the line reads as continuing. */
 @media (max-width: 47.99rem) {
@@ -42,14 +57,14 @@ button { cursor: pointer; }
 .route li { position: relative; display: grid; padding: 0 0 26px 36px; }
 .route li::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: -6px; width: 5px; background: var(--color-blue); }
 .route li:last-child::before { display: none; }
-.route li::after { content: ""; position: absolute; left: 1px; top: 5px; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 4px solid var(--color-blue); }
+.route li::after { content: ""; position: absolute; left: 1px; top: 5px; width: 19px; height: 19px; border-radius: 50%; background: var(--color-paper); border: 4px solid var(--color-blue); }
 
 /* Stack map */
 .map-track { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .map-hit { fill: none; stroke: transparent; stroke-width: 34; cursor: pointer; }
 .map-line { transition: opacity 0.2s; }
 .map-line.dim { opacity: 0.14; }
-.map-stop { fill: #fff; stroke-width: 3.5; }
+.map-stop { fill: var(--color-paper); stroke-width: 3.5; }
 .map-link { stroke: var(--color-ink); stroke-width: 3; }
 .map-hub { font: 800 19px var(--font-sans); fill: var(--color-ink); }
 .map-name { font: 600 14px var(--font-sans); fill: var(--color-mute); }
@@ -60,6 +75,6 @@ button { cursor: pointer; }
 /* Scroll route rail */
 .rail::before, .rail::after { content: ""; position: absolute; top: 0; bottom: 0; left: 37px; width: 6px; background: var(--color-rule); }
 .rail::after { background: var(--color-blue); transform-origin: top; transform: scaleY(var(--progress)); }
-.rail a::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 4px solid var(--color-ink); transition: background 0.2s, transform 0.2s; }
+.rail a::before { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--color-paper); border: 4px solid var(--color-ink); transition: background 0.2s, transform 0.2s; }
 .rail a[aria-current]::before { background: var(--color-ink); transform: scale(1.12); }
 @media (prefers-reduced-motion: reduce) { .rail a::before, .map-line { transition: none; } }
