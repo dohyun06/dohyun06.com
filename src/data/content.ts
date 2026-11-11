@@ -5,6 +5,8 @@ export type Org = "Infoteam" | "AunionAI" | "Personal";
 export interface Project {
   title: string;
   org: Org;
+  /** What the service is, for someone who has never used it. */
+  summary: L;
   description: L;
   tags: string[];
   note: L;
@@ -14,9 +16,13 @@ export const projects: Project[] = [
   {
     title: "Infoteam Account",
     org: "Infoteam",
+    summary: {
+      en: "GIST's single sign-on — one account to log in to every campus service.",
+      ko: "GIST 통합 로그인 서비스 — 계정 하나로 모든 교내 서비스에 로그인합니다.",
+    },
     description: {
-      en: "A centralized identity provider (SSO) for GIST students — one login for every campus service. Full OAuth 2.1 + OpenID Connect with PKCE, refresh & client-credentials flows, WebAuthn passkeys, and phone verification.",
-      ko: "GIST 학생을 위한 통합 인증(SSO) 서버 — 하나의 로그인으로 모든 교내 서비스를 이용합니다. PKCE·리프레시·클라이언트 자격증명 플로우를 포함한 OAuth 2.1 + OpenID Connect, WebAuthn 패스키, 휴대폰 인증까지 구현했습니다.",
+      en: "Full OAuth 2.1 + OpenID Connect with PKCE, refresh & client-credentials flows, WebAuthn passkeys, and phone verification.",
+      ko: "PKCE·리프레시·클라이언트 자격증명 플로우를 포함한 OAuth 2.1 + OpenID Connect, WebAuthn 패스키, 휴대폰 인증까지 구현했습니다.",
     },
     tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun"],
     note: { en: "OAuth 2.1 · OIDC · Passkeys", ko: "OAuth 2.1 · OIDC · 패스키" },
@@ -24,9 +30,13 @@ export const projects: Project[] = [
   {
     title: "Ziggle",
     org: "Infoteam",
+    summary: {
+      en: "GIST's notice board — every campus announcement in one app, with push alerts.",
+      ko: "GIST 공지 모아보기 앱 — 흩어진 교내 공지를 한곳에서 보고 푸시 알림으로 받습니다.",
+    },
     description: {
-      en: "A notice-aggregation platform for the GIST community. A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability.",
-      ko: "GIST 구성원을 위한 공지 통합 플랫폼. 전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다.",
+      en: "A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability.",
+      ko: "전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다.",
     },
     tags: ["NestJS", "Monorepo", "BullMQ", "Prisma", "FCM", "DeepL", "OTel"],
     note: { en: "Crawler · Queues · Observability", ko: "크롤러 · 큐 · 관측성" },
@@ -34,9 +44,13 @@ export const projects: Project[] = [
   {
     title: "stemify",
     org: "Personal",
+    summary: {
+      en: "Split any song into instrument tracks and practice along — solo the bass, mute the vocals.",
+      ko: "노래를 악기별 트랙으로 나눠 연습하는 웹앱 — 베이스만 듣거나 보컬만 끌 수 있습니다.",
+    },
     description: {
-      en: "Upload a track (or paste a YouTube link) and split it into per-instrument stems. AI separation runs once at upload; all solo / mute / mix happens client-side via the Web Audio API — no server round-trips. Demucs 6-stem + karaoke-MR worker.",
-      ko: "음원을 올리거나 유튜브 링크를 붙여넣으면 악기별 stem으로 분리합니다. AI 분리는 업로드 시 한 번만 수행하고, 이후 솔로·뮤트·믹스는 모두 브라우저의 Web Audio API로 처리해 서버 재요청이 없습니다. Demucs 6분리 + 노래방 MR 워커.",
+      en: "AI separation runs once at upload; all solo / mute / mix happens client-side via the Web Audio API — no server round-trips. Demucs 6-stem + karaoke-MR worker.",
+      ko: "AI 분리는 업로드 시 한 번만 수행하고, 이후 솔로·뮤트·믹스는 모두 브라우저의 Web Audio API로 처리해 서버 재요청이 없습니다. Demucs 6분리 + 노래방 MR 워커.",
     },
     tags: ["React 19", "Web Audio", "NestJS", "FastAPI", "Demucs", "Caddy", "Docker"],
     note: { en: "AI audio · Real-time mixing", ko: "AI 오디오 · 실시간 믹싱" },
@@ -44,9 +58,13 @@ export const projects: Project[] = [
   {
     title: "House Move-Out",
     org: "Infoteam",
+    summary: {
+      en: "Online booking for GIST dorm move-out inspections.",
+      ko: "GIST 기숙사 퇴사 점검 예약 서비스 — 퇴사 전 점검 시간을 온라인으로 잡습니다.",
+    },
     description: {
-      en: "A dormitory move-out inspection system for GIST dorms — students book inspection slots, inspectors manage availability, admins oversee it all. Runs serverless on AWS Lambda with KMS-encrypted secrets, audit logs, and Excel / PDF exports.",
-      ko: "GIST 기숙사 퇴사 점검 시스템 — 학생은 점검 시간을 예약하고, 점검관은 가능 시간을 관리하며, 관리자는 전체를 관장합니다. AWS Lambda 위 서버리스로 동작하며 KMS 암호화 시크릿, 감사 로그, Excel/PDF 내보내기를 지원합니다.",
+      en: "Students book inspection slots, inspectors manage availability, admins oversee it all. Runs serverless on AWS Lambda with KMS-encrypted secrets, audit logs, and Excel / PDF exports.",
+      ko: "학생은 점검 시간을 예약하고, 점검관은 가능 시간을 관리하며, 관리자는 전체를 관장합니다. AWS Lambda 위 서버리스로 동작하며 KMS 암호화 시크릿, 감사 로그, Excel/PDF 내보내기를 지원합니다.",
     },
     tags: ["NestJS", "AWS Lambda", "Prisma", "KMS", "k6", "PostgreSQL"],
     note: { en: "Serverless · Scheduling · k6 load-tested", ko: "서버리스 · 예약 · k6 부하테스트" },
@@ -54,9 +72,13 @@ export const projects: Project[] = [
   {
     title: "AunionAI Dub",
     org: "AunionAI",
+    summary: {
+      en: "Automatic AI dubbing — upload a video and get it back in another language, in the same voice.",
+      ko: "AI 자동 더빙 서비스 — 영상을 올리면 같은 목소리로 다른 언어로 더빙해 돌려줍니다.",
+    },
     description: {
-      en: "An end-to-end AI auto-dubbing platform: source separation → ASR → translation → TTS → voice conversion → re-mux. 10+ specialized GPU microservices with scene-based parallelism, a Spring Boot backend, payments, and real-time WebSocket progress.",
-      ko: "엔드투엔드 AI 자동 더빙 플랫폼: 음원 분리 → 음성 인식 → 번역 → 음성 합성 → 음성 변환 → 재합성. 장면 단위 병렬 처리를 하는 10개 이상의 GPU 마이크로서비스, Spring Boot 백엔드, 결제, 실시간 WebSocket 진행률을 갖췄습니다.",
+      en: "Pipeline: source separation → ASR → translation → TTS → voice conversion → re-mux. 10+ specialized GPU microservices with scene-based parallelism, a Spring Boot backend, payments, and real-time WebSocket progress.",
+      ko: "파이프라인: 음원 분리 → 음성 인식 → 번역 → 음성 합성 → 음성 변환 → 재합성. 장면 단위 병렬 처리를 하는 10개 이상의 GPU 마이크로서비스, Spring Boot 백엔드, 결제, 실시간 WebSocket 진행률을 갖췄습니다.",
     },
     tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
     note: { en: "AI pipeline · Orchestration · Production", ko: "AI 파이프라인 · 오케스트레이션 · 프로덕션" },
@@ -64,9 +86,13 @@ export const projects: Project[] = [
   {
     title: "News",
     org: "Infoteam",
+    summary: {
+      en: "The GIST student newspaper's website, where editors publish and readers browse articles.",
+      ko: "GIST 학보사 웹사이트 — 편집자가 기사를 올리고 독자가 읽는 곳입니다.",
+    },
     description: {
-      en: "Backend for a student-newspaper publishing platform. Editors create and manage categorized articles behind an editor-role guard, readers browse — with distinct reader vs. editor authorization and presigned S3 image uploads.",
-      ko: "학보사 발행 플랫폼의 백엔드. 에디터 역할 가드 뒤에서 편집자가 카테고리별 기사를 작성·관리하고, 독자는 열람합니다. 독자와 편집자 권한을 분리하고 presigned S3 이미지 업로드를 지원합니다.",
+      en: "Editors create and manage categorized articles behind an editor-role guard, readers browse — with distinct reader vs. editor authorization and presigned S3 image uploads.",
+      ko: "에디터 역할 가드 뒤에서 편집자가 카테고리별 기사를 작성·관리하고, 독자는 열람합니다. 독자와 편집자 권한을 분리하고 presigned S3 이미지 업로드를 지원합니다.",
     },
     tags: ["NestJS", "Drizzle", "PostgreSQL", "JWT", "AWS S3", "Bun"],
     note: { en: "Drizzle ORM · Role-based access", ko: "Drizzle ORM · 역할 기반 접근제어" },

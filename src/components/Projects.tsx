@@ -20,7 +20,8 @@ export default function Projects() {
             <h3 className="text-[1.3rem] font-bold tracking-tight">{p.title}</h3>
             <span className="ml-auto whitespace-nowrap text-[0.86rem] text-mute">{t(orgLabels[p.org], lang)}</span>
           </header>
-          <p className="mt-1.5 max-w-[70ch]">{t(p.description, lang)}</p>
+          <p className="mt-1.5 max-w-[70ch] font-semibold">{t(p.summary, lang)}</p>
+          <p className="mt-1 max-w-[70ch] text-mute">{t(p.description, lang)}</p>
           <ol className="stops mt-4 flex flex-wrap gap-y-2.5">
             {p.tags.map((tag) => <li key={tag} className={hubs.includes(tag) ? "hub" : ""}>{tag}</li>)}
           </ol>
