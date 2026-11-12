@@ -70,21 +70,24 @@ button { cursor: pointer; }
 .map-name { font: 600 14px var(--font-sans); fill: var(--color-mute); }
 .map-num { font: 800 17px var(--font-sans); }
 
-/* Draw-in: lines are laid in order, then stations and interchanges appear. The default state stays fully visible. */
-.draw-armed .map-track { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
-.draw-armed .map-station, .draw-armed .map-interchange { opacity: 0; }
-.draw-drawn .map-track { stroke-dasharray: 1 2; transition: stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 90ms), opacity 0.15s calc(var(--i) * 90ms); }
-.draw-drawn .map-station { transition: opacity 0.35s ease-out calc(var(--i) * 90ms + 450ms); }
-.draw-drawn .map-interchange { transition: opacity 0.4s ease-out 1s; }
+/* Screen only, and only while motion is welcome: print and a reduced-motion switch mid-visit show everything at once. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Draw-in: lines are laid in order, then stations and interchanges appear. The default state stays fully visible. */
+  .draw-armed .map-track { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
+  .draw-armed .map-station, .draw-armed .map-interchange { opacity: 0; }
+  .draw-drawn .map-track { stroke-dasharray: 1 2; transition: stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 90ms), opacity 0.15s calc(var(--i) * 90ms); }
+  .draw-drawn .map-station { transition: opacity 0.35s ease-out calc(var(--i) * 90ms + 450ms); }
+  .draw-drawn .map-interchange { transition: opacity 0.4s ease-out 1s; }
 
-/* Station strips and the timeline: each station appears, then its segment runs on to the next. */
-.stops li::before { transform-origin: left; }
-.route li::before { transform-origin: top; }
-.draw-armed > li { opacity: 0; }
-.stops.draw-armed li::before { transform: scaleX(0); }
-.route.draw-armed li::before { transform: scaleY(0); }
-.draw-drawn > li { transition: opacity 0.3s ease-out calc(var(--k) * 110ms); }
-.draw-drawn > li::before { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--k) * 110ms + 120ms); }
+  /* Station strips and the timeline: each station appears, then its segment runs on to the next. */
+  .stops li::before { transform-origin: left; }
+  .route li::before { transform-origin: top; }
+  .draw-armed > li { opacity: 0; }
+  .stops.draw-armed li::before { transform: scaleX(0); }
+  .route.draw-armed li::before { transform: scaleY(0); }
+  .draw-drawn > li { transition: opacity 0.3s ease-out calc(var(--k) * 110ms); }
+  .draw-drawn > li::before { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--k) * 110ms + 120ms); }
+}
 
 .map-scroller { mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent); }
 
