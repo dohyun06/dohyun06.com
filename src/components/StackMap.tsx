@@ -9,7 +9,7 @@ const hubX = [520, 650, 780, 910, 1040];
 const leftX = [90, 220, 350];
 const rightX = [1160, 1270, 1380];
 const bendEnd = 495;
-const leftY = (i: number) => 60 + i * 100;
+const leftY = (i: number) => 60 + i * 80;
 const midY = (i: number) => 170 + i * 54;
 
 const lines = projects.map((p, i) => {
@@ -61,7 +61,7 @@ export default function StackMap() {
         <p className="mt-2.5 max-w-[62ch] text-[0.95rem] text-mute">{t(ui.map.desc, lang)}</p>
       </div>
       <div ref={scroller} className={`map-scroller ${draw} mx-auto mt-4 max-w-[1392px] overflow-x-auto`} tabIndex={0} role="img" aria-label={t(ui.map.desc, lang)}>
-        <svg viewBox="0 0 1440 610" className="mx-auto block h-auto w-full min-w-[1100px]" aria-hidden>
+        <svg viewBox={`0 0 1440 ${leftY(projects.length - 1) + 50}`} className="mx-auto block h-auto w-full min-w-[1100px]" aria-hidden>
           {hubs.map((hub, k) => {
             const ys = projects.flatMap((p, i) => (p.tags.includes(hub) ? [midY(i)] : []));
             return (

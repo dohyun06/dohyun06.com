@@ -23,10 +23,10 @@ export const projects: Project[] = [
       ko: "GIST 통합 로그인 서비스 — 계정 하나로 모든 교내 서비스에 로그인합니다.",
     },
     description: {
-      en: "Full OAuth 2.1 + OpenID Connect with PKCE, refresh & client-credentials flows, WebAuthn passkeys, and phone verification.",
-      ko: "PKCE·리프레시·클라이언트 자격증명 플로우를 포함한 OAuth 2.1 + OpenID Connect, WebAuthn 패스키, 휴대폰 인증까지 구현했습니다.",
+      en: "Full OAuth 2.1 + OpenID Connect with PKCE, refresh & client-credentials flows, WebAuthn passkeys, and phone verification — plus an SDK (React, Flutter, NestJS) that lets any campus service add the login.",
+      ko: "PKCE·리프레시·클라이언트 자격증명 플로우를 포함한 OAuth 2.1 + OpenID Connect, WebAuthn 패스키, 휴대폰 인증까지 구현했고, 교내 서비스가 로그인을 바로 붙이는 SDK(React, Flutter, NestJS)도 만들었습니다.",
     },
-    tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun"],
+    tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun", "Flutter"],
     note: { en: "OAuth 2.1 · OIDC · Passkeys", ko: "OAuth 2.1 · OIDC · 패스키" },
   },
   {
@@ -82,8 +82,8 @@ export const projects: Project[] = [
       ko: "AI 자동 더빙 서비스 — 영상을 올리면 같은 목소리로 다른 언어로 더빙해 돌려줍니다.",
     },
     description: {
-      en: "Pipeline: source separation → ASR → translation → TTS → voice conversion → re-mux. 10+ specialized GPU microservices with scene-based parallelism, a Spring Boot backend, payments, and real-time WebSocket progress.",
-      ko: "파이프라인: 음원 분리 → 음성 인식 → 번역 → 음성 합성 → 음성 변환 → 재합성. 장면 단위 병렬 처리를 하는 10개 이상의 GPU 마이크로서비스, Spring Boot 백엔드, 결제, 실시간 WebSocket 진행률을 갖췄습니다.",
+      en: "Pipeline: source separation → ASR → translation → TTS → voice conversion → re-mux. 10+ specialized GPU microservices with scene-based parallelism, a Spring Boot backend, payments, per-user API keys, and real-time WebSocket progress — plus a QA service that scores the output of every pipeline stage.",
+      ko: "파이프라인: 음원 분리 → 음성 인식 → 번역 → 음성 합성 → 음성 변환 → 재합성. 장면 단위 병렬 처리를 하는 10개 이상의 GPU 마이크로서비스, Spring Boot 백엔드, 결제, 사용자별 API 키, 실시간 WebSocket 진행률을 갖췄고, 파이프라인 단계마다 결과물을 채점하는 QA 서비스도 만들었습니다.",
     },
     tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
     note: { en: "AI pipeline · Orchestration · Production", ko: "AI 파이프라인 · 오케스트레이션 · 프로덕션" },
@@ -103,6 +103,35 @@ export const projects: Project[] = [
     tags: ["NestJS", "Drizzle", "PostgreSQL", "JWT", "AWS S3", "Bun"],
     note: { en: "Drizzle ORM · Role-based access", ko: "Drizzle ORM · 역할 기반 접근제어" },
   },
+  {
+    title: "quilleaf",
+    url: "https://dohyun06.is-a.dev/quilleaf/",
+    org: "Personal",
+    summary: {
+      en: "A note app that opens your Obsidian vault as-is, on desktop and Android.",
+      ko: "Obsidian 볼트를 그대로 여는 노트 앱 — 데스크톱과 안드로이드에서 씁니다.",
+    },
+    description: {
+      en: "Tauri 2 app with a Rust vault and index core and a CodeMirror live-preview editor. Desktop and phone edit the same notes in real time through a self-hosted Yjs / Hocuspocus sync server, and Claude or Codex work in the vault over MCP.",
+      ko: "Rust로 만든 볼트·인덱스 코어와 CodeMirror 라이브 프리뷰 에디터를 갖춘 Tauri 2 앱입니다. 직접 운영하는 Yjs / Hocuspocus 동기화 서버로 데스크톱과 폰이 같은 노트를 실시간으로 함께 편집하고, Claude·Codex가 MCP로 볼트를 읽고 씁니다.",
+    },
+    tags: ["Tauri 2", "Rust", "React", "CodeMirror", "Yjs", "MCP"],
+    note: { en: "Desktop + Android · Real-time sync · MCP", ko: "데스크톱 + 안드로이드 · 실시간 동기화 · MCP" },
+  },
+  {
+    title: "Physi-C",
+    org: "Personal",
+    summary: {
+      en: "A small C-like language where physical units are part of the type — a compiler course project.",
+      ko: "물리 단위가 타입인 C 계열 언어 — 컴파일러 수업 텀 프로젝트입니다.",
+    },
+    description: {
+      en: "Adding metres to seconds is a compile error, km and m convert exactly, and results print with the right significant figures. The compiler emits x86-64 assembly, with a hand-written assembly runtime for decimal arithmetic.",
+      ko: "m와 s를 더하면 컴파일 에러가 나고, km와 m는 정확히 변환되며, 결과는 유효숫자에 맞춰 출력됩니다. 컴파일러는 x86-64 어셈블리를 내고, decimal 산술은 손으로 쓴 어셈블리 런타임이 맡습니다.",
+    },
+    tags: ["Python", "Lark", "x86-64", "Docker"],
+    note: { en: "Unit types · Compiler · x86-64", ko: "단위 타입 · 컴파일러 · x86-64" },
+  },
 ];
 
 export const orgLabels: Record<Org, L> = {
@@ -112,8 +141,8 @@ export const orgLabels: Record<Org, L> = {
 };
 
 /** Seoul metro colour of line N for project N, and the number colour readable on it. */
-export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f"];
-export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827"];
+export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f", "#747f00", "#e6186c"];
+export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827", "#fff", "#fff"];
 
 export interface SkillGroup {
   title: L;
@@ -123,23 +152,23 @@ export interface SkillGroup {
 export const skills: SkillGroup[] = [
   {
     title: { en: "Languages", ko: "언어" },
-    items: ["C", "C++", "C#", "Java", "TypeScript", "JavaScript", "Python", "HTML", "CSS"],
+    items: ["C", "C++", "C#", "Java", "TypeScript", "JavaScript", "Python", "Rust", "Dart", "HTML", "CSS"],
   },
   {
     title: { en: "Frontend", ko: "프론트엔드" },
-    items: ["React", "React Native", "Expo", "Preact", "Quartz", "Tailwind CSS", "Sass", "D3.js", "Vite"],
+    items: ["React", "React Native", "Expo", "Flutter", "Tauri", "CodeMirror", "Preact", "Quartz", "Tailwind CSS", "Sass", "D3.js", "Vite"],
   },
   {
     title: { en: "Backend", ko: "백엔드" },
     items: [
       "NestJS", "Node.js", "Express", "Spring", "FastAPI", "Socket.io",
-      "Prisma", "Drizzle", "PostgreSQL", "MySQL", "OAuth", "WebAuthn", "JWT", "Flyway",
+      "Prisma", "Drizzle", "PostgreSQL", "MySQL", "SQLite", "Yjs", "OAuth", "WebAuthn", "JWT", "Flyway",
     ],
   },
   {
     title: { en: "DevOps", ko: "DevOps" },
     items: [
-      "Docker", "Kubernetes", "AWS", "Oracle Cloud", "Vercel",
+      "Docker", "Kubernetes", "AWS", "Oracle Cloud", "Vercel", "Cloudflare",
       "Redis", "ArgoCD", "GitHub Actions", "Nginx", "Caddy",
     ],
   },
@@ -196,7 +225,7 @@ export const timeline: TimelineItem[] = [
   {
     date: "2025.03 — present",
     kind: "work",
-    title: { en: "Full-stack Developer", ko: "풀스택 개발자" },
+    title: { en: "Developer", ko: "개발자" },
     org: { en: "Infoteam — GIST in-house development team", ko: "인포팀 — GIST 교내 개발팀" },
   },
   {
@@ -217,7 +246,7 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { num: "6", label: { en: "Featured projects", ko: "대표 프로젝트" } },
+  { num: "8", label: { en: "Featured projects", ko: "대표 프로젝트" } },
   { num: "2", label: { en: "Teams — Infoteam & AunionAI", ko: "소속 팀 — 인포팀 & AunionAI" } },
   { num: "3+", label: { en: "Hackathon awards", ko: "해커톤 수상" } },
 ];
@@ -243,23 +272,23 @@ export const ui = {
   about: {
     title: { en: "A developer who ships full systems.", ko: "완성된 시스템을 만드는 개발자." },
     p1: {
-      en: "I'm an undergraduate at GIST working across two teams — a full-stack developer at Infoteam, GIST's in-house dev group, and a researcher at AunionAI, where I build production AI systems.",
-      ko: "저는 두 팀에서 활동하는 GIST 학부생입니다 — GIST 교내 개발팀 Infoteam의 풀스택 개발자이자, 프로덕션 AI 시스템을 만드는 AunionAI의 연구원입니다.",
+      en: "I'm an undergraduate at GIST working across two teams — a developer at Infoteam, GIST's in-house dev group, and a researcher at AunionAI, where I build production AI systems.",
+      ko: "저는 두 팀에서 활동하는 GIST 학부생입니다 — GIST 교내 개발팀 Infoteam의 개발자이자, 프로덕션 AI 시스템을 만드는 AunionAI의 연구원입니다.",
     },
     p2: {
-      en: "My work spans OAuth 2.1 / OpenID Connect identity providers, crawler-driven notice platforms, dormitory logistics on serverless infrastructure, and GPU-heavy AI dubbing & stem-separation pipelines. I care about type-safe contracts, clean queues, and infrastructure that just works.",
-      ko: "제 작업은 OAuth 2.1 / OpenID Connect 인증 서버, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, 그리고 GPU 집약적인 AI 더빙·음원 분리 파이프라인을 아우릅니다. 타입 안전한 계약, 깔끔한 큐, 그리고 문제없이 돌아가는 인프라를 중요하게 생각합니다.",
+      en: "My work spans OAuth 2.1 / OpenID Connect identity providers, crawler-driven notice platforms, dormitory logistics on serverless infrastructure, GPU-heavy AI dubbing & stem-separation pipelines, a cross-platform note app with real-time sync, and a compiler. I care about type-safe contracts, clean queues, and infrastructure that just works.",
+      ko: "제 작업은 OAuth 2.1 / OpenID Connect 인증 서버, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, GPU 집약적인 AI 더빙·음원 분리 파이프라인, 실시간 동기화되는 크로스플랫폼 노트 앱, 그리고 컴파일러까지 아우릅니다. 타입 안전한 계약, 깔끔한 큐, 그리고 문제없이 돌아가는 인프라를 중요하게 생각합니다.",
     },
     p3: {
-      en: "I work across C/C++, Java, TypeScript, and Python, and I like moving between the browser, the server, and the model.",
-      ko: "C/C++, Java, TypeScript, Python을 다루며, 브라우저·서버·모델 사이를 오가는 일을 좋아합니다.",
+      en: "I work across C/C++, Java, TypeScript, Python, and Rust, and I like moving between the browser, the server, and the model.",
+      ko: "C/C++, Java, TypeScript, Python, Rust를 다루며, 브라우저·서버·모델 사이를 오가는 일을 좋아합니다.",
     },
   },
   projects: {
     title: { en: "Things I've built.", ko: "제가 만든 것들." },
     desc: {
-      en: "Production backends and full-stack systems — from GIST-wide SSO to AI-powered media pipelines.",
-      ko: "GIST 전역 SSO부터 AI 미디어 파이프라인까지 — 프로덕션 백엔드와 풀스택 시스템입니다.",
+      en: "Production services, apps, and tools — from GIST-wide SSO to AI media pipelines and a note app.",
+      ko: "GIST 전역 SSO부터 AI 미디어 파이프라인, 노트 앱까지 — 직접 만들어 운영하는 서비스와 도구입니다.",
     },
   },
   map: {
@@ -279,8 +308,8 @@ export const ui = {
   contact: {
     title: { en: "Let's build something.", ko: "함께 만들어요." },
     desc: {
-      en: "Open to collaboration, interesting problems, and good conversations about backends, systems, and AI.",
-      ko: "협업, 흥미로운 문제, 그리고 백엔드·시스템·AI에 대한 좋은 대화를 언제나 환영합니다.",
+      en: "Open to collaboration, interesting problems, and good conversations about software, systems, and AI.",
+      ko: "협업, 흥미로운 문제, 그리고 소프트웨어·시스템·AI에 대한 좋은 대화를 언제나 환영합니다.",
     },
     github: { en: "GitHub", ko: "GitHub" },
     email: { en: "Email me", ko: "이메일 보내기" },
@@ -290,8 +319,8 @@ export const ui = {
     back: { en: "Portfolio", ko: "포트폴리오" },
     print: { en: "Print / PDF", ko: "인쇄 / PDF" },
     role: {
-      en: "Full-stack Developer · AI Researcher · GIST undergraduate",
-      ko: "풀스택 개발자 · AI 연구원 · GIST 학부생",
+      en: "Developer · AI Researcher · GIST undergraduate",
+      ko: "개발자 · AI 연구원 · GIST 학부생",
     },
     work: { en: "Experience", ko: "경력" },
     projects: { en: "Projects", ko: "프로젝트" },

@@ -60,3 +60,5 @@ GitHub에서 release를 publish하면 `.github/workflows/deploy.yml`이 빌드�
 - **House Move-Out** — 기숙사 퇴사 점검, 서버리스 (Infoteam)
 - **AunionAI Dub** — AI 자동 더빙 파이프라인 (AunionAI)
 - **News** — 학보사 발행 플랫폼 백엔드 (Infoteam)
+- **quilleaf** — Obsidian 볼트를 여는 Tauri 노트 앱, 실시간 동기화 + MCP (개인)
+- **Physi-C** — 물리 단위 타입 언어와 x86-64 컴파일러 (개인)
