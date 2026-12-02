@@ -118,20 +118,6 @@ export const projects: Project[] = [
     tags: ["Tauri 2", "Rust", "React", "CodeMirror", "Yjs", "MCP"],
     note: { en: "Desktop + Android · Real-time sync · MCP", ko: "데스크톱 + 안드로이드 · 실시간 동기화 · MCP" },
   },
-  {
-    title: "Physi-C",
-    org: "Personal",
-    summary: {
-      en: "A small C-like language where physical units are part of the type — a compiler course project.",
-      ko: "물리 단위가 타입인 C 계열 언어 — 컴파일러 수업 텀 프로젝트입니다.",
-    },
-    description: {
-      en: "Adding metres to seconds is a compile error, km and m convert exactly, and results print with the right significant figures. The compiler emits x86-64 assembly, with a hand-written assembly runtime for decimal arithmetic.",
-      ko: "m와 s를 더하면 컴파일 에러가 나고, km와 m는 정확히 변환되며, 결과는 유효숫자에 맞춰 출력됩니다. 컴파일러는 x86-64 어셈블리를 내고, decimal 산술은 손으로 쓴 어셈블리 런타임이 맡습니다.",
-    },
-    tags: ["Python", "Lark", "x86-64", "Docker"],
-    note: { en: "Unit types · Compiler · x86-64", ko: "단위 타입 · 컴파일러 · x86-64" },
-  },
 ];
 
 export const orgLabels: Record<Org, L> = {
@@ -141,8 +127,8 @@ export const orgLabels: Record<Org, L> = {
 };
 
 /** Seoul metro colour of line N for project N, and the number colour readable on it. */
-export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f", "#747f00", "#e6186c"];
-export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827", "#fff", "#fff"];
+export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f", "#747f00"];
+export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827", "#fff"];
 
 export interface SkillGroup {
   title: L;
@@ -246,7 +232,7 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { num: "8", label: { en: "Featured projects", ko: "대표 프로젝트" } },
+  { num: "7", label: { en: "Featured projects", ko: "대표 프로젝트" } },
   { num: "2", label: { en: "Teams — Infoteam & AunionAI", ko: "소속 팀 — 인포팀 & AunionAI" } },
   { num: "3+", label: { en: "Hackathon awards", ko: "해커톤 수상" } },
 ];
@@ -264,8 +250,8 @@ export const ui = {
     badge: { en: "Available for collaboration", ko: "협업 가능" },
     title1: { en: "Hi, I'm Dohyun.", ko: "안녕하세요, 김도현입니다." },
     sub: {
-      en: "I study at GIST, build campus services at Infoteam, and research AI audio systems at AunionAI.",
-      ko: "GIST에서 공부하며 Infoteam에서는 교내 서비스를 만들고, AunionAI에서는 AI 오디오 시스템을 연구합니다.",
+      en: "GIST student building campus services at Infoteam and AI audio systems at AunionAI.",
+      ko: "GIST에서 공부하며 Infoteam과 AunionAI에서 교내 서비스와 AI 오디오 시스템을 만듭니다.",
     },
     cta: { en: "View Projects", ko: "프로젝트 보기" },
   },
@@ -276,8 +262,8 @@ export const ui = {
       ko: "저는 두 팀에서 활동하는 GIST 학부생입니다 — GIST 교내 개발팀 Infoteam의 개발자이자, 프로덕션 AI 시스템을 만드는 AunionAI의 연구원입니다.",
     },
     p2: {
-      en: "My work spans OAuth 2.1 / OpenID Connect identity providers, crawler-driven notice platforms, dormitory logistics on serverless infrastructure, GPU-heavy AI dubbing & stem-separation pipelines, a cross-platform note app with real-time sync, and a compiler. I care about type-safe contracts, clean queues, and infrastructure that just works.",
-      ko: "제 작업은 OAuth 2.1 / OpenID Connect 인증 서버, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, GPU 집약적인 AI 더빙·음원 분리 파이프라인, 실시간 동기화되는 크로스플랫폼 노트 앱, 그리고 컴파일러까지 아우릅니다. 타입 안전한 계약, 깔끔한 큐, 그리고 문제없이 돌아가는 인프라를 중요하게 생각합니다.",
+      en: "My work spans OAuth 2.1 / OpenID Connect identity providers, crawler-driven notice platforms, dormitory logistics on serverless infrastructure, GPU-heavy AI dubbing & stem-separation pipelines, and a cross-platform note app with real-time sync. I care about type-safe contracts, clean queues, and infrastructure that just works.",
+      ko: "제 작업은 OAuth 2.1 / OpenID Connect 인증 서버, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, GPU 집약적인 AI 더빙·음원 분리 파이프라인, 그리고 실시간 동기화되는 크로스플랫폼 노트 앱까지 아우릅니다. 타입 안전한 계약, 깔끔한 큐, 그리고 문제없이 돌아가는 인프라를 중요하게 생각합니다.",
     },
     p3: {
       en: "I work across C/C++, Java, TypeScript, Python, and Rust, and I like moving between the browser, the server, and the model.",
