@@ -55,7 +55,7 @@ GitHub에서 release를 publish하면 `.github/workflows/deploy.yml`이 빌드�
 ## 수록 프로젝트
 
 - **Infoteam Account** — GIST 통합 인증(SSO), OAuth 2.1 / OIDC (Infoteam)
-- **Ziggle** — 공지 통합 플랫폼, 크롤러 + FCM (Infoteam)
+- **Ziggle** — 공지 통합 플랫폼, 백엔드·웹·Flutter 앱, 크롤러 + FCM (Infoteam)
 - **stemify** — AI 음원 stem 분리, Web Audio 실시간 믹싱 (개인)
 - **House Move-Out** — 기숙사 퇴사 점검, 서버리스 (Infoteam)
 - **AunionAI Dub** — AI 자동 더빙 파이프라인 (AunionAI)

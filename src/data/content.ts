@@ -38,11 +38,11 @@ export const projects: Project[] = [
       ko: "GIST 공지 모아보기 앱 — 흩어진 교내 공지를 한곳에서 보고 푸시 알림으로 받습니다.",
     },
     description: {
-      en: "A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability.",
-      ko: "전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다.",
+      en: "A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability. I work across the NestJS backend, the React web app, and the Flutter mobile app.",
+      ko: "전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다. NestJS 백엔드, React 웹, Flutter 모바일 앱을 함께 맡고 있습니다.",
     },
-    tags: ["NestJS", "Monorepo", "BullMQ", "Prisma", "FCM", "DeepL", "OTel"],
-    note: { en: "Crawler · Queues · Observability", ko: "크롤러 · 큐 · 관측성" },
+    tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM", "OTel"],
+    note: { en: "Web + Mobile · Crawler · Queues", ko: "웹 + 모바일 · 크롤러 · 큐" },
   },
   {
     title: "stemify",
