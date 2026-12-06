@@ -77,8 +77,12 @@ export const projects: Project[] = [
         ko: "동시 요청이 잔액 확인을 함께 통과해 크레딧이 음수가 될 수 있어서, 작업 전에 조건부 UPDATE로 크레딧을 원자적으로 예약하고 실패하면 환불하게 했습니다.",
       },
       {
-        en: "Refresh tokens could be used twice at once, old JWTs kept a changed role, encoded paths slipped past checks, and signup could skip email verification, so I added atomic token use, invalidation on role change, decoded-path checks, and server-issued verification tokens.",
-        ko: "리프레시 토큰을 동시에 두 번 쓸 수 있고, 권한이 바뀌어도 옛 JWT가 남고, 인코딩된 경로가 검사를 빠져나가고, 이메일 인증을 건너뛸 수 있어서, 토큰 원자적 소비·권한 변경 시 무효화·디코딩된 경로 검사·서버 발급 인증 토큰으로 막았습니다.",
+        en: "Two refresh requests arriving together could each mint a new token from the same one, and JWTs already issued kept a role after it changed. Tokens are now taken out of Redis and deleted in one step (GETDEL) so only one request wins, and a role change revokes that user's tokens.",
+        ko: "리프레시 요청이 동시에 오면 같은 토큰으로 새 토큰이 두 번 발급되고, 권한을 바꿔도 이미 발급된 JWT에는 옛 권한이 남아 있었습니다. Redis에서 토큰을 꺼내는 동시에 지우게(GETDEL) 해서 한 요청만 통과시키고, 권한이 바뀌면 그 사용자의 토큰을 무효화했습니다.",
+      },
+      {
+        en: "Calling /signup directly skipped email verification, and encoded paths like %2e%2e slipped past the \"..\" check. Signup now needs a single-use token the server issues once the email is verified, and encoded paths are rejected outright.",
+        ko: "/signup을 직접 호출하면 이메일 인증을 건너뛸 수 있었고, %2e%2e처럼 인코딩된 경로는 \"..\" 검사를 빠져나갔습니다. 이메일 인증을 마치면 서버가 내주는 1회용 토큰이 있어야 가입되게 하고, 인코딩된 경로는 아예 거부하게 했습니다.",
       },
       {
         en: "All services shared one API key, so a single leak exposed every service. I gave each service its own Ed25519 key for signed JWTs and webhooks.",
