@@ -159,7 +159,7 @@ export const projects: Project[] = [
     highlights: [
       {
         en: "Autosave could overwrite edits another program made to the same note, so saves now check whether the file changed and keep a conflict copy if it did.",
-        ko: "다른 프로그램이 고친 노트를 자동 저장이 덮어쓸 수 있어서, 저장 전에 파일이 바뀌었는지 확인하고 바뀌었으면 충돌 사본을 남기게 했습니다.",
+        ko: "다른 프로그램이 고친 노트를 자동 저장이 덮어쓸 수 있어서, 저장 전에 파일이 변경되었는지 확인하고 변경되었으면 충돌 사본을 남기게 했습니다.",
       },
       {
         en: "Obsidian took 14.5 s to open the same 776-file vault while loading 20 plugins, so quilleaf builds those features in and loads them only when needed. The first note appears in 0.65-0.76 s.",
