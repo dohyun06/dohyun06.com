@@ -25,8 +25,8 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Search scanned raw HTML, so it was slow and matched markup. I stored plain text in its own column and added a pg_trgm GIN index, and searches of three or more characters dropped from about 500 ms to 2-7 ms.",
-        ko: "HTML 원문을 그대로 훑던 검색이 느리고 마크업에도 걸려서, 평문을 따로 저장하고 pg_trgm GIN 인덱스를 걸었습니다. 세 글자 이상 검색이 약 500ms에서 2~7ms로 빨라졌습니다.",
+        en: "Search scanned raw HTML, so it was slow and matched markup. I stored plain text in its own column and added a pg_trgm GIN index. In production, searches that took 5 to 30+ seconds now finish within 800 ms.",
+        ko: "HTML 원문을 그대로 훑던 검색이 느리고 마크업에도 걸려서, 평문을 따로 저장하고 pg_trgm GIN 인덱스를 걸었습니다. 운영 환경에서 5초에서 30초 넘게 걸리던 검색이 800ms 안으로 줄었습니다.",
       },
     ],
     tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
