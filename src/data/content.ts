@@ -93,7 +93,7 @@ export const projects: Project[] = [
     url: "https://moving-out.gistory.me",
     org: "Infoteam",
     summary: {
-      en: "Online booking for GIST dorm move-out inspections: students book slots and inspectors set availability, running serverless on AWS Lambda.",
+      en: "A management service for GIST dorm move-out inspections: students book slots and inspectors set availability, running serverless on AWS Lambda.",
       ko: "GIST 기숙사 퇴사 검사 관리 서비스입니다. 학생은 시간을 예약하고 검사자는 가능한 시간을 정하며, AWS Lambda에서 서버리스로 돕니다.",
     },
     highlights: [
