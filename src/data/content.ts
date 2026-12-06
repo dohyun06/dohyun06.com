@@ -48,8 +48,8 @@ export const projects: Project[] = [
     title: "Icarus",
     org: "Infoteam",
     summary: {
-      en: "Infoteam's infrastructure team — runs the Kubernetes cluster behind 13 campus services with GitOps.",
-      ko: "인포팀의 인프라 팀 — 교내 서비스 13개가 올라가는 쿠버네티스 클러스터를 GitOps로 운영합니다.",
+      en: "The infrastructure team within Infoteam — runs the Kubernetes cluster behind 13 campus services with GitOps.",
+      ko: "인포팀 내 인프라 팀 — 교내 서비스 13개가 올라가는 쿠버네티스 클러스터를 GitOps로 운영합니다.",
     },
     description: {
       en: "A k3s cluster spanning AWS and on-campus servers, deployed with Argo CD, with DNS and S3 managed in Terraform. I brought House Move-Out and News onto the cluster end to end — deployments, certificates, Infisical secrets, Argo CD apps, and DNS — and handle operations like rollbacks and secret rotation.",
