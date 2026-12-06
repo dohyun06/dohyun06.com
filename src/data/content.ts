@@ -323,7 +323,6 @@ export const ui = {
   },
   projects: {
     title: { en: "Things I've built.", ko: "제가 만든 것들." },
-    highlights: { en: "Problems I solved", ko: "해결한 문제" },
     desc: {
       en: "Services, apps, and tools I build and run, from GIST-wide SSO to AI media pipelines and a note app.",
       ko: "GIST 통합 로그인부터 AI 미디어 파이프라인, 노트 앱까지 직접 만들고 운영하는 서비스와 도구입니다.",
