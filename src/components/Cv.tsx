@@ -78,7 +78,7 @@ export default function Cv() {
                   right={p.url?.replace(/^https?:\/\//, "")}
                 />
                 <ul className="mt-1 list-disc pl-5 marker:text-[#9ca3af]">
-                  <li className="whitespace-pre-line">{t(p.summary, lang)}</li>
+                  {t(p.summary, lang).split("\n").map((line) => <li key={line}>{line}</li>)}
                   {p.highlights?.map((h) => <li key={h.en}>{t(h, lang)}</li>)}
                   <li className="text-[#4b5563]">{p.tags.join(", ")}</li>
                 </ul>

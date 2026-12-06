@@ -8,7 +8,7 @@ export interface Project {
   org: Org;
   /** What the service is and what I did on it. */
   summary: L;
-  /** Problems I hit and how I fixed them, one sentence each. */
+  /** Problems I hit and how I fixed them, one sentence each. Shown on the CV only. */
   highlights?: L[];
   tags: string[];
   note: L;

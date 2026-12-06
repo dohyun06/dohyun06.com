@@ -9,12 +9,11 @@ import { lineColors, lineInk, orgLabels, projects, ui } from "../data/content";
 export default function Projects() {
   const { lang } = useLang();
   return (
-    <Section id="projects" title={ui.projects.title} desc={ui.projects.desc} wide>
-      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
+    <Section id="projects" title={ui.projects.title} desc={ui.projects.desc}>
       {projects.map((p, i) => (
         <article
           key={p.title}
-          className="border-t border-rule pt-6"
+          className="mb-8 border-b border-rule pb-8 last:mb-0 last:border-0 last:pb-0"
           style={{ "--line": lineColors[i] } as React.CSSProperties}
         >
           <header className="flex flex-wrap items-center gap-2.5">
@@ -26,16 +25,11 @@ export default function Projects() {
             </h3>
             <span className="ml-auto whitespace-nowrap text-[0.86rem] text-mute">{t(orgLabels[p.org], lang)}</span>
           </header>
-          <p className="mt-1.5 max-w-[70ch] whitespace-pre-line">{t(p.summary, lang)}</p>
-          {p.highlights && (
-            <ul className="mt-2 max-w-[70ch] list-disc pl-5 text-[0.95rem] text-mute marker:text-[var(--line)]">
-              {p.highlights.map((h) => <li key={h.en} className="mt-1">{t(h, lang)}</li>)}
-            </ul>
-          )}
+          {/* the portfolio keeps the first line; the CV prints the whole summary and the highlights */}
+          <p className="mt-1.5 max-w-[70ch]">{t(p.summary, lang).split("\n")[0]}</p>
           <Stops tags={p.tags} />
         </article>
       ))}
-      </div>
     </Section>
   );
 }
