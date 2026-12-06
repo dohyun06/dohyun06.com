@@ -25,8 +25,7 @@ export default function Projects() {
             </h3>
             <span className="ml-auto whitespace-nowrap text-[0.86rem] text-mute">{t(orgLabels[p.org], lang)}</span>
           </header>
-          <p className="mt-1.5 max-w-[70ch] font-semibold">{t(p.summary, lang)}</p>
-          <p className="mt-1 max-w-[70ch] text-mute">{t(p.description, lang)}</p>
+          <p className="mt-1.5 max-w-[70ch]">{t(p.summary, lang)}</p>
           {p.highlights && (
             <details className="group mt-2 max-w-[70ch]">
               <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-[0.92rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">

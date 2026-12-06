@@ -6,9 +6,8 @@ export interface Project {
   title: string;
   url?: string;
   org: Org;
-  /** What the service is, for someone who has never used it. */
+  /** What the service is and what I did on it. */
   summary: L;
-  description: L;
   /** Problems I hit and how I fixed them, one sentence each. */
   highlights?: L[];
   tags: string[];
@@ -21,25 +20,13 @@ export const projects: Project[] = [
     url: "https://ziggle.gistory.me",
     org: "Infoteam",
     summary: {
-      en: "GIST's notice board. Every campus announcement lands in one app, with push alerts.",
-      ko: "GIST 공지 모아보기 앱입니다. 여기저기 흩어진 교내 공지를 한곳에서 보고 푸시 알림으로 받습니다.",
-    },
-    description: {
-      en: "A crawler collects official notices, and users filter, tag, and get FCM push alerts. I work on the NestJS backend, the React web app, and the Flutter app.",
-      ko: "크롤러가 공식 공지를 모으고, 사용자는 걸러 보고 태그를 달고 FCM 푸시로 받습니다. NestJS 백엔드와 React 웹, Flutter 앱을 같이 맡고 있습니다.",
+      en: "GIST's notice board: a crawler gathers scattered campus notices into one app with FCM push alerts. I work on the NestJS backend, the React web app, and the Flutter app.",
+      ko: "흩어진 GIST 교내 공지를 크롤러로 모아 한곳에서 보고 FCM 푸시로 받는 앱입니다. NestJS 백엔드와 React 웹, Flutter 앱을 맡고 있습니다.",
     },
     highlights: [
       {
         en: "Rebuilt search, which matched raw HTML and URLs, on a cleaned text column with a pg_trgm index.",
         ko: "원본 HTML·URL까지 걸리던 검색을 정제 텍스트 컬럼과 pg_trgm 인덱스로 다시 만들었습니다.",
-      },
-      {
-        en: "Stored titles and previews so notice lists no longer load full bodies.",
-        ko: "공지 목록이 본문 전체를 읽지 않도록 제목·미리보기를 따로 저장했습니다.",
-      },
-      {
-        en: "Changed the login flow without locking out older app versions.",
-        ko: "로그인 방식을 바꾸면서도 구버전 앱이 계속 로그인되게 했습니다.",
       },
     ],
     tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
@@ -50,12 +37,8 @@ export const projects: Project[] = [
     url: "https://account.gistory.me",
     org: "Infoteam",
     summary: {
-      en: "GIST's single sign-on: one account for every campus service.",
-      ko: "GIST 통합 로그인 서비스입니다. 계정 하나로 모든 교내 서비스에 로그인합니다.",
-    },
-    description: {
-      en: "OAuth 2.1 and OpenID Connect with passkeys and phone verification, plus an SDK for React, Flutter, and NestJS.",
-      ko: "패스키와 휴대폰 인증을 갖춘 OAuth 2.1 + OpenID Connect 서버와 React·Flutter·NestJS용 SDK를 만들었습니다.",
+      en: "GIST's single sign-on for every campus service: an OAuth 2.1 and OpenID Connect server with passkeys and phone verification, plus an SDK for React, Flutter, and NestJS.",
+      ko: "계정 하나로 모든 교내 서비스에 로그인하는 GIST 통합 로그인입니다. 패스키와 휴대폰 인증을 갖춘 OAuth 2.1 + OpenID Connect 서버와 React·Flutter·NestJS용 SDK를 만들었습니다.",
     },
     highlights: [
       {
@@ -63,12 +46,8 @@ export const projects: Project[] = [
         ko: "이메일 입력 없이 로그인하는 패스키를 1회용 챌린지로 구현했습니다.",
       },
       {
-        en: "Fixed an SDK race that revived sessions after logout, on web and Flutter.",
-        ko: "로그아웃 뒤 세션이 되살아나던 SDK 경쟁 상태를 웹·Flutter에서 고쳤습니다.",
-      },
-      {
-        en: "Rate-limited SMS verification requests.",
-        ko: "인증 SMS 요청 횟수를 제한했습니다.",
+        en: "In the web and Flutter SDKs, a login or token refresh still in flight at logout could finish afterward and write its tokens back. Results that arrive after logout are now discarded.",
+        ko: "로그아웃 직전에 시작된 로그인·토큰 갱신이 로그아웃 뒤에 끝나면서 토큰을 다시 저장해 세션이 되살아났습니다. 웹·Flutter SDK에서 로그아웃 이후 도착한 결과는 버리도록 고쳤습니다.",
       },
     ],
     tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun", "Flutter"],
@@ -78,12 +57,8 @@ export const projects: Project[] = [
     title: "Icarus",
     org: "Infoteam",
     summary: {
-      en: "The infrastructure team within Infoteam. It runs the Kubernetes cluster behind 13 campus services with GitOps.",
-      ko: "인포팀 안의 인프라 팀입니다. 교내 서비스 13개가 올라가 있는 쿠버네티스 클러스터를 GitOps로 운영합니다.",
-    },
-    description: {
-      en: "A k3s cluster across AWS and campus servers, deployed with Argo CD and managed with Terraform. I onboarded House Move-Out and News and handle rollbacks and secret rotation.",
-      ko: "AWS와 교내 서버를 묶은 k3s 클러스터를 Argo CD와 Terraform으로 운영합니다. House Move-Out과 News를 클러스터에 올렸고, 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
+      en: "The infrastructure team within Infoteam, running the k3s cluster behind 13 campus services with Argo CD and Terraform. I onboarded House Move-Out and News and handle rollbacks and secret rotation.",
+      ko: "인포팀 안의 인프라 팀으로, 교내 서비스 13개가 올라간 k3s 클러스터를 Argo CD와 Terraform으로 운영합니다. House Move-Out과 News를 클러스터에 올렸고 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
     },
     tags: ["Kubernetes", "Argo CD", "Terraform", "Cloudflare", "Infisical", "cert-manager"],
     note: { en: "K8s · GitOps · IaC", ko: "K8s · GitOps · IaC" },
@@ -93,12 +68,8 @@ export const projects: Project[] = [
     url: "https://app.aunionai.ai",
     org: "AunionAI",
     summary: {
-      en: "Automatic AI dubbing. Upload a video and get it back in another language, in the same voice.",
-      ko: "AI 자동 더빙 서비스입니다. 영상을 올리면 같은 목소리로 다른 언어 더빙을 입혀 돌려줍니다.",
-    },
-    description: {
-      en: "GPU microservices run the dubbing pipeline behind a Spring Boot backend. I work on the backend: credits, security, API keys, and service-to-service auth.",
-      ko: "GPU 마이크로서비스가 더빙 파이프라인을 돌리고 Spring Boot 백엔드가 이를 조율합니다. 저는 백엔드에서 크레딧, 보안, API 키, 서비스 간 인증을 맡고 있습니다.",
+      en: "AI dubbing that returns your video in another language, in the same voice, with a Spring Boot backend coordinating GPU microservices.",
+      ko: "영상을 올리면 같은 목소리로 다른 언어 더빙을 입혀 주는 AI 더빙 서비스로, Spring Boot 백엔드가 GPU 마이크로서비스를 조율합니다.",
     },
     highlights: [
       {
@@ -122,12 +93,8 @@ export const projects: Project[] = [
     url: "https://moving-out.gistory.me",
     org: "Infoteam",
     summary: {
-      en: "Online booking for GIST dorm move-out inspections.",
-      ko: "GIST 기숙사 퇴사 점검 예약 서비스입니다. 퇴사 전 점검 시간을 온라인으로 잡습니다.",
-    },
-    description: {
-      en: "Students book slots, inspectors set availability, and admins manage it all, on serverless AWS Lambda.",
-      ko: "학생은 점검 시간을 예약하고 점검관은 가능한 시간을 정하며 관리자가 전체를 관리합니다. AWS Lambda에서 서버리스로 돕니다.",
+      en: "Online booking for GIST dorm move-out inspections: students book slots and inspectors set availability, running serverless on AWS Lambda.",
+      ko: "GIST 기숙사 퇴사 점검 예약 서비스입니다. 학생은 시간을 예약하고 점검관은 가능한 시간을 정하며, AWS Lambda에서 서버리스로 돕니다.",
     },
     highlights: [
       {
@@ -150,12 +117,8 @@ export const projects: Project[] = [
     title: "stemify",
     org: "Personal",
     summary: {
-      en: "Split any song into instrument tracks and practice along, soloing or muting any instrument.",
-      ko: "노래를 악기별 트랙으로 나눠 연습하는 웹앱입니다. 원하는 악기만 골라 듣거나 뺄 수 있습니다.",
-    },
-    description: {
-      en: "Separation runs once at upload; soloing, muting, and mixing then happen in the browser with the Web Audio API.",
-      ko: "AI 분리는 업로드할 때 한 번만 하고, 솔로·뮤트·믹스는 브라우저의 Web Audio API로 처리합니다.",
+      en: "Split a song into instrument tracks and practice by soloing or muting any of them. Separation runs once at upload, and mixing happens in the browser with the Web Audio API.",
+      ko: "노래를 악기별 트랙으로 나눠 원하는 악기만 골라 듣거나 빼며 연습하는 웹앱입니다. 분리는 업로드할 때 한 번만 하고, 믹싱은 브라우저의 Web Audio API로 처리합니다.",
     },
     tags: ["React 19", "Web Audio", "NestJS", "FastAPI", "Demucs", "Caddy", "Docker"],
     note: { en: "AI audio · Real-time mixing", ko: "AI 오디오 · 실시간 믹싱" },
@@ -165,12 +128,8 @@ export const projects: Project[] = [
     url: "https://gistnews.co.kr",
     org: "Infoteam",
     summary: {
-      en: "The GIST student newspaper's website, where editors publish and readers browse articles.",
-      ko: "GIST 학보사 웹사이트입니다. 편집자가 기사를 올리고 독자가 읽습니다.",
-    },
-    description: {
-      en: "I built the backend alone: role-based editing, category subscriptions with email alerts, and S3 uploads.",
-      ko: "백엔드를 혼자 만들었습니다. 역할별 편집 권한, 카테고리 구독 메일, S3 업로드를 갖췄습니다.",
+      en: "The GIST student newspaper's website. I built the backend alone: role-based editing, category subscriptions with email alerts, and S3 uploads.",
+      ko: "GIST 학보사 웹사이트로, 백엔드를 혼자 만들었습니다. 역할별 편집 권한, 카테고리 구독 메일, S3 업로드를 갖췄습니다.",
     },
     highlights: [
       {
@@ -190,12 +149,8 @@ export const projects: Project[] = [
     url: "https://dohyun06.is-a.dev/quilleaf/",
     org: "Personal",
     summary: {
-      en: "A note app that opens your Obsidian vault as it is, on desktop and Android.",
-      ko: "Obsidian 볼트를 그대로 여는 노트 앱입니다. 데스크톱과 안드로이드에서 씁니다.",
-    },
-    description: {
-      en: "A Tauri 2 app with a Rust core and a CodeMirror editor. Desktop and phone sync in real time through my Yjs server, and Claude or Codex can edit the vault over MCP.",
-      ko: "Rust 코어와 CodeMirror 에디터로 만든 Tauri 2 앱입니다. 직접 운영하는 Yjs 서버로 데스크톱과 폰이 실시간 동기화되고, Claude나 Codex가 MCP로 볼트를 다룹니다.",
+      en: "A desktop and Android note app that opens an Obsidian vault as it is. It has a Rust core and a CodeMirror editor, syncs in real time through my Yjs server, and lets Claude or Codex edit the vault over MCP.",
+      ko: "Obsidian 볼트를 그대로 여는 데스크톱·안드로이드 노트 앱입니다. Rust 코어와 CodeMirror 에디터로 만들었고, 직접 운영하는 Yjs 서버로 실시간 동기화되며 Claude나 Codex가 MCP로 볼트를 다룹니다.",
     },
     highlights: [
       {

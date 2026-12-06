@@ -79,7 +79,6 @@ export default function Cv() {
                 />
                 <ul className="mt-1 list-disc pl-5 marker:text-[#9ca3af]">
                   <li>{t(p.summary, lang)}</li>
-                  <li>{t(p.description, lang)}</li>
                   {p.highlights?.map((h) => <li key={h.en}>{t(h, lang)}</li>)}
                   <li className="text-[#4b5563]">{p.tags.join(", ")}</li>
                 </ul>
