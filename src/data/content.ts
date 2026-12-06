@@ -158,8 +158,8 @@ export const projects: Project[] = [
         ko: "다른 프로그램이 고친 내용을 자동 저장이 덮어쓰지 않도록 충돌을 감지하고 사본을 남깁니다.",
       },
       {
-        en: "Moved the file watcher off the startup path, cutting cold start to the first note from 1.05-1.42 s to 0.70-0.81 s.",
-        ko: "파일 감시를 시작 경로에서 빼서 첫 노트까지 콜드 스타트를 1.05~1.42초에서 0.70~0.81초로 줄였습니다.",
+        en: "The same 776-file vault took 14.5 s to open in Obsidian with its 20 plugins. With those features built in and loaded only when needed, quilleaf shows the first note in 0.65-0.76 s.",
+        ko: "플러그인 20개를 쓰던 Obsidian은 같은 볼트(파일 776개)를 여는 데 14.5초가 걸렸습니다. 그 기능들을 내장하고 필요할 때만 불러오게 해서, 첫 노트가 뜨기까지 0.65~0.76초로 줄였습니다.",
       },
       {
         en: "Cut graph view open time on a 900-node vault from 3.4 s to 0.8 s by applying layout updates once per frame instead of restyling every node on each update.",
