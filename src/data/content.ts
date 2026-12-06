@@ -23,8 +23,8 @@ export const projects: Project[] = [
       ko: "GIST 공지 모아보기 앱 — 흩어진 교내 공지를 한곳에서 보고 푸시 알림으로 받습니다.",
     },
     description: {
-      en: "A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability. I work across the NestJS backend, the React web app, and the Flutter mobile app.",
-      ko: "전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다. NestJS 백엔드, React 웹, Flutter 모바일 앱을 함께 맡고 있습니다.",
+      en: "A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability. I rebuilt search on an HTML-stripped search column with a pg_trgm GIN index, replacing ILIKE across joins over raw HTML that matched URLs and markup. I work across the NestJS backend, the React web app, and the Flutter mobile app.",
+      ko: "전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다. 검색은 HTML을 걷어낸 검색 전용 컬럼과 pg_trgm GIN 인덱스로 다시 만들어, 원본 HTML의 URL·마크업까지 걸리던 다중 조인 ILIKE 검색을 대체했습니다. NestJS 백엔드, React 웹, Flutter 모바일 앱을 함께 맡고 있습니다.",
     },
     tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
     note: { en: "Web + Mobile · Crawler · Queues", ko: "웹 + 모바일 · 크롤러 · 큐" },
@@ -38,8 +38,8 @@ export const projects: Project[] = [
       ko: "GIST 통합 로그인 서비스 — 계정 하나로 모든 교내 서비스에 로그인합니다.",
     },
     description: {
-      en: "Full OAuth 2.1 + OpenID Connect with PKCE, refresh & client-credentials flows, WebAuthn passkeys, and phone verification — plus an SDK (React, Flutter, NestJS) that lets any campus service add the login.",
-      ko: "PKCE·리프레시·클라이언트 자격증명 플로우를 포함한 OAuth 2.1 + OpenID Connect, WebAuthn 패스키, 휴대폰 인증까지 구현했고, 교내 서비스가 로그인을 바로 붙이는 SDK(React, Flutter, NestJS)도 만들었습니다.",
+      en: "Full OAuth 2.1 + OpenID Connect with PKCE, refresh & client-credentials flows, and phone verification. I added usernameless passkey login (WebAuthn discoverable credentials, single-use Redis challenges, user verification required) with passkey management, plus an SDK (React, Flutter, NestJS) that lets any campus service add the login.",
+      ko: "PKCE·리프레시·클라이언트 자격증명 플로우를 포함한 OAuth 2.1 + OpenID Connect와 휴대폰 인증을 갖췄습니다. 이메일 입력 없이 로그인하는 패스키(WebAuthn discoverable credential, 1회용 Redis 챌린지, 사용자 인증 필수)와 패스키 관리 기능을 추가했고, 교내 서비스가 로그인을 바로 붙이는 SDK(React, Flutter, NestJS)도 만들었습니다.",
     },
     tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun", "Flutter"],
     note: { en: "OAuth 2.1 · OIDC · Passkeys", ko: "OAuth 2.1 · OIDC · 패스키" },
@@ -82,11 +82,11 @@ export const projects: Project[] = [
       ko: "GIST 기숙사 퇴사 점검 예약 서비스 — 퇴사 전 점검 시간을 온라인으로 잡습니다.",
     },
     description: {
-      en: "Students book inspection slots, inspectors manage availability, admins oversee it all. Runs serverless on AWS Lambda with KMS-encrypted secrets, audit logs, and Excel / PDF exports.",
-      ko: "학생은 점검 시간을 예약하고, 점검관은 가능 시간을 관리하며, 관리자는 전체를 관장합니다. AWS Lambda 위 서버리스로 동작하며 KMS 암호화 시크릿, 감사 로그, Excel/PDF 내보내기를 지원합니다.",
+      en: "Students book inspection slots, inspectors manage availability, admins oversee it all. I encrypted every personal field with AWS KMS, bound to its row by encryption context, with an HMAC blind index for lookups, and kept booking fair under concurrency with transactions and row locks: capacity checks that roll back on overflow, and least-loaded inspector assignment via SELECT … FOR UPDATE. Runs serverless on AWS Lambda, with audit logs and Excel / PDF exports.",
+      ko: "학생은 점검 시간을 예약하고, 점검관은 가능 시간을 관리하며, 관리자는 전체를 관장합니다. 개인정보는 필드마다 AWS KMS로 암호화해 암호화 컨텍스트로 각 행에 묶고, 조회는 HMAC 블라인드 인덱스로 처리했습니다. 동시에 예약이 몰려도 공정하도록 트랜잭션과 행 잠금을 썼습니다 — 정원을 넘으면 롤백하고, SELECT … FOR UPDATE로 배정이 가장 적은 점검관에게 배정합니다. AWS Lambda 위 서버리스로 동작하며 감사 로그, Excel/PDF 내보내기를 지원합니다.",
     },
     tags: ["NestJS", "AWS Lambda", "Prisma", "KMS", "k6", "PostgreSQL"],
-    note: { en: "Serverless · Scheduling · k6 load-tested", ko: "서버리스 · 예약 · k6 부하테스트" },
+    note: { en: "PII encryption · Concurrent booking", ko: "개인정보 암호화 · 동시 예약" },
   },
   {
     title: "stemify",
@@ -111,11 +111,11 @@ export const projects: Project[] = [
       ko: "GIST 학보사 웹사이트 — 편집자가 기사를 올리고 독자가 읽는 곳입니다.",
     },
     description: {
-      en: "Editors create and manage categorized articles behind an editor-role guard, readers browse — with distinct reader vs. editor authorization and presigned S3 image uploads.",
-      ko: "에디터 역할 가드 뒤에서 편집자가 카테고리별 기사를 작성·관리하고, 독자는 열람합니다. 독자와 편집자 권한을 분리하고 presigned S3 이미지 업로드를 지원합니다.",
+      en: "I built the backend solo: editors manage categorized articles behind role-based access, readers subscribe to categories for email alerts, and presigned S3 uploads handle images. A migration script moved the old WordPress site's articles, files, and PDFs to S3 with retries and bounded concurrency.",
+      ko: "백엔드를 혼자 만들었습니다. 에디터는 역할 기반 접근제어 뒤에서 카테고리별 기사를 관리하고, 독자는 카테고리를 구독해 메일 알림을 받으며, 이미지는 presigned S3로 업로드합니다. 기존 WordPress 사이트의 기사·파일·PDF는 재시도와 동시성 제한을 둔 마이그레이션 스크립트로 S3에 옮겼습니다.",
     },
     tags: ["NestJS", "Drizzle", "PostgreSQL", "JWT", "AWS S3", "Bun"],
-    note: { en: "Drizzle ORM · Role-based access", ko: "Drizzle ORM · 역할 기반 접근제어" },
+    note: { en: "Solo backend · WordPress migration", ko: "단독 백엔드 · WordPress 이전" },
   },
   {
     title: "quilleaf",
