@@ -57,8 +57,8 @@ export const projects: Project[] = [
     title: "Icarus",
     org: "Infoteam",
     summary: {
-      en: "The infrastructure team within Infoteam, running the k3s cluster behind 13 campus services. Argo CD handles deploys and watches their health, Grafana monitors the services, Amplitude shows how people use them, and Terraform manages the infrastructure. I onboarded House Move-Out and News and handle rollbacks and secret rotation.",
-      ko: "인포팀 안의 인프라 팀으로, 교내 서비스 13개가 올라간 k3s 클러스터를 운영합니다. Argo CD로 배포하고 배포 상태를 지켜보며, Grafana로 서비스를 모니터링하고 Amplitude로 사용자 경험을 분석합니다. 인프라는 Terraform으로 관리합니다. House Move-Out과 News를 클러스터에 올렸고 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
+      en: "The infrastructure team within Infoteam, running the k3s cluster behind 13 campus services. Argo CD keeps the cluster in sync with the configuration in Git and watches its health, Grafana monitors the services, Amplitude shows how people use them, and Terraform manages the infrastructure. I onboarded House Move-Out and News and handle rollbacks and secret rotation.",
+      ko: "인포팀 안의 인프라 팀으로, 교내 서비스 13개가 올라간 k3s 클러스터를 운영합니다. Git 저장소에 적힌 설정을 Argo CD가 클러스터에 그대로 맞추고 그 상태를 지켜보며, Grafana로 서비스를 모니터링하고 Amplitude로 사용자 경험을 분석합니다. 인프라는 Terraform으로 관리합니다. House Move-Out과 News를 클러스터에 올렸고 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
     },
     tags: ["Kubernetes", "Argo CD", "Terraform", "Cloudflare", "Infisical", "cert-manager"],
     note: { en: "K8s · GitOps · IaC", ko: "K8s · GitOps · IaC" },
