@@ -78,7 +78,7 @@ export const projects: Project[] = [
       },
       {
         en: "Two refresh requests arriving together could each mint a new token from the same one, so tokens are now taken out of Redis and deleted in one step (GETDEL) and only one request wins.",
-        ko: "리프레시 요청이 동시에 오면 같은 토큰으로 새 토큰이 두 번 발급돼서, Redis에서 토큰을 꺼내는 동시에 지우게(GETDEL) 해 한 요청만 통과시켰습니다.",
+        ko: "refresh 요청이 동시에 오면 같은 토큰으로 새 토큰이 두 번 발급돼서, Redis에서 토큰을 꺼내는 동시에 지우게(GETDEL) 해 한 요청만 통과시켰습니다.",
       },
       {
         en: "Sending ../ encoded as %2e%2e got past the path check and could reach files outside the allowed folder, so encoded paths are now rejected outright.",
