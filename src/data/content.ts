@@ -25,8 +25,8 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Moved search off raw HTML onto a denormalized plain-text column with a pg_trgm GIN index, cutting searches of three or more characters from about 500 ms to 2-7 ms (70-230x) and removing markup false positives (\"hi\" went from 1,330 results to 589).",
-        ko: "HTML 원문을 훑던 검색을 평문 비정규화와 pg_trgm GIN 인덱스로 바꿔, 세 글자 이상 검색을 약 500ms에서 2~7ms로(70~230배) 줄이고 마크업에 걸리던 오탐도 없앴습니다(\"hi\" 1,330건 → 589건).",
+        en: "Search scanned raw HTML, so it was slow and matched markup. I stored plain text in its own column and added a pg_trgm GIN index, and searches of three or more characters dropped from about 500 ms to 2-7 ms.",
+        ko: "HTML 원문을 그대로 훑던 검색이 느리고 마크업에도 걸려서, 평문을 따로 저장하고 pg_trgm GIN 인덱스를 걸었습니다. 세 글자 이상 검색이 약 500ms에서 2~7ms로 빨라졌습니다.",
       },
     ],
     tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
@@ -42,12 +42,12 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Built usernameless passkey login with single-use challenges.",
-        ko: "이메일 입력 없이 로그인하는 패스키를 1회용 챌린지로 구현했습니다.",
+        en: "Passkey login still required an email first, so I switched to discoverable credentials for usernameless login.",
+        ko: "패스키로 로그인해도 이메일을 먼저 입력해야 해서, discoverable credential로 이메일 없이 바로 로그인하게 했습니다.",
       },
       {
-        en: "In the web and Flutter SDKs, a login or token refresh still in flight at logout could finish afterward and write its tokens back. Results that arrive after logout are now discarded.",
-        ko: "로그아웃 직전에 시작된 로그인·토큰 갱신이 로그아웃 뒤에 끝나면서 토큰을 다시 저장해 세션이 되살아났습니다. 웹·Flutter SDK에서 로그아웃 이후 도착한 결과는 버리도록 고쳤습니다.",
+        en: "A login or token refresh still in flight at logout could bring the session back, so the web and Flutter SDKs now discard results that arrive after logout.",
+        ko: "로그아웃 직전에 시작된 로그인·토큰 갱신이 끝나면서 세션이 되살아나서, 웹·Flutter SDK가 로그아웃 이후 도착한 결과를 버리게 했습니다.",
       },
     ],
     tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun", "Flutter"],
@@ -73,16 +73,16 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Reserved credits atomically before each job and refunded failures, so concurrent requests can't overdraw a balance.",
-        ko: "크레딧을 작업 전에 원자적으로 예약하고 실패하면 환불해, 동시 요청으로 잔액이 음수가 되던 문제를 막았습니다.",
+        en: "Concurrent requests could both pass the balance check and overdraw credits, so credits are now reserved atomically with a conditional UPDATE before each job and refunded on failure.",
+        ko: "동시 요청이 잔액 확인을 함께 통과해 크레딧이 음수가 될 수 있어서, 작업 전에 조건부 UPDATE로 크레딧을 원자적으로 예약하고 실패하면 환불하게 했습니다.",
       },
       {
-        en: "Closed security holes: refresh-token races, stale roles in JWTs, encoded path traversal, and a signup that skipped email verification.",
-        ko: "리프레시 토큰 경쟁, 권한 변경 후 남는 JWT, 경로 조작, 이메일 인증 우회 같은 보안 구멍을 막았습니다.",
+        en: "Refresh tokens could be used twice at once, old JWTs kept a changed role, encoded paths slipped past checks, and signup could skip email verification, so I added atomic token use, invalidation on role change, decoded-path checks, and server-issued verification tokens.",
+        ko: "리프레시 토큰을 동시에 두 번 쓸 수 있고, 권한이 바뀌어도 옛 JWT가 남고, 인코딩된 경로가 검사를 빠져나가고, 이메일 인증을 건너뛸 수 있어서, 토큰 원자적 소비·권한 변경 시 무효화·디코딩된 경로 검사·서버 발급 인증 토큰으로 막았습니다.",
       },
       {
-        en: "Replaced a shared API key with per-service Ed25519-signed JWTs and signed webhooks.",
-        ko: "서비스끼리 공유하던 API 키를 서비스별 Ed25519 서명 JWT와 서명된 웹훅으로 바꿨습니다.",
+        en: "All services shared one API key, so a single leak exposed every service. I gave each service its own Ed25519 key for signed JWTs and webhooks.",
+        ko: "서비스들이 API 키 하나를 같이 써서 하나만 새도 전체가 뚫릴 수 있어서, 서비스별 Ed25519 키로 서명한 JWT와 웹훅으로 바꿨습니다.",
       },
     ],
     tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
@@ -98,16 +98,16 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Encrypted personal data per field with KMS, keeping student-ID lookups through an HMAC blind index.",
-        ko: "개인정보를 필드별로 KMS 암호화하고, 학번 조회는 HMAC 블라인드 인덱스로 유지했습니다.",
+        en: "Personal data had to be encrypted yet still findable by student ID, so each field is encrypted with KMS and lookups go through an HMAC blind index.",
+        ko: "개인정보를 암호화하면서도 학번으로 학생을 찾을 수 있어야 해서, 필드별 KMS 암호화에 HMAC 블라인드 인덱스를 함께 두었습니다.",
       },
       {
-        en: "Used transactions and row locks so concurrent bookings can't overfill a slot or pile onto one inspector.",
-        ko: "트랜잭션과 행 잠금으로 동시 예약 때 정원 초과와 점검관 쏠림을 막았습니다.",
+        en: "Concurrent bookings could overfill a slot or pile onto one inspector, so bookings run in transactions with row locks (SELECT … FOR UPDATE).",
+        ko: "예약이 동시에 몰리면 정원을 넘기거나 한 점검관에게 쏠릴 수 있어서, 트랜잭션과 행 잠금(SELECT … FOR UPDATE)으로 정원과 배정을 지켰습니다.",
       },
       {
-        en: "Fixed the lock order to remove a deadlock when moving bookings between slots.",
-        ko: "슬롯을 옮길 때 잠금 순서를 고정해 데드락을 없앴습니다.",
+        en: "Moving a booking locked two slot rows in varying order and could deadlock, so the rows are always locked in UUID order.",
+        ko: "예약을 다른 슬롯으로 옮길 때 두 행을 잠그는 순서가 달라 데드락이 날 수 있어서, 항상 UUID 순서로 잠그게 했습니다.",
       },
     ],
     tags: ["NestJS", "AWS Lambda", "Prisma", "KMS", "k6", "PostgreSQL"],
@@ -133,12 +133,12 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Migrated WordPress articles, files, and PDFs to S3 with retries and bounded concurrency.",
-        ko: "WordPress의 기사·파일·PDF를 재시도와 동시성 제한을 둔 스크립트로 S3에 옮겼습니다.",
+        en: "Every article, file, and PDF had to leave WordPress, so I wrote a migration to S3 with retries and capped concurrency.",
+        ko: "WordPress의 기사·파일·PDF를 모두 옮겨야 해서, 재시도와 동시 전송 제한을 둔 마이그레이션 스크립트로 S3에 이전했습니다.",
       },
       {
-        en: "Content changes now trigger a frontend rebuild through a GitHub App.",
-        ko: "글이 바뀌면 GitHub App으로 프론트엔드가 자동으로 다시 빌드되게 했습니다.",
+        en: "The static frontend needed a manual rebuild after every edit, so content changes now trigger the build through a GitHub App.",
+        ko: "글을 고칠 때마다 정적 프론트엔드를 손으로 다시 빌드해야 해서, 내용이 바뀌면 GitHub App으로 빌드가 돌게 했습니다.",
       },
     ],
     tags: ["NestJS", "Drizzle", "PostgreSQL", "JWT", "AWS S3", "Bun"],
@@ -154,16 +154,16 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Autosave detects outside edits instead of overwriting them, and keeps a conflict copy.",
-        ko: "다른 프로그램이 고친 내용을 자동 저장이 덮어쓰지 않도록 충돌을 감지하고 사본을 남깁니다.",
+        en: "Autosave could overwrite edits another program made to the same note, so saves now check whether the file changed and keep a conflict copy if it did.",
+        ko: "다른 프로그램이 고친 노트를 자동 저장이 덮어쓸 수 있어서, 저장 전에 파일이 바뀌었는지 확인하고 바뀌었으면 충돌 사본을 남기게 했습니다.",
       },
       {
-        en: "The same 776-file vault took 14.5 s to open in Obsidian with its 20 plugins. With those features built in and loaded only when needed, quilleaf shows the first note in 0.65-0.76 s.",
-        ko: "플러그인 20개를 쓰던 Obsidian은 같은 볼트(파일 776개)를 여는 데 14.5초가 걸렸습니다. 그 기능들을 내장하고 필요할 때만 불러오게 해서, 첫 노트가 뜨기까지 0.65~0.76초로 줄였습니다.",
+        en: "Obsidian took 14.5 s to open the same 776-file vault while loading 20 plugins, so quilleaf builds those features in and loads them only when needed. The first note appears in 0.65-0.76 s.",
+        ko: "Obsidian은 플러그인 20개를 불러오느라 같은 볼트(파일 776개)를 여는 데 14.5초가 걸려서, 그 기능들을 내장하고 필요할 때만 불러오게 했습니다. 첫 노트가 0.65~0.76초에 뜹니다.",
       },
       {
-        en: "Cut graph view open time on a 900-node vault from 3.4 s to 0.8 s by applying layout updates once per frame instead of restyling every node on each update.",
-        ko: "레이아웃이 바뀔 때마다 모든 노드 스타일을 다시 계산하던 것을 프레임당 한 번만 반영하게 바꿔, 노드 900개 볼트에서 그래프 뷰 여는 시간을 3.4초에서 0.8초로 줄였습니다.",
+        en: "The graph view restyled every node on each layout update and stuttered, so updates now apply once per frame. Opening a 900-node graph dropped from 3.4 s to 0.8 s.",
+        ko: "그래프 뷰가 레이아웃이 바뀔 때마다 모든 노드 스타일을 다시 계산해 버벅여서, 프레임당 한 번만 반영하게 했습니다. 노드 900개 기준 여는 시간이 3.4초에서 0.8초로 줄었습니다.",
       },
     ],
     tags: ["Tauri 2", "Rust", "React", "CodeMirror", "Yjs", "MCP"],
