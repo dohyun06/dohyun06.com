@@ -102,8 +102,8 @@ export const projects: Project[] = [
         ko: "개인정보를 암호화하면서도 학번으로 학생을 찾을 수 있어야 해서, 필드별 KMS 암호화에 HMAC 블라인드 인덱스를 함께 두었습니다.",
       },
       {
-        en: "Concurrent bookings could overfill a slot or pile onto one inspector, so bookings run in transactions with row locks (SELECT … FOR UPDATE).",
-        ko: "예약이 동시에 몰리면 정원을 넘기거나 한 점검관에게 쏠릴 수 있어서, 트랜잭션과 행 잠금(SELECT … FOR UPDATE)으로 정원과 배정을 지켰습니다.",
+        en: "Simultaneous bookings could overfill a slot, so the capacity check and the booking share one transaction that rolls back on overflow, and inspectors are assigned least-loaded first while their rows are locked (SELECT … FOR UPDATE).",
+        ko: "예약이 동시에 몰리면 정원을 넘길 수 있어서, 정원 확인과 예약을 한 트랜잭션으로 묶어 넘치면 롤백하고, 점검관은 행을 잠근 채(SELECT … FOR UPDATE) 배정이 가장 적은 사람에게 배정했습니다.",
       },
       {
         en: "Moving a booking locked two slot rows in varying order and could deadlock, so the rows are always locked in UUID order.",
@@ -206,7 +206,7 @@ export const skills: SkillGroup[] = [
     title: { en: "DevOps", ko: "DevOps" },
     items: [
       "Docker", "Kubernetes", "AWS", "Oracle Cloud", "Vercel", "Cloudflare",
-      "Redis", "ArgoCD", "Terraform", "GitHub Actions", "Nginx", "Caddy",
+      "Redis", "ArgoCD", "Terraform", "Grafana", "GitHub Actions", "Nginx", "Caddy",
     ],
   },
   {
