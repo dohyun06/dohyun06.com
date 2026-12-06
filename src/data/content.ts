@@ -137,8 +137,8 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Every article, file, and PDF had to leave WordPress, so I wrote a migration to S3 with retries and capped concurrency.",
-        ko: "WordPress의 기사·파일·PDF를 모두 옮겨야 해서, 재시도와 동시 전송 제한을 둔 마이그레이션 스크립트로 S3에 이전했습니다.",
+        en: "Every article, file, and PDF had to leave WordPress, so I wrote a migration into the database and S3 with retries and capped concurrency.",
+        ko: "WordPress의 기사·파일·PDF를 모두 옮겨야 해서, 재시도와 동시 전송 제한을 둔 마이그레이션 스크립트로 DB와 S3에 이전했습니다.",
       },
       {
         en: "The static frontend needed a manual rebuild after every edit, so content changes now trigger the build through a GitHub App.",
