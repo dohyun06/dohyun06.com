@@ -111,7 +111,7 @@ export const projects: Project[] = [
       },
       {
         en: "Moving a booking locked two slot rows in varying order and could deadlock, so the rows are always locked in UUID order.",
-        ko: "예약을 다른 슬롯으로 옮길 때 두 행을 잠그는 순서가 달라 데드락이 날 수 있어서, 항상 UUID 순서로 잠그게 했습니다.",
+        ko: "예약을 다른 슬롯으로 옮길 때 두 행을 잠그는 순서가 달라 데드락이 일어날 수 있어서, 항상 UUID 순서로 잠그게 했습니다.",
       },
     ],
     tags: ["NestJS", "AWS Lambda", "Prisma", "KMS", "k6", "PostgreSQL"],
