@@ -162,8 +162,8 @@ export const projects: Project[] = [
         ko: "파일 감시를 시작 경로에서 빼서 첫 노트까지 콜드 스타트를 1.05~1.42초에서 0.70~0.81초로 줄였습니다.",
       },
       {
-        en: "Cut graph view open time on a 900-node vault from 3.4 s to 0.8 s.",
-        ko: "노드 900개 볼트에서 그래프 뷰 여는 시간을 3.4초에서 0.8초로 줄였습니다.",
+        en: "Cut graph view open time on a 900-node vault from 3.4 s to 0.8 s by applying layout updates once per frame instead of restyling every node on each update.",
+        ko: "레이아웃이 바뀔 때마다 모든 노드 스타일을 다시 계산하던 것을 프레임당 한 번만 반영하게 바꿔, 노드 900개 볼트에서 그래프 뷰 여는 시간을 3.4초에서 0.8초로 줄였습니다.",
       },
     ],
     tags: ["Tauri 2", "Rust", "React", "CodeMirror", "Yjs", "MCP"],
