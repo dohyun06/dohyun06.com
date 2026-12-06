@@ -122,7 +122,7 @@ export const projects: Project[] = [
     org: "Personal",
     summary: {
       en: "Split a song into instrument tracks and practice by soloing or muting any of them. Separation runs once at upload, and mixing happens in the browser with the Web Audio API.",
-      ko: "노래를 악기별 트랙으로 나눠 원하는 악기만 골라 듣거나 빼며 연습하는 웹앱입니다. 분리는 업로드할 때 한 번만 하고, 믹싱은 브라우저의 Web Audio API로 처리합니다.",
+      ko: "노래를 악기별 트랙으로 나눠 원하는 악기만 선택하거나 제외하며 들을 수 있는 웹앱입니다. 분리는 업로드할 때 한 번만 하고, 믹싱은 브라우저의 Web Audio API로 처리합니다.",
     },
     tags: ["React 19", "Web Audio", "NestJS", "FastAPI", "Demucs", "Caddy", "Docker"],
     note: { en: "AI audio · Real-time mixing", ko: "AI 오디오 · 실시간 믹싱" },
