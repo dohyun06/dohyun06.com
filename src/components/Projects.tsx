@@ -28,9 +28,15 @@ export default function Projects() {
           <p className="mt-1.5 max-w-[70ch] font-semibold">{t(p.summary, lang)}</p>
           <p className="mt-1 max-w-[70ch] text-mute">{t(p.description, lang)}</p>
           {p.highlights && (
-            <ul className="mt-2 max-w-[70ch] list-disc pl-5 text-[0.95rem] text-mute marker:text-[var(--line)]">
-              {p.highlights.map((h) => <li key={h.en} className="mt-1">{t(h, lang)}</li>)}
-            </ul>
+            <details className="group mt-2 max-w-[70ch]">
+              <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-[0.92rem] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                <span aria-hidden className="text-[var(--line)] transition-transform group-open:rotate-90">▸</span>
+                {t(ui.projects.highlights, lang)} {p.highlights.length}
+              </summary>
+              <ul className="mt-1 list-disc pl-5 text-[0.95rem] text-mute marker:text-[var(--line)]">
+                {p.highlights.map((h) => <li key={h.en} className="mt-1">{t(h, lang)}</li>)}
+              </ul>
+            </details>
           )}
           <Stops tags={p.tags} />
         </article>
