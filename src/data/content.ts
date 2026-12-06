@@ -20,8 +20,8 @@ export const projects: Project[] = [
     url: "https://ziggle.gistory.me",
     org: "Infoteam",
     summary: {
-      en: "GIST's notice board: a crawler gathers scattered campus notices into one app with FCM push alerts. I work on the NestJS backend, the React web app, and the Flutter app.",
-      ko: "흩어진 GIST 교내 공지를 크롤러로 모아 한곳에서 보고 FCM 푸시로 받는 앱입니다. NestJS 백엔드와 React 웹, Flutter 앱을 맡고 있습니다.",
+      en: "GIST's notice app: notices posted directly in the app and official ones gathered by a crawler, in one place with FCM push alerts. I work on the NestJS backend, the React web app, and the Flutter app.",
+      ko: "앱에 직접 올라오는 공지와 크롤러로 모은 학교 공식 공지를 한곳에서 보고 FCM 푸시로 받는 GIST 공지 앱입니다. NestJS 백엔드와 React 웹, Flutter 앱을 맡고 있습니다.",
     },
     highlights: [
       {
