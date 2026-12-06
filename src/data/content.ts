@@ -26,7 +26,7 @@ export const projects: Project[] = [
     highlights: [
       {
         en: "Search scanned raw HTML, so it was slow and matched markup. I stored plain text in its own column and added a pg_trgm GIN index. In production, searches that took 5 to 30+ seconds now finish within 800 ms.",
-        ko: "HTML 원문을 그대로 훑던 검색이 느리고 마크업에도 걸려서, 평문을 따로 저장하고 pg_trgm GIN 인덱스를 걸었습니다. 운영 환경에서 5초에서 30초 넘게 걸리던 검색이 800ms 안으로 줄었습니다.",
+        ko: "HTML 원문을 그대로 훑던 검색이 느리고 마크업에도 걸려서, 평문을 따로 저장하고 pg_trgm GIN 인덱스를 걸었습니다. 운영 환경에서 5초에서 30초 넘게 걸리던 검색이 800ms 안으로 감소했습니다.",
       },
     ],
     tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
@@ -167,7 +167,7 @@ export const projects: Project[] = [
       },
       {
         en: "The graph view restyled every node on each layout update and stuttered, so updates now apply once per frame. Opening a 900-node graph dropped from 3.4 s to 0.8 s.",
-        ko: "그래프 뷰가 레이아웃이 바뀔 때마다 모든 노드 스타일을 다시 계산해 버벅여서, 프레임당 한 번만 반영하게 했습니다. 노드 900개 기준 여는 시간이 3.4초에서 0.8초로 줄었습니다.",
+        ko: "그래프 뷰가 레이아웃이 바뀔 때마다 모든 노드 스타일을 다시 계산해 버벅여서, 프레임당 한 번만 반영하게 했습니다. 노드 900개 기준 여는 시간이 3.4초에서 0.8초로 감소했습니다.",
       },
     ],
     tags: ["Tauri 2", "Rust", "React", "CodeMirror", "Yjs", "MCP"],
