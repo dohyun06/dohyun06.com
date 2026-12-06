@@ -129,7 +129,7 @@ export const projects: Project[] = [
     org: "Infoteam",
     summary: {
       en: "The GIST student newspaper's website, where editors publish and readers browse articles.",
-      ko: "편집자가 기사를 올리고 독자가 읽는 GIST 학보사 웹사이트입니다.",
+      ko: "편집자가 기사를 올리고 독자가 읽는 GIST 신문사 웹사이트입니다.",
     },
     highlights: [
       {
