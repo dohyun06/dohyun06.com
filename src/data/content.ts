@@ -94,7 +94,7 @@ export const projects: Project[] = [
     org: "Infoteam",
     summary: {
       en: "Online booking for GIST dorm move-out inspections: students book slots and inspectors set availability, running serverless on AWS Lambda.",
-      ko: "GIST 기숙사 퇴사 점검 예약 서비스입니다. 학생은 시간을 예약하고 점검관은 가능한 시간을 정하며, AWS Lambda에서 서버리스로 돕니다.",
+      ko: "GIST 기숙사 퇴사 점검 예약 서비스입니다. 학생은 시간을 예약하고 검사자은 가능한 시간을 정하며, AWS Lambda에서 서버리스로 돕니다.",
     },
     highlights: [
       {
@@ -103,7 +103,7 @@ export const projects: Project[] = [
       },
       {
         en: "Simultaneous bookings could overfill a slot, so the capacity check and the booking share one transaction that rolls back on overflow, and inspectors are assigned least-loaded first while their rows are locked (SELECT … FOR UPDATE).",
-        ko: "예약이 동시에 몰리면 정원을 넘길 수 있어서, 정원 확인과 예약을 한 트랜잭션으로 묶어 넘치면 롤백하고, 점검관은 행을 잠근 채(SELECT … FOR UPDATE) 배정이 가장 적은 사람에게 배정했습니다.",
+        ko: "예약이 동시에 몰리면 정원을 넘길 수 있어서, 정원 확인과 예약을 한 트랜잭션으로 묶어 넘치면 롤백하고, 검사자은 행을 잠근 채(SELECT … FOR UPDATE) 배정이 가장 적은 사람에게 배정했습니다.",
       },
       {
         en: "Moving a booking locked two slot rows in varying order and could deadlock, so the rows are always locked in UUID order.",
