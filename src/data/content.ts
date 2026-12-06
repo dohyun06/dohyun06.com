@@ -153,8 +153,8 @@ export const projects: Project[] = [
     url: "https://dohyun06.is-a.dev/quilleaf/",
     org: "Personal",
     summary: {
-      en: "A note app that improves on Obsidian while opening the same vaults: the features you need built in without plugins, real-time sync between desktop and phone through my own server, and Claude or Codex working in the vault over MCP.",
-      ko: "Obsidian 볼트를 그대로 쓰면서 Obsidian을 개선한 노트 앱입니다. 플러그인 없이 필요한 기능을 기본으로 넣었고, 직접 운영하는 서버로 데스크톱과 폰이 실시간 동기화되며, Claude나 Codex가 MCP로 볼트를 함께 다룹니다.",
+      en: "An improved, Obsidian-compatible note app: the features you need built in without plugins, real-time sync between desktop and phone through my own server, and Claude or Codex working in the vault over MCP.",
+      ko: "Obsidian과 호환되면서 더 개선한 노트 앱입니다. 플러그인 없이 필요한 기능을 기본으로 넣었고, 직접 운영하는 서버로 데스크톱과 폰이 실시간 동기화되며, Claude나 Codex가 MCP로 볼트를 함께 다룹니다.",
     },
     highlights: [
       {
