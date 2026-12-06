@@ -26,7 +26,7 @@ export default function Projects() {
             </h3>
             <span className="ml-auto whitespace-nowrap text-[0.86rem] text-mute">{t(orgLabels[p.org], lang)}</span>
           </header>
-          <p className="mt-1.5 max-w-[70ch]">{t(p.summary, lang)}</p>
+          <p className="mt-1.5 max-w-[70ch] whitespace-pre-line">{t(p.summary, lang)}</p>
           {p.highlights && (
             <ul className="mt-2 max-w-[70ch] list-disc pl-5 text-[0.95rem] text-mute marker:text-[var(--line)]">
               {p.highlights.map((h) => <li key={h.en} className="mt-1">{t(h, lang)}</li>)}

@@ -19,7 +19,8 @@ const lines = projects.map((p, i) => {
   const stops = [
     ...own.slice(0, 3).map((name, k) => ({ name, x: leftX[k], y: y0, hub: false })),
     ...hubs.flatMap((name, k) => (p.tags.includes(name) ? [{ name, x: hubX[k], y: y1, hub: true }] : [])),
-    ...own.slice(3).map((name, k) => ({ name, x: rightX[k], y: y1, hub: false })),
+    // the map has room for six own stations; cards and the CV still list every tag
+    ...own.slice(3, 6).map((name, k) => ({ name, x: rightX[k], y: y1, hub: false })),
   ];
   // 45° bend from the fanned-out left end into the tight middle band.
   const d = `M${leftX[0]} ${y0}H${bendEnd - Math.abs(y1 - y0)}L${bendEnd} ${y1}H${stops[stops.length - 1].x}`;
