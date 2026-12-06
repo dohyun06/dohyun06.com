@@ -25,8 +25,8 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Search matched HTML tags and URLs in crawled notices, so \"hi\" returned 1,322 results. I now strip HTML into a dedicated search column and query it through a pg_trgm GIN index instead of ILIKE across three joined tables.",
-        ko: "크롤링한 공지의 HTML 태그와 URL까지 검색에 걸려 \"hi\"만 쳐도 1,322건이 나왔습니다. HTML을 걷어낸 텍스트를 검색 전용 컬럼에 저장하고, 테이블 세 개를 조인하던 ILIKE 대신 pg_trgm GIN 인덱스로 찾게 바꿨습니다.",
+        en: "Moved search off raw HTML onto a denormalized plain-text column with a pg_trgm GIN index, cutting searches of three or more characters from about 500 ms to 2-7 ms (70-230x) and removing markup false positives (\"hi\" went from 1,330 results to 589).",
+        ko: "HTML 원문을 훑던 검색을 평문 비정규화와 pg_trgm GIN 인덱스로 바꿔, 세 글자 이상 검색을 약 500ms에서 2~7ms로(70~230배) 줄이고 마크업에 걸리던 오탐도 없앴습니다(\"hi\" 1,330건 → 589건).",
       },
     ],
     tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
