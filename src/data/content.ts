@@ -149,8 +149,8 @@ export const projects: Project[] = [
     url: "https://dohyun06.is-a.dev/quilleaf/",
     org: "Personal",
     summary: {
-      en: "A desktop and Android note app that opens an Obsidian vault as it is. It has a Rust core and a CodeMirror editor, syncs in real time through my Yjs server, and lets Claude or Codex edit the vault over MCP.",
-      ko: "Obsidian 볼트를 그대로 여는 데스크톱·안드로이드 노트 앱입니다. Rust 코어와 CodeMirror 에디터로 만들었고, 직접 운영하는 Yjs 서버로 실시간 동기화되며 Claude나 Codex가 MCP로 볼트를 다룹니다.",
+      en: "A note app that improves on Obsidian while opening the same vaults: the features you need built in without plugins, real-time sync between desktop and phone through my own server, and Claude or Codex working in the vault over MCP. Built with Tauri 2, a Rust core, and a CodeMirror editor.",
+      ko: "Obsidian 볼트를 그대로 쓰면서 Obsidian을 개선한 노트 앱입니다. 플러그인 없이 필요한 기능을 기본으로 넣었고, 직접 운영하는 서버로 데스크톱과 폰이 실시간 동기화되며, Claude나 Codex가 MCP로 볼트를 함께 다룹니다. Tauri 2와 Rust 코어, CodeMirror 에디터로 만들었습니다.",
     },
     highlights: [
       {
