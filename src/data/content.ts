@@ -85,8 +85,8 @@ export const projects: Project[] = [
         ko: "../를 %2e%2e처럼 인코딩해 보내면 경로 검사를 통과해 허용된 폴더 밖의 파일에 접근할 수 있어서, 인코딩된 경로는 아예 거부하게 했습니다.",
       },
       {
-        en: "All services shared one API key, so a single leak exposed every service. I gave each service its own Ed25519 key for signed JWTs and webhooks.",
-        ko: "서비스들이 API 키 하나를 같이 써서 하나만 새도 전체가 뚫릴 수 있어서, 서비스별 Ed25519 키로 서명한 JWT와 웹훅으로 바꿨습니다.",
+        en: "All services shared one secret, so a single exposure weakened every service. Each service now uses its own Ed25519 key to sign JWTs and webhooks.",
+        ko: "서비스들이 secret 하나를 같이 써서 하나만 노출돼도 전체 보안이 취약해져서, 서비스별 Ed25519 키로 서명한 JWT와 웹훅을 사용했습니다.",
       },
     ],
     tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
