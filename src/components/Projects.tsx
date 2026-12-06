@@ -9,11 +9,12 @@ import { lineColors, lineInk, orgLabels, projects, ui } from "../data/content";
 export default function Projects() {
   const { lang } = useLang();
   return (
-    <Section id="projects" title={ui.projects.title} desc={ui.projects.desc}>
+    <Section id="projects" title={ui.projects.title} desc={ui.projects.desc} wide>
+      <div className="grid gap-x-12 gap-y-10 md:grid-cols-2">
       {projects.map((p, i) => (
         <article
           key={p.title}
-          className="mb-8 border-b border-rule pb-8 last:mb-0 last:border-0 last:pb-0"
+          className="border-t border-rule pt-6"
           style={{ "--line": lineColors[i] } as React.CSSProperties}
         >
           <header className="flex flex-wrap items-center gap-2.5">
@@ -34,6 +35,7 @@ export default function Projects() {
           <Stops tags={p.tags} />
         </article>
       ))}
+      </div>
     </Section>
   );
 }
