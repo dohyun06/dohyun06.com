@@ -27,6 +27,11 @@ export default function Projects() {
           </header>
           <p className="mt-1.5 max-w-[70ch] font-semibold">{t(p.summary, lang)}</p>
           <p className="mt-1 max-w-[70ch] text-mute">{t(p.description, lang)}</p>
+          {p.highlights && (
+            <ul className="mt-2 max-w-[70ch] list-disc pl-5 text-[0.95rem] text-mute marker:text-[var(--line)]">
+              {p.highlights.map((h) => <li key={h.en} className="mt-1">{t(h, lang)}</li>)}
+            </ul>
+          )}
           <Stops tags={p.tags} />
         </article>
       ))}
