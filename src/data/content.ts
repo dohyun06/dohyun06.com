@@ -15,6 +15,21 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Ziggle",
+    url: "https://ziggle.gistory.me",
+    org: "Infoteam",
+    summary: {
+      en: "GIST's notice board — every campus announcement in one app, with push alerts.",
+      ko: "GIST 공지 모아보기 앱 — 흩어진 교내 공지를 한곳에서 보고 푸시 알림으로 받습니다.",
+    },
+    description: {
+      en: "A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability. I work across the NestJS backend, the React web app, and the Flutter mobile app.",
+      ko: "전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다. NestJS 백엔드, React 웹, Flutter 모바일 앱을 함께 맡고 있습니다.",
+    },
+    tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
+    note: { en: "Web + Mobile · Crawler · Queues", ko: "웹 + 모바일 · 크롤러 · 큐" },
+  },
+  {
     title: "Infoteam Account",
     url: "https://account.gistory.me",
     org: "Infoteam",
@@ -30,33 +45,33 @@ export const projects: Project[] = [
     note: { en: "OAuth 2.1 · OIDC · Passkeys", ko: "OAuth 2.1 · OIDC · 패스키" },
   },
   {
-    title: "Ziggle",
-    url: "https://ziggle.gistory.me",
+    title: "Icarus",
     org: "Infoteam",
     summary: {
-      en: "GIST's notice board — every campus announcement in one app, with push alerts.",
-      ko: "GIST 공지 모아보기 앱 — 흩어진 교내 공지를 한곳에서 보고 푸시 알림으로 받습니다.",
+      en: "Infoteam's infrastructure team — runs the Kubernetes cluster behind 13 campus services with GitOps.",
+      ko: "인포팀의 인프라 팀 — 교내 서비스 13개가 올라가는 쿠버네티스 클러스터를 GitOps로 운영합니다.",
     },
     description: {
-      en: "A dedicated crawler microservice auto-ingests official notices; users tag, filter, and react, with real-time FCM push, DeepL translation, and full OpenTelemetry observability. I work across the NestJS backend, the React web app, and the Flutter mobile app.",
-      ko: "전용 크롤러 마이크로서비스가 공식 공지를 자동 수집하고, 사용자는 태그·필터·반응을 남깁니다. 실시간 FCM 푸시, DeepL 번역, OpenTelemetry 기반 관측성을 갖췄습니다. NestJS 백엔드, React 웹, Flutter 모바일 앱을 함께 맡고 있습니다.",
+      en: "A k3s cluster spanning AWS and on-campus servers, deployed with Argo CD, with DNS and S3 managed in Terraform. I brought House Move-Out and News onto the cluster end to end — deployments, certificates, Infisical secrets, Argo CD apps, and DNS — and handle operations like rollbacks and secret rotation.",
+      ko: "AWS와 교내 서버를 묶은 k3s 클러스터를 Argo CD로 배포하고, DNS와 S3는 Terraform으로 관리합니다. House Move-Out과 News를 배포 설정·인증서·Infisical 시크릿·Argo CD 앱·DNS까지 처음부터 클러스터에 붙였고, 롤백과 시크릿 교체 같은 운영도 맡고 있습니다.",
     },
-    tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM", "OTel"],
-    note: { en: "Web + Mobile · Crawler · Queues", ko: "웹 + 모바일 · 크롤러 · 큐" },
+    tags: ["Kubernetes", "Argo CD", "Terraform", "Cloudflare", "Infisical", "cert-manager"],
+    note: { en: "K8s · GitOps · IaC", ko: "K8s · GitOps · IaC" },
   },
   {
-    title: "stemify",
-    org: "Personal",
+    title: "AunionAI Dub",
+    url: "https://app.aunionai.ai",
+    org: "AunionAI",
     summary: {
-      en: "Split any song into instrument tracks and practice along — solo or mute any instrument.",
-      ko: "노래를 악기별 트랙으로 나눠 연습하는 웹앱 — 원하는 악기만 골라 듣거나 뺄 수 있습니다.",
+      en: "Automatic AI dubbing — upload a video and get it back in another language, in the same voice.",
+      ko: "AI 자동 더빙 서비스 — 영상을 올리면 같은 목소리로 다른 언어로 더빙해 돌려줍니다.",
     },
     description: {
-      en: "AI separation runs once at upload; all solo / mute / mix happens client-side via the Web Audio API — no server round-trips. Demucs 6-stem + karaoke-MR worker.",
-      ko: "AI 분리는 업로드 시 한 번만 수행하고, 이후 솔로·뮤트·믹스는 모두 브라우저의 Web Audio API로 처리해 서버 재요청이 없습니다. Demucs 6분리 + 노래방 MR 워커.",
+      en: "Pipeline: source separation → ASR → translation → TTS → voice conversion → re-mux. 10+ specialized GPU microservices with scene-based parallelism, a Spring Boot backend, payments, per-user API keys, and real-time WebSocket progress — plus a QA service that scores the output of every pipeline stage.",
+      ko: "파이프라인: 음원 분리 → 음성 인식 → 번역 → 음성 합성 → 음성 변환 → 재합성. 장면 단위 병렬 처리를 하는 10개 이상의 GPU 마이크로서비스, Spring Boot 백엔드, 결제, 사용자별 API 키, 실시간 WebSocket 진행률을 갖췄고, 파이프라인 단계마다 결과물을 채점하는 QA 서비스도 만들었습니다.",
     },
-    tags: ["React 19", "Web Audio", "NestJS", "FastAPI", "Demucs", "Caddy", "Docker"],
-    note: { en: "AI audio · Real-time mixing", ko: "AI 오디오 · 실시간 믹싱" },
+    tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
+    note: { en: "AI pipeline · Orchestration · Production", ko: "AI 파이프라인 · 오케스트레이션 · 프로덕션" },
   },
   {
     title: "House Move-Out",
@@ -74,19 +89,18 @@ export const projects: Project[] = [
     note: { en: "Serverless · Scheduling · k6 load-tested", ko: "서버리스 · 예약 · k6 부하테스트" },
   },
   {
-    title: "AunionAI Dub",
-    url: "https://app.aunionai.ai",
-    org: "AunionAI",
+    title: "stemify",
+    org: "Personal",
     summary: {
-      en: "Automatic AI dubbing — upload a video and get it back in another language, in the same voice.",
-      ko: "AI 자동 더빙 서비스 — 영상을 올리면 같은 목소리로 다른 언어로 더빙해 돌려줍니다.",
+      en: "Split any song into instrument tracks and practice along — solo or mute any instrument.",
+      ko: "노래를 악기별 트랙으로 나눠 연습하는 웹앱 — 원하는 악기만 골라 듣거나 뺄 수 있습니다.",
     },
     description: {
-      en: "Pipeline: source separation → ASR → translation → TTS → voice conversion → re-mux. 10+ specialized GPU microservices with scene-based parallelism, a Spring Boot backend, payments, per-user API keys, and real-time WebSocket progress — plus a QA service that scores the output of every pipeline stage.",
-      ko: "파이프라인: 음원 분리 → 음성 인식 → 번역 → 음성 합성 → 음성 변환 → 재합성. 장면 단위 병렬 처리를 하는 10개 이상의 GPU 마이크로서비스, Spring Boot 백엔드, 결제, 사용자별 API 키, 실시간 WebSocket 진행률을 갖췄고, 파이프라인 단계마다 결과물을 채점하는 QA 서비스도 만들었습니다.",
+      en: "AI separation runs once at upload; all solo / mute / mix happens client-side via the Web Audio API — no server round-trips. Demucs 6-stem + karaoke-MR worker.",
+      ko: "AI 분리는 업로드 시 한 번만 수행하고, 이후 솔로·뮤트·믹스는 모두 브라우저의 Web Audio API로 처리해 서버 재요청이 없습니다. Demucs 6분리 + 노래방 MR 워커.",
     },
-    tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
-    note: { en: "AI pipeline · Orchestration · Production", ko: "AI 파이프라인 · 오케스트레이션 · 프로덕션" },
+    tags: ["React 19", "Web Audio", "NestJS", "FastAPI", "Demucs", "Caddy", "Docker"],
+    note: { en: "AI audio · Real-time mixing", ko: "AI 오디오 · 실시간 믹싱" },
   },
   {
     title: "News",
@@ -127,8 +141,8 @@ export const orgLabels: Record<Org, L> = {
 };
 
 /** Seoul metro colour of line N for project N, and the number colour readable on it. */
-export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f", "#747f00"];
-export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827", "#fff"];
+export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f", "#747f00", "#e6186c"];
+export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827", "#fff", "#fff"];
 
 export interface SkillGroup {
   title: L;
@@ -155,7 +169,7 @@ export const skills: SkillGroup[] = [
     title: { en: "DevOps", ko: "DevOps" },
     items: [
       "Docker", "Kubernetes", "AWS", "Oracle Cloud", "Vercel", "Cloudflare",
-      "Redis", "ArgoCD", "GitHub Actions", "Nginx", "Caddy",
+      "Redis", "ArgoCD", "Terraform", "GitHub Actions", "Nginx", "Caddy",
     ],
   },
   {
@@ -232,7 +246,7 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { num: "7", label: { en: "Featured projects", ko: "대표 프로젝트" } },
+  { num: "8", label: { en: "Featured projects", ko: "대표 프로젝트" } },
   { num: "2", label: { en: "Teams — Infoteam & AunionAI", ko: "소속 팀 — 인포팀 & AunionAI" } },
   { num: "3+", label: { en: "Hackathon awards", ko: "해커톤 수상" } },
 ];
