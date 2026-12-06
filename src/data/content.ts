@@ -128,8 +128,8 @@ export const projects: Project[] = [
     url: "https://gistnews.co.kr",
     org: "Infoteam",
     summary: {
-      en: "The GIST student newspaper's website. I built the backend alone: role-based editing, category subscriptions with email alerts, and S3 uploads.",
-      ko: "GIST 학보사 웹사이트로, 백엔드를 혼자 만들었습니다. 역할별 편집 권한, 카테고리 구독 메일, S3 업로드를 갖췄습니다.",
+      en: "The GIST student newspaper's website, where editors publish and readers browse articles.",
+      ko: "편집자가 기사를 올리고 독자가 읽는 GIST 학보사 웹사이트입니다.",
     },
     highlights: [
       {
