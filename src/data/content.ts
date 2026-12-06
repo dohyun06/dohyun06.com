@@ -81,8 +81,8 @@ export const projects: Project[] = [
         ko: "리프레시 요청이 동시에 오면 같은 토큰으로 새 토큰이 두 번 발급돼서, Redis에서 토큰을 꺼내는 동시에 지우게(GETDEL) 해 한 요청만 통과시켰습니다.",
       },
       {
-        en: "Encoded paths like %2e%2e slipped past the \"..\" check, so encoded paths are now rejected outright.",
-        ko: "%2e%2e처럼 인코딩된 경로가 \"..\" 검사를 빠져나가서, 인코딩된 경로는 아예 거부하게 했습니다.",
+        en: "Sending ../ encoded as %2e%2e got past the path check and could reach files outside the allowed folder, so encoded paths are now rejected outright.",
+        ko: "../를 %2e%2e처럼 인코딩해 보내면 경로 검사를 통과해 허용된 폴더 밖의 파일에 접근할 수 있어서, 인코딩된 경로는 아예 거부하게 했습니다.",
       },
       {
         en: "All services shared one API key, so a single leak exposed every service. I gave each service its own Ed25519 key for signed JWTs and webhooks.",
