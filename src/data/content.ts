@@ -215,7 +215,7 @@ export const skills: SkillGroup[] = [
   },
   {
     title: { en: "Tools", ko: "도구" },
-    items: ["Git", "GitHub", "Linear", "Figma", "Postman", "Swagger", "Notion", "PostHog"],
+    items: ["Git", "GitHub", "Linear", "Figma", "Postman", "Swagger", "Notion", "PostHog", "Amplitude"],
   },
 ];
 
