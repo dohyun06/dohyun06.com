@@ -51,11 +51,15 @@ function ThemeButton() {
 export default function Nav() {
   const { lang, setLang } = useLang();
   const [solid, setSolid] = useState(false);
+  const [raised, setRaised] = useState(false);
   const [current, setCurrent] = useState<string>();
 
   useEffect(() => {
     const hero = document.getElementById("hero")!;
-    const onScroll = () => setSolid(hero.getBoundingClientRect().bottom <= 56);
+    const onScroll = () => {
+      setSolid(hero.getBoundingClientRect().bottom <= 56);
+      setRaised(scrollY > 4);
+    };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
@@ -74,7 +78,7 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={solid ? "bar solid" : "bar"}>
+    <header className={["bar", solid && "solid", raised && "raised"].filter(Boolean).join(" ")}>
       <div className="frame">
         <a className="brand" href="#top">{t(ui.meta.brand, lang)}</a>
         <div className="bar-right">
