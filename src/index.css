@@ -259,16 +259,16 @@ a:hover .ext { color: var(--accent); transform: translate(1px, -1px); }
   background: linear-gradient(90deg, var(--tint), transparent 85%) left / 0% 100% no-repeat;
   transition: background-size 450ms var(--ease);
 }
-.project summary:hover { background-size: 100% 100%; }
+@media (hover: hover) { .project summary:hover { background-size: 100% 100%; } }
 /* Pointer spotlight inside the hovered row; --mx/--my are set by JS on fine pointers only. */
-.project summary { position: relative; }
+.project summary { position: relative; -webkit-tap-highlight-color: transparent; user-select: none; }
 .project summary::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
   opacity: 0; transition: opacity 400ms var(--ease);
 }
 .spot .project summary:hover::after { opacity: 1; }
-.project summary:hover .p-head { transform: translateX(2px); }
+@media (hover: hover) { .project summary:hover .p-head { transform: translateX(2px); } }
 @supports selector(::details-content) {
   .project::details-content { block-size: 0; overflow: clip; transition: block-size 450ms var(--ease), content-visibility 450ms allow-discrete; }
   .project[open]::details-content { block-size: auto; }
@@ -283,10 +283,10 @@ a:hover .ext { color: var(--accent); transform: translate(1px, -1px); }
 .plus { position: relative; width: 16px; height: 16px; margin-top: 6px; color: var(--subtle); transition: transform 250ms var(--ease), color 150ms var(--ease); }
 .plus::before, .plus::after { content: ""; position: absolute; left: 0; top: 7.5px; width: 16px; height: 1px; background: currentColor; }
 .plus::after { transform: rotate(90deg); }
-.project summary:hover .p-title, .project summary:hover .plus { color: var(--accent); }
+@media (hover: hover) { .project summary:hover .p-title, .project summary:hover .plus { color: var(--accent); } }
 /* Subtle text steps up to muted over the tint + spotlight so it stays above 4.5:1. */
-.project summary:hover .p-org, .project summary:hover .p-tags { color: var(--muted); }
-.project summary:hover .plus { transform: rotate(90deg); }
+@media (hover: hover) { .project summary:hover .p-org, .project summary:hover .p-tags { color: var(--muted); } }
+@media (hover: hover) { .project summary:hover .plus { transform: rotate(90deg); } }
 .project[open] .plus, .project[open] summary:hover .plus { transform: rotate(45deg); color: var(--text); }
 .p-body { padding: 0 40px 28px 0; }
 .project[open] .p-body { animation: rise 400ms var(--ease) 60ms both; }
