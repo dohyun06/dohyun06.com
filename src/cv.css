@@ -1,0 +1,31 @@
+/* The print CV keeps its own Tailwind sheet so the portfolio's design system never changes it. */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111827;
+  --color-mute: #4b5563;
+  --color-rule: #e5e7eb;
+  --color-blue: #0052a4;
+  --color-blue-dark: #003f80;
+  --color-paper: #fff;
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-blue); color: var(--color-paper); }
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
+button { cursor: pointer; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html { font-size: 13px; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
