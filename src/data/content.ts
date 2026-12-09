@@ -348,8 +348,8 @@ export const ui = {
     name: { en: "Dohyun Kim", ko: "김도현" },
     role: { en: "Full-stack engineer", ko: "풀스택 엔지니어" },
     sub: {
-      en: "If it's broken for someone, I fix it.",
-      ko: "불편함이 보이면 끝까지 고칩니다",
+      en: "I work to build services that last and never get in the way.",
+      ko: "지속 가능하며 불편하지 않은 서비스를 개발하기 위해 노력합니다",
     },
     contact: { en: "Get in touch", ko: "연락하기" },
     proofs: { en: "Measured results", ko: "측정 결과" },
@@ -364,8 +364,8 @@ export const ui = {
       ko: "사용자가 어디서 불편을 겪는지 **지표로 찾아서** 고칩니다. 인증과 권한, 비밀 값 관리는 처음부터 같이 고민하며 **안전한 서비스**를 만들려고 노력합니다.",
     },
     p3: {
-      en: "I manage infrastructure as code and automate deploys and monitoring, aiming for **infrastructure that keeps running** without hands on it.",
-      ko: "인프라는 코드로 관리하고 배포와 모니터링은 자동화합니다. 사람이 지켜보지 않아도 **알아서 오래 돌아가는 인프라**를 만들고 싶습니다.",
+      en: "I automate deploys and monitoring to build **sustainable infrastructure**.",
+      ko: "배포와 모니터링을 자동화하여 **지속 가능한 인프라**를 만듭니다.",
     },
   },
   projects: {
