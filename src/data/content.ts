@@ -356,12 +356,12 @@ export const ui = {
   },
   about: {
     p1: {
-      en: "I study at GIST and build software at **Infoteam** and **AunionAI**: campus services and the infrastructure behind them at Infoteam, and AI audio systems such as dubbing and stem separation at AunionAI.",
-      ko: "GIST에서 공부하며 **인포팀**과 **AunionAI**에서 개발하고 있습니다. 인포팀에서는 교내 서비스와 이를 받치는 인프라를, AunionAI에서는 AI 더빙·음원 분리 같은 오디오 시스템을 만듭니다.",
+      en: "Hi, I'm a full-stack developer at **Infoteam**, building campus services, and I develop audio AI services at **AunionAI**.",
+      ko: "안녕하세요. **인포팀**에서 풀스택 개발자로 교내 서비스를 만들고, **AunionAI**에서 오디오 AI 서비스를 개발하고 있습니다.",
     },
     p2: {
-      en: "I care about type-safe contracts, clean queues, and **infrastructure that just runs**. I work across C/C++, Java, TypeScript, Python, and Rust.",
-      ko: "타입 안전한 계약, 깔끔한 큐, 그리고 **문제없이 돌아가는 인프라**를 중요하게 생각합니다. C/C++, Java, TypeScript, Python, Rust를 다룹니다.",
+      en: "I **use metrics to find** where users get stuck, then fix it. I also aim to build **secure services**, thinking through authentication, permissions, and secret management from the start.",
+      ko: "사용자가 겪는 불편을 **지표로 찾아내고** 개선합니다. 인증과 권한, 비밀 값 관리까지 처음부터 함께 고민하며 **안전한 서비스**를 만들려고 합니다.",
     },
   },
   projects: {
