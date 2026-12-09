@@ -58,7 +58,7 @@ export const projects: Project[] = [
     org: "Infoteam",
     summary: {
       en: "The infrastructure team within Infoteam, running the k3s cluster behind {{13}} campus services.\nArgo CD keeps the cluster in sync with the configuration in Git and watches its health, and Terraform manages the infrastructure.\nGrafana monitors the services, and Amplitude shows how people use them.\nI onboarded House Move-Out and News and handle rollbacks and secret rotation.",
-      ko: "인포팀 안의 인프라 팀으로, 교내 서비스 {{13개}}가 올라간 k3s 클러스터를 운영합니다.\nGit 저장소에 적힌 설정을 Argo CD가 클러스터에 그대로 맞추고 그 상태를 지켜보며, 인프라는 Terraform으로 관리합니다.\nGrafana로 서비스를 모니터링하고 Amplitude로 사용자 경험을 분석합니다.\nHouse Move-Out과 News를 클러스터에 올렸고 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
+      ko: "Infoteam 안의 인프라 팀으로, 교내 서비스 {{13개}}가 올라간 k3s 클러스터를 운영합니다.\nGit 저장소에 적힌 설정을 Argo CD가 클러스터에 그대로 맞추고 그 상태를 지켜보며, 인프라는 Terraform으로 관리합니다.\nGrafana로 서비스를 모니터링하고 Amplitude로 사용자 경험을 분석합니다.\nHouse Move-Out과 News를 클러스터에 올렸고 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
     },
     tags: ["Kubernetes", "Argo CD", "Terraform", "Grafana", "Amplitude", "Cloudflare", "Infisical", "cert-manager"],
     note: { en: "K8s · GitOps · IaC", ko: "K8s · GitOps · IaC" },
@@ -176,7 +176,7 @@ export const projects: Project[] = [
 ];
 
 export const orgLabels: Record<Org, L> = {
-  Infoteam: { en: "Infoteam", ko: "인포팀" },
+  Infoteam: { en: "Infoteam", ko: "Infoteam" },
   AunionAI: { en: "AunionAI", ko: "AunionAI" },
   Personal: { en: "Personal", ko: "개인" },
 };
@@ -263,7 +263,7 @@ export const timeline: TimelineItem[] = [
     date: "2025.03 — present",
     kind: "work",
     title: { en: "Developer", ko: "개발자" },
-    org: { en: "Infoteam — GIST in-house development team", ko: "인포팀 — GIST 교내 개발팀" },
+    org: { en: "Infoteam — GIST in-house development team", ko: "Infoteam — GIST 교내 개발팀" },
   },
   {
     date: "2025.03 — present",
@@ -283,7 +283,7 @@ export interface Stat {
 
 export const stats: Stat[] = [
   { num: "8", label: { en: "Featured projects", ko: "대표 프로젝트" } },
-  { num: "2", label: { en: "Teams — Infoteam & AunionAI", ko: "소속 팀 — 인포팀 & AunionAI" } },
+  { num: "2", label: { en: "Teams — Infoteam & AunionAI", ko: "소속 팀 — Infoteam & AunionAI" } },
   { num: "3+", label: { en: "Hackathon awards", ko: "해커톤 수상" } },
 ];
 
@@ -357,7 +357,7 @@ export const ui = {
   about: {
     p1: {
       en: "Hi, I'm a full-stack developer at **Infoteam**, building campus services, and I develop audio AI services at **AunionAI**.",
-      ko: "안녕하세요. **인포팀**에서 풀스택 개발자로 교내 서비스를 만들고 **AunionAI**에서는 오디오 AI 서비스를 개발하고 있습니다.",
+      ko: "안녕하세요. **Infoteam**에서 풀스택 개발자로 교내 서비스를 만들고 **AunionAI**에서는 오디오 AI 서비스를 개발하고 있습니다.",
     },
     lead: {
       en: "I work to build services people can rely on for years, without friction.",
@@ -366,7 +366,7 @@ export const ui = {
     points: [
       {
         en: "I **use metrics to find** where users get stuck, then fix it.",
-        ko: "사용자가 어디서 불편을 겪는지 **지표로 찾아서** 고칩니다.",
+        ko: "사용자가 어디서 불편을 겪는지 **지표를 분석하여** 고칩니다.",
       },
       {
         en: "I think through authentication, permissions, and secret management from the start to build **secure services**.",
