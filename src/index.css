@@ -95,7 +95,7 @@ b, strong { font-weight: 600; color: var(--text); }
 .nav { display: flex; gap: 24px; }
 .nav a { position: relative; font-size: 14px; color: var(--bar-muted); transition: color 150ms var(--ease); }
 .nav a:hover, .nav a[aria-current="true"] { color: var(--bar-text); }
-.blog-link { font-size: 14px; font-weight: 600; color: var(--bar-text); transition: color 150ms var(--ease); }
+.blog-link { display: flex; align-items: center; height: 20px; padding-right: 16px; border-right: 1px solid var(--bar-line); font-size: 14px; font-weight: 600; color: var(--bar-text); transition: color 150ms var(--ease); }
 .blog-link:hover { color: var(--bar-muted); }
 .bar.solid .blog-link:hover { color: var(--accent); }
 .bar.solid .nav a:hover { color: var(--accent); }
