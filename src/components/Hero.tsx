@@ -68,8 +68,11 @@ export default function Hero() {
             <p className="hero-role" style={{ "--i": 2 } as CSSProperties}>{t(ui.hero.role, lang)}</p>
             <p className="hero-sub" style={{ "--i": 3 } as CSSProperties}>{t(ui.hero.sub, lang)}</p>
             <div className="hero-actions" style={{ "--i": 4 } as CSSProperties}>
-              <a className="btn btn-white" href="https://github.com/dohyun06" target="_blank" rel="noopener">GitHub<Arrow /></a>
-              <a className="btn btn-ghost" href="#contact">{t(ui.hero.contact, lang)}</a>
+              <a className="btn btn-ghost" href="https://github.com/dohyun06" target="_blank" rel="noopener">GitHub<Arrow /></a>
+              <a className="btn btn-ghost" href="https://www.linkedin.com/in/dohyun06/" target="_blank" rel="noopener">LinkedIn<Arrow /></a>
+              <a className="btn btn-ghost" href="https://blog.dohyun06.com">{t(ui.meta.blog, lang)}</a>
+              <a className="btn btn-ghost" href="/cv">CV</a>
+              <a className="btn btn-white" href="#contact">{t(ui.hero.contact, lang)}</a>
             </div>
           </div>
           <ul ref={list} className={settled ? "proofs settled" : "proofs"} aria-label={t(ui.hero.proofs, lang)}>
