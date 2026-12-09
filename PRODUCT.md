@@ -15,7 +15,7 @@ Two audiences, weighted about equally:
 A single-page personal portfolio for Dohyun Kim (GitHub `dohyun06`) at https://dohyun06.com. It shows who he is, the projects he has shipped, the problems he solved in them, his stack and his timeline, and gives contact links. Success: a visitor leaves knowing what he builds end to end and how to reach him.
 
 ## Positioning
-A full-stack product engineer: he builds services end to end, from backend and infrastructure to web and mobile apps, and they are in production with real users (GIST campus services through Infoteam, AunionAI's dubbing product, his own apps).
+A full-stack engineer: he builds services end to end, from backend and infrastructure to web and mobile apps, and they are in production with real users (GIST campus services through Infoteam, AunionAI's dubbing product, his own apps).
 
 ## Operating Context
 - Visited from links on applications, GitHub, the blog (https://blog.dohyun06.com) and the CV.

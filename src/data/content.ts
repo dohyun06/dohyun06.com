@@ -329,7 +329,7 @@ export const proofs: Proof[] = [
 /** Static UI strings keyed by section. Portfolio copy may carry inline marks (see src/rich.ts). */
 export const ui = {
   meta: {
-    title: { en: "Dohyun Kim — Full-stack product engineer", ko: "김도현 — 풀스택 프로덕트 엔지니어" },
+    title: { en: "Dohyun Kim — Full-stack engineer", ko: "김도현 — 풀스택 엔지니어" },
     brand: { en: "Dohyun Kim", ko: "김도현" },
     sections: { en: "Sections", ko: "주요 섹션" },
     theme: { en: "Toggle dark mode", ko: "다크 모드 전환" },
@@ -346,7 +346,7 @@ export const ui = {
   hero: {
     eyebrow: { en: "Developer · AI Researcher · GIST undergraduate", ko: "개발자 · AI 연구원 · GIST 학부생" },
     name: { en: "Dohyun Kim", ko: "김도현" },
-    role: { en: "Full-stack product engineer", ko: "풀스택 프로덕트 엔지니어" },
+    role: { en: "Full-stack engineer", ko: "풀스택 엔지니어" },
     sub: {
       en: "GIST student building campus services at Infoteam and AI audio systems at AunionAI.",
       ko: "GIST에서 공부하며 Infoteam과 AunionAI에서 교내 서비스와 AI 오디오 시스템을 만듭니다.",
