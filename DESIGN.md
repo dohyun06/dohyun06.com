@@ -1,296 +1,225 @@
 ---
 name: Dohyun Kim Portfolio
-description: A plain, confident single-page portfolio drawn as one Seoul metro route.
+description: One loud blue field for the hero, then a quiet label-rail page; a single gradient system shared by light and dark.
 colors:
-  blue: "#0052a4"
-  blue-dark: "#003f80"
-  ink: "#111827"
-  mute: "#4b5563"
-  rule: "#e5e7eb"
-  paper: "#ffffff"
-  line-1: "#0052a4"
-  line-2: "#00a84d"
-  line-3: "#ef7c1c"
-  line-4: "#00a5de"
-  line-5: "#996cac"
-  line-6: "#cd7c2f"
-  line-5-ink: "#000000"
-  night-paper: "#0d1424"
-  night-ink: "#e5e9f0"
-  night-mute: "#9ca6b5"
-  night-rule: "#253045"
-  night-blue: "#4d90e0"
-  night-blue-hover: "#7aaeec"
-  night-line-1: "#4d90e0"
-  night-line-1-ink: "#0d1424"
+  bg: "#FFFFFF"
+  surface: "#F5F5F4"
+  border: "#E7E5E4"
+  text: "#18181B"
+  muted: "#63636B"
+  subtle: "#737379"
+  accent: "#2F45FF"
+  field-start: "#3449FF"
+  field-mid: "#2F45FF"
+  field-end: "#2839E0"
+  name-end: "#E6E9FF"
+  on-field: "#FFFFFF"
+  on-field-muted: "rgb(255 255 255 / .92)"
+  dark-bg: "#09090B"
+  dark-surface: "#111114"
+  dark-border: "rgb(255 255 255 / .08)"
+  dark-text: "#EDEDEF"
+  dark-muted: "#8B8B94"
+  dark-subtle: "#7C7C86"
+  dark-accent: "#8EA6FF"
+  dark-field-start: "#1C2766"
+  dark-field-mid: "#121733"
+  dark-field-end: "#0B0C16"
+  dark-name-end: "#C3CCF5"
+  dark-chip-muted: "#BCC2DD"
 typography:
   display:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "4.8rem"
+    fontFamily: "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+    fontSize: "clamp(4rem, 10.5vw, 9rem)"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.035em"
+  role:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "28px"
     fontWeight: 700
-    lineHeight: 1.08
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  closing:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "clamp(1.75rem, 4vw, 2.5rem)"
+    fontWeight: 700
+    lineHeight: 1.2
     letterSpacing: "-0.03em"
-  headline:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "1.6rem"
+  rail-heading:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "24px"
     fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.025em"
-  title:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "1.3rem"
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  chip-figure:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "22px"
     fontWeight: 700
-    lineHeight: 1.65
-    letterSpacing: "-0.025em"
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
+  project-title:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "-0.02em"
   lead:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "1.16rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  body-large:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "1.05rem"
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.65
   body:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.65
-  action:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "0.95rem"
-    fontWeight: 600
-    lineHeight: 1.65
-  control:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.43
-  meta:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "0.86rem"
+    lineHeight: 1.7
+  small:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "0.82rem"
-    fontWeight: 600
-    lineHeight: 1.65
-  badge:
-    fontFamily: "Pretendard, -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif"
-    fontSize: "0.82rem"
-    fontWeight: 800
-    lineHeight: 1.65
+    lineHeight: 1.6
+  caption:
+    fontFamily: "Pretendard Variable, Pretendard, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.5
 rounded:
-  button: "8px"
+  hero: "16px"
+  chip: "12px"
+  button: "10px"
+  row: "8px"
   full: "9999px"
 spacing:
-  action-gap: "10px"
+  frame: "1120px"
+  measure: "680px"
+  rail: "160px"
+  column-gap: "64px"
   gutter: "24px"
-  route-step: "26px"
-  project-gap: "32px"
-  rail-station-gap: "44px"
-  column-gap: "48px"
-  section-compact: "56px"
   section: "96px"
+  bar: "56px"
+  shell: "16px"
 components:
-  button-primary:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.paper}"
-    typography: "{typography.action}"
+  button-white:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.accent}"
+    typography: "15px / 600"
     rounded: "{rounded.button}"
-    padding: "9px 18px"
-  button-primary-hover:
-    backgroundColor: "{colors.blue-dark}"
-    textColor: "{colors.paper}"
-  button-secondary:
-    textColor: "{colors.ink}"
-    typography: "{typography.action}"
+    height: "44px"
+    padding: "0 20px"
+  button-ghost:
+    textColor: "#FFFFFF"
+    border: "1px solid rgb(255 255 255 / .5)"
     rounded: "{rounded.button}"
-    padding: "9px 18px"
-  line-chip:
-    textColor: "{colors.ink}"
-    typography: "{typography.control}"
-    rounded: "{rounded.full}"
-    padding: "4px 12px 4px 4px"
-  line-chip-pressed:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    typography: "{typography.control}"
-    rounded: "{rounded.full}"
-    padding: "4px 12px 4px 4px"
-  line-badge:
-    typography: "{typography.badge}"
-    rounded: "{rounded.full}"
-    size: "26px"
+    height: "44px"
+  proof-chip:
+    backgroundColor: "#FFFFFF"
+    textColor: "{colors.text}"
+    rounded: "{rounded.chip}"
+    size: "268px x 112px"
+    padding: "15px 16px"
 ---
 
 # Design System: Dohyun Kim Portfolio
 
+Source of truth for the CSS: `src/index.css`. The CV (`/cv`) does not use this system; see "CV" below.
+
 ## Overview
 
-**Creative North Star: "The Page Is One Route"**
-
-The portfolio reads like a clean metro diagram printed on white paper. A reader travels one line from the headline to the contact links, and every transit mark on the way stands for something real: a section, a technology, a project, a step in a career. Transit graphics are the only imagery in the system. There are no screenshots, illustrations, or background textures.
-
-The density is that of a well-set document. Generous section padding and a narrow reading column leave room for hiring readers who scan quickly, while the projects list and stack map hold the detail for anyone who stays. Korean and English share one layout and one type family.
-
-The system refuses the dark terminal portfolio and the bento card grid. Its dark theme is the same white page printed at night, not a different personality. Structure comes from hairline rules and whitespace, and colour comes from the real Seoul metro lines.
-
-**Key Characteristics:**
-- White ground, near-black ink, grey secondary text, and six Seoul metro line colours.
-- One type family at every level, with weight doing most of the hierarchy work.
-- Hairline dividers and no cards or shadows.
-- Ring stations and numbered round line badges as the recurring signature.
-- A scroll-filled route rail on desktop and a stack map where shared technologies become interchanges.
+The page has one loud moment and then gets out of the way. The hero is a rounded blue field (inset 16px from the viewport) carrying the name, role, two actions and four proof chips with measured results. Everything after it is a calm document: a 160px label rail on the left with the section name, a 680px reading column on the right. Proof over adjectives: the chips and the project highlights carry real figures from `src/data/content.ts`.
 
 ## Colors
 
-A neutral document palette carries the page, and saturated metro colours appear only where they identify a line.
+All colors are CSS custom properties on `:root`, redefined under `:root[saved-theme="dark"]`. Components only use tokens, so dark mode is a token swap, not a second stylesheet.
 
-### Primary
-- **Route Blue** (#0052a4): Filled primary actions, the rail's scroll fill, the experience timeline, the focus ring, text selection, the language toggle's hover text, and the favicon. It has the same value as Line 1.
-- **Deep Route Blue** (#003f80): Hover fill and border of the primary action.
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#FFFFFF` | `#09090B` | page |
+| `--surface` | `#F5F5F4` | `#111114` | hover fill behind icon buttons |
+| `--border` | `#E7E5E4` | `rgb(255 255 255 / .08)` | row dividers, footer rule |
+| `--text` | `#18181B` | `#EDEDEF` | headings, body emphasis |
+| `--muted` | `#63636B` | `#8B8B94` | body copy, dates, labels (≥5.8:1) |
+| `--subtle` | `#737379` | `#7C7C86` | org names, tags, footer (≥4.7:1 on bg only) |
+| `--accent` | `#2F45FF` | `#8EA6FF` | figures, hover, focus ring, hairline start |
 
-### Secondary
-- **Line 1 Blue** (#0052a4): Project 1, with paper-white numerals.
-- **Line 2 Green** (#00a84d): Project 2, with ink numerals.
-- **Line 3 Orange** (#ef7c1c): Project 3, with ink numerals.
-- **Line 4 Sky** (#00a5de): Project 4, with ink numerals.
-- **Line 5 Violet** (#996cac): Project 5, with true black numerals (#000000), because ink falls below 4.5:1 on this colour and black reaches 5.1:1.
-- **Line 6 Ochre** (#cd7c2f): Project 6, with ink numerals.
+Contrast rules (checked in both themes):
+- `--subtle` is for text on `--bg` only. Over the hovered row tint and spotlight it steps up to `--muted` so it stays above 4.5:1.
+- `--on-field-muted` is white at .92, not lower: the bar's links sit on the hero glow, where .86 drops to 4.3:1.
+- Dark chips use `--chip-muted: #BCC2DD` and the dark accent so captions stay above 4.5:1 on the translucent chip.
 
-### Neutral
-- **Ink** (#111827): Headlines, body text, interchange stations and links, rail stations, and the pressed chip fill.
-- **Slate Mute** (#4b5563): Supporting copy, metadata, station labels, idle navigation.
-- **Hairline Grey** (#e5e7eb): Section and project dividers, secondary button and chip borders, the unfilled rail.
-- **Paper** (#ffffff): The page ground, the hollow centre of every ring station, and text on filled controls.
+### Gradient system
 
-### Night Route (dark theme)
-The dark theme swaps the neutrals and keeps every rule. The page's ink becomes the ground, so the night ground is a deep navy from the ink family rather than neutral black.
-- **Night Paper** (#0d1424): The ground, ring-station centres, and text on filled controls, exactly where Paper sits in light.
-- **Night Ink** (#e5e9f0): Everything Ink carries in light, at 15:1 on the ground.
-- **Night Mute** (#9ca6b5): Supporting copy, at 7.5:1.
-- **Night Hairline** (#253045): Dividers, borders, and the unfilled rail.
-- **Night Route Blue** (#4d90e0): Line 1 and the route colour together, lifted because #0052a4 reaches only 2.4:1 on the night ground. Primary actions fill with it and take Night Paper text (5.6:1); hover lightens to #7aaeec. Line 1 numerals turn Night Paper.
-- Lines 2 to 6 keep their light values and numeral colours; each reaches at least 4.4:1 on the night ground.
-
-The theme follows the operating system until the visitor uses the top bar toggle. The choice is stored under the `theme` key and set as `saved-theme` on the root element before first paint, the same contract as the blog's Quartz theme, so one choice holds across the domain.
-
-### Named Rules
-**The Night Print Rule.** Dark is a palette swap, never a restyle. No glows, no gradients, no neon line colours; layout, shapes, and every rule here stay as they are in light.
-
-**The Numbered Line Rule.** Project N always wears Seoul metro line N's colour, on its badge, its station strip, its map line, and its legend chip. Colour identifies a project and is never chosen for mood.
-
-**The Interchange Ink Rule.** A technology shared by several projects belongs to no single line, so its station and label turn ink.
-
-### Undecided
-Whether line-1 blue stays as the page's route colour is an open decision. The Primary entries above record what ships today, and they do not establish a rule for future surfaces.
+One gradient language, expressed through tokens, so it reads the same in both themes:
+- **Field** (`--field-base`): 155deg linear, `#3449FF → #2F45FF → #2839E0` in light, `#1C2766 → #121733 → #0B0C16` in dark, with a radial glow (`--field-glow`) at 85% 12% and the grain on top.
+- **Name**: the hero name is text-clipped from `--on-field` (40%) to `--name-end`.
+- **Hairlines**: lists (`.stats`, `.projects`, `.timeline`, `.skills`) start with a 1px line that runs accent → 40% accent mixed into border (38%) → border (78%).
+- **Washes**: `--tint` (row hover sweep, 90deg tint → transparent), `--spot` (pointer spotlight, 260px radial), `--wash-a` / `--wash-b` (two soft radials behind About where the field hands off to the page).
+- **Grain**: an SVG fractal-noise data URI (`--grain`), black at 3.5% in light, white at 5% in dark, on the body and the field.
 
 ## Typography
 
-**Display Font:** Pretendard (with -apple-system, BlinkMacSystemFont, Apple SD Gothic Neo, Noto Sans KR, sans-serif)
-**Body Font:** Pretendard, same stack
-**Label/Mono Font:** None. Labels use Pretendard, and tabular numerals handle dates and stats.
-
-**Character:** One neutral Korean-Latin sans used plainly. Confidence comes from size and weight steps.
-
-### Hierarchy
-- **Display** (700, 2.5rem on phones, 3.75rem from 640px, 4.8rem from 1024px, 1.08, -0.03em): The hero greeting only.
-- **Headline** (700, 1.6rem, 1.25, -0.025em): Section titles.
-- **Title** (700, 1.3rem, 1.65, -0.025em): Project names.
-- **Lead** (400, 1.16rem, 1.65): Hero sub copy in mute, up to 62ch.
-- **Body Large** (400, 1.05rem, 1.65): About paragraphs and the contact note, up to 68ch.
-- **Body** (400, 1rem, 1.65): Project descriptions, up to 70ch, and skills lists.
-- **Action** (600, 0.95rem, 1.65): Button labels.
-- **Control** (600, 0.875rem, 1.43): Legend chips and the language toggle.
-- **Meta** (400, 0.86rem, 1.65): Project organisation labels and the footer.
-- **Label** (600, 0.82rem, 1.65): Station strip names.
-- **Badge** (800, 0.82rem, 1.65): Line numbers in project badges.
-
-### Named Rules
-**The One Family Rule.** Pretendard sets everything, including the text inside the stack map's SVG. Hierarchy comes from size and weight.
-
-**The Keep-All Rule.** Text breaks with `word-break: keep-all` and `overflow-wrap: anywhere`, so Korean wraps at word boundaries and long tokens still cannot overflow. Every layout must hold in both languages.
-
-### Undecided
-Pretendard is currently loaded from jsDelivr (static CSS, v1.3.9). Whether it stays there or becomes self-hosted is an open decision. The fallback stack above is what readers see if the font does not load.
+Pretendard Variable (dynamic subset from jsDelivr), `word-break: keep-all` for Korean. Body 16px / 1.7. Hierarchy: hero name 4–9rem/800, role 28px/700, closing line 1.75–2.5rem/700, rail headings 24px/700, chip figure 22px/700 tabular, project title 18px/600, lead 17px, body 16px, small 14px, caption 13px/500. Numbers that change or align use `font-variant-numeric: tabular-nums` (`.num`).
 
 ## Layout
 
-The page is one column, capped at 1120px with 24px gutters. Each section is a split of 4 parts title to 8 parts content from 768px, with a 48px column gap and the title sticking while its content scrolls. Below 768px the split collapses to a single stack.
+- Frame: 1120px max plus 24px gutters (20px under 720px).
+- Hero: min-height `min(100svh - 32px, 860px)`, copy left, chips right in a 520px column (440px under 1100px). Chips sit on a 2-column, 4-row zigzag. Under 900px the chips become a 2×2 grid that uses subgrid so label, figure and caption rows align across each pair.
+- Body rows: `grid-template-columns: 160px minmax(0, 680px)` with a 64px gap (120px / 40px under 960px; one column under 800px). Sections are 96px apart (64px under 720px).
+- The top bar is fixed: transparent with white text over the field, then a blurred bar (`--bg` at 88%, `saturate(1.4) blur(10px)`, hairline bottom) once the field's bottom edge passes under it. The section nav hides under 800px; the KO/EN switch and theme toggle stay.
 
-Sections open with a hairline rule and carry 56px of vertical padding on phones and 96px from 768px. Projects sit 32px apart with a hairline between them. Paired actions wrap with a 10px gap.
+## Motion
 
-The stack map is the one element allowed past the column, reaching up to 1392px. Below its 1100px minimum width it scrolls horizontally, with a 40px fade on any edge that has more map beyond it, and phones open it on the interchanges.
+Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 
-From 1024px a fixed 190px route rail occupies the left edge and the content shifts right to clear it. Below 1024px the rail is gone and a sticky top bar with a menu button replaces it. Anchor scrolling leaves 72px of clearance under the top bar and 24px on desktop.
+| Effect | Timing | Where |
+|---|---|---|
+| Hero copy rises in | 600ms, 120ms + i×80ms stagger | `.hero-copy > *` |
+| Chips pop in, then drift | 500ms at 700ms + i×120ms; drift 23–31s loops of ≤6px | `.chip` |
+| Chip figures count up | 600ms ease-out cubic, starting 800ms + i×120ms | `Hero.tsx` |
+| Pointer parallax | ≤8px per chip, depth 1 / .55 / .8 / .45, desktop >900px only | `Hero.tsx` |
+| Hero eases out on scroll | opacity → .35, -40px, scroll-driven `view()` timeline | `.hero-body` |
+| Reveal on scroll | 600ms fade + 12px rise, 70ms stagger capped at 6 | `motion.ts` |
+| Hairline draw | `background-size` 0 → 100% over 900ms | `[data-line]` |
+| Row hover | tint sweep 450ms, title nudges 2px, plus rotates 90deg | `.project summary` |
+| Row spotlight | 260px radial following the pointer | `Projects.tsx` |
+| Magnetic pull | ≤4px toward the pointer on `.btn`, `.mail`, `.p-link` | `motion.ts` |
+| Expand | `::details-content` height 450ms, body rises 400ms, figures count up 700ms on first open | `.project` |
+| Theme switch | view-transition crossfade 420ms | `Nav.tsx` |
 
-## Elevation & Depth
-
-The system is flat. No element has a shadow, and no surface sits on a tinted panel. Depth appears only as layering: the top bar stays over content at 95% white, the rail's fill runs above its grey track, and in the stack map dimmed lines fall back to 14% opacity while the chosen line stays solid.
-
-### Named Rules
-**The Hairline Rule.** Grouping is done with 1px hairlines and whitespace. If a block seems to need a container, give it a rule and more space.
-
-## Shapes
-
-Two shapes do all the work. Circles are stations and line badges, and lines are square-ended 5px to 6px bars in HTML with 9px round-capped tracks in the map, turning only at 45 degrees. Interactive pills and buttons are the only other curves: actions have gently curved corners (8px) and legend chips are fully round.
-
-Ring stations share one construction, a paper-white centre inside a coloured border, and they scale with their role: 13px with a 3px border on station strips, 19px with a 4px border on the timeline, and 24px with a 4px border on the rail.
+Rules:
+- Content never depends on motion to appear. Hidden reveal states are armed by script after render (`data-reveal`, `data-line`); without the script, or with reduced motion, everything is visible.
+- Pointer effects (parallax, spotlight, magnetic pull) run only on fine pointers.
+- `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition.
 
 ## Components
 
-### Buttons
-Plain and direct, with an arrow only where it tells the reader where the link goes.
-- **Shape:** Gently curved corners (8px) with 9px by 18px padding.
-- **Primary:** Route blue fill, paper text. Used once per action group.
-- **Secondary:** Transparent with a hairline border and ink text.
-- **Hover / Focus:** Primary deepens to deep route blue; secondary's border turns ink. Colours ease over the default 150ms. Focus shows a 2px route blue outline offset by 3px.
-- **Icons:** Inline 14px stroke SVG arrows, pointing right for in-page moves and up-right for external links. The email action carries none.
+- **Top bar** (`Nav.tsx`): brand, section links with a gradient underline for the current section (IntersectionObserver), KO/EN as two `aria-pressed` buttons, a theme button.
+- **Hero** (`Hero.tsx`): eyebrow, name (`h1`), role, sub line, white primary button and ghost button, proof chip list (`proofs` in `content.ts`).
+- **Section** (`Section.tsx`): one body row, `h2` in the rail and content in the column.
+- **About**: two paragraphs with bold marks and three stats.
+- **Projects**: a list of native `<details>`; summary shows title, org, note and tags with a plus icon; the body shows the summary, highlights with figures, and the link.
+- **Experience**: timeline rows (date | title + org); the education row is dimmed.
+- **Skills**: a `<dl>` of rail-label rows.
+- **Contact**: closing line, the email as a large underlined link, then a dotted link row.
+- **Rich** (`Rich.tsx`, `src/rich.ts`): renders copy marks: `**x**` bold, `{{x}}` bold figure, `[[x]]` accent figure.
 
-### Chips
-Legend chips under the stack map select a line.
-- **Style:** Fully round, hairline border, control type, with a 22px line badge inside.
-- **State:** Hover or keyboard focus highlights the line on the map and turns the border ink. Pressed fills with ink and paper text and holds the highlight. The note line below reserves its height, so choosing a line never moves the page.
+## Theme and language
 
-### Navigation
-- **Route rail (from 1024px):** A fixed 190px rail with five stations spaced 44px apart, labelled at 0.92rem, 600, in mute. A 6px grey track fills with route blue as the page scrolls, reaching each station exactly as its section becomes current. The current station fills with ink and grows to 1.12 scale over 200ms, and its label turns ink at 800.
-- **Top bar:** A 40px theme toggle (18px stroke moon, or sun while dark, in mute turning route blue on hover), language toggle, and on small screens a 40px menu button. It is sticky at 95% white below 1024px and static above.
-- **Mobile menu:** A hairline-topped stack of mute links that turn ink on hover and close on selection.
+- The theme is stored in `localStorage.theme` and set as `saved-theme` on `<html>` by an inline script in `index.html` before first paint, with the system preference as fallback (and followed live until the visitor chooses).
+- Language comes from `localStorage["portfolio-lang"]`, else the browser language; `<html lang>` and the document title follow it.
 
-### Line Badge
-A filled circle in the line's colour with the line number at weight 800: 26px beside project names, 22px inside chips, and a 34-unit circle at the start of each map line. Numerals use the ink colour recorded for that line under Colors.
+## CV (/cv)
 
-### Station Strip
-Each project's stack as a row of ring stations joined by a 5px bar in the project's line colour, with names in label type beneath. Shared technologies take an ink ring and ink label. The final station has no bar running out of it. On phones each wrapped row stretches to the edge so the line appears to continue.
-
-### Route Timeline
-Experience entries on a vertical 5px bar with 19px ring stations and 26px between entries. Each entry stacks a tabular date at 0.84rem in mute, a bold 1.08rem role, and its organisation. It ends at the last station.
-
-### Stack Map
-The signature diagram: six project lines fan out on the left, bend at 45 degrees into a tight band, and cross five interchange columns where projects share a technology. Interchanges are larger ink-ringed stations joined by a 3-unit ink link. Map type is set in viewBox units so it scales with the diagram: interchange names at 19 and weight 800, station names at 14 and weight 600, line numbers at 17 and weight 800. Hovering a line, or hovering or focusing its chip, dims the others to 14% opacity over 200ms, and motion is removed under reduced-motion preferences.
-
-### CV (/cv)
-Deliberately outside the metro language: a plain black-on-white document meant to be submitted. No line colours, ring stations, or night theme. An 800px sheet with the name, role, and a contact line, then uppercase section heads over a black rule (experience, projects, skills, awards, education), with dates and project addresses right-aligned so they survive printing. A screen-only bar holds the back link, language toggle, and print action; print is A4 with 14mm margins.
+The CV is a plain document to submit. It uses its own Tailwind stylesheet (`src/cv.css`) and keeps its look independent of this system. It shares the content and strips the copy marks with `plain()`.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** give every ring station a real referent: a technology, a section, or a career step.
-- **Do** pair each line colour with its recorded numeral colour, using true black only on Line 5.
-- **Do** separate sections and projects with 1px hairline rules and whitespace.
-- **Do** keep the 2px route blue outline with its 3px offset on every keyboard focus state.
-- **Do** reserve the height of any text that appears on interaction, as the map's note line does.
-- **Do** check every layout in both Korean and English, and in both light and night themes.
-- **Do** reference colour tokens rather than literal hex, so the night palette reaches every element, SVG strokes included.
+Do:
+- Add new colors as tokens with a light and a dark value, and check 4.5:1 for text in both.
+- Put every visible string in `src/data/content.ts` with both languages.
+- Keep figures traceable to a project highlight.
 
-### Don't:
-- **Don't** build a dark terminal portfolio or a bento card grid; the direction refuses both.
-- **Don't** wrap projects or sections in filled or bordered cards. Borders belong to buttons and chips.
-- **Don't** add box shadows. Depth in this system is layering and opacity only.
-- **Don't** use metro colours as decoration or reassign them; a line colour always identifies its numbered project.
-- **Don't** put white numerals on Lines 2 to 6, where they fall below 4.5:1.
-- **Don't** set running text in a metro line colour.
-- **Don't** add a second type family.
+Don't:
+- Add a second loud surface; the field is the only one.
+- Hide content until an animation runs.
+- Add animation libraries; motion is CSS plus the small hooks in `motion.ts`.
