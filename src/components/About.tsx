@@ -9,6 +9,7 @@ export default function About() {
     <Section id="about" title={ui.nav.about} className="about">
       <p><Rich text={t(ui.about.p1, lang)} /></p>
       <p><Rich text={t(ui.about.p2, lang)} /></p>
+      <p><Rich text={t(ui.about.p3, lang)} /></p>
       <ul className="stats">
         {stats.map((s) => (
           <li key={s.label.en}><span className="n num">{s.num}</span><span className="l small">{t(s.label, lang)}</span></li>

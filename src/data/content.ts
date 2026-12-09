@@ -363,6 +363,10 @@ export const ui = {
       en: "I **use metrics to find** where users get stuck, then fix it. I also aim to build **secure services**, thinking through authentication, permissions, and secret management from the start.",
       ko: "사용자가 겪는 불편을 **지표로 찾아내고** 개선합니다. 인증과 권한, 비밀 값 관리까지 처음부터 함께 고민하며 **안전한 서비스**를 만들려고 노력합니다.",
     },
+    p3: {
+      en: "I manage infrastructure as code and automate deploys and monitoring, aiming for **infrastructure that keeps running** without hands on it.",
+      ko: "인프라는 코드로 관리하고 배포와 모니터링을 자동화해, 사람이 붙어 있지 않아도 **오래 안정적으로 돌아가는 인프라**를 지향합니다.",
+    },
   },
   projects: {
     intro: {
