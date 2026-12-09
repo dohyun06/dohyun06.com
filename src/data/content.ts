@@ -349,7 +349,7 @@ export const ui = {
     role: { en: "Full-stack engineer", ko: "풀스택 엔지니어" },
     sub: {
       en: "If it's broken for someone, I fix it.",
-      ko: "불편함이 보이면, 고칠 때까지",
+      ko: "불편함이 보이면 끝까지 고칩니다",
     },
     contact: { en: "Get in touch", ko: "연락하기" },
     proofs: { en: "Measured results", ko: "측정 결과" },
