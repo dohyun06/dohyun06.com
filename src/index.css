@@ -230,10 +230,11 @@ a:hover .ext { color: var(--accent); transform: translate(1px, -1px); }
 .about { position: relative; isolation: isolate; }
 .about::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  top: 0; bottom: -48px; left: calc(var(--rail) + var(--col-gap) - 200px); width: min(880px, 100%);
+  top: -80px; bottom: -80px; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter));
+  /* main clips overflow-x, so the box stays inside it and both blobs fade out before its edges */
   background:
-    radial-gradient(closest-side at 30% 35%, var(--wash-a), transparent),
-    radial-gradient(closest-side at 72% 60%, var(--wash-b), transparent);
+    radial-gradient(ellipse 340px 220px at 32% 45%, var(--wash-a), transparent),
+    radial-gradient(ellipse 300px 200px at 72% 62%, var(--wash-b), transparent);
 }
 .about p { color: var(--muted); }
 .about p + p { margin-top: 16px; }
