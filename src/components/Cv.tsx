@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { LangToggle } from "./Nav";
 import { t, useLang, type L } from "../i18n";
 import { orgLabels, projects, skills, timeline, ui, type TimelineItem } from "../data/content";
+import { plain } from "../rich";
 
 const contacts = [
   { label: "dohyun06b@gmail.com", href: "mailto:dohyun06b@gmail.com" },
@@ -10,7 +10,20 @@ const contacts = [
   { label: "dohyun06.com", href: "https://dohyun06.com" },
 ];
 
-// The CV is a plain document to submit, so it stays out of the site's metro theme.
+function LangToggle() {
+  const { lang, toggle } = useLang();
+  return (
+    <button
+      onClick={toggle}
+      className="px-1 py-2 text-sm font-semibold text-mute transition-colors hover:text-blue"
+      aria-label={lang === "en" ? "한국어로 보기" : "View in English"}
+    >
+      {lang === "en" ? "KO" : "EN"}
+    </button>
+  );
+}
+
+// The CV is a plain document to submit, so it stays out of the portfolio's visual system.
 function Block({ title, children }: { title: L; children: ReactNode }) {
   const { lang } = useLang();
   return (
@@ -78,8 +91,8 @@ export default function Cv() {
                   right={p.url?.replace(/^https?:\/\//, "")}
                 />
                 <ul className="mt-1 list-disc pl-5 marker:text-[#9ca3af]">
-                  {t(p.summary, lang).split("\n").map((line) => <li key={line}>{line}</li>)}
-                  {p.highlights?.map((h) => <li key={h.en}>{t(h, lang)}</li>)}
+                  {plain(t(p.summary, lang)).split("\n").map((line) => <li key={line}>{line}</li>)}
+                  {p.highlights?.map((h) => <li key={h.en}>{plain(t(h, lang))}</li>)}
                   <li className="text-[#4b5563]">{p.tags.join(", ")}</li>
                 </ul>
               </article>

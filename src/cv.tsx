@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import "./cv.css";
 import { LangProvider } from "./i18n";
 import Cv from "./components/Cv";
 
