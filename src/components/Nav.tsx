@@ -88,7 +88,10 @@ export default function Nav() {
             ))}
           </nav>
           <div className="tools">
-            <a className="blog-link" href="https://blog.dohyun06.com">{t(ui.meta.blog, lang)}</a>
+            <div className="site-links">
+              <a href="https://blog.dohyun06.com">{t(ui.meta.blog, lang)}</a>
+              <a href="/cv">CV</a>
+            </div>
             <div className="lang" role="group" aria-label={t(ui.meta.language, lang)}>
               {langs.map((l, i) => (
                 <Fragment key={l}>

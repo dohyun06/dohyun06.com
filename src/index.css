@@ -95,9 +95,10 @@ b, strong { font-weight: 600; color: var(--text); }
 .nav { display: flex; gap: 24px; }
 .nav a { position: relative; font-size: 14px; color: var(--bar-muted); transition: color 150ms var(--ease); }
 .nav a:hover, .nav a[aria-current="true"] { color: var(--bar-text); }
-.blog-link { display: flex; align-items: center; height: 20px; padding-right: 20px; border-right: 1px solid var(--bar-line); font-size: 14px; font-weight: 600; color: var(--bar-text); transition: color 150ms var(--ease); }
-.blog-link:hover { color: var(--bar-muted); }
-.bar.solid .blog-link:hover { color: var(--accent); }
+.site-links { display: flex; align-items: center; gap: 20px; height: 20px; padding-right: 20px; border-right: 1px solid var(--bar-line); }
+.site-links a { font-size: 14px; font-weight: 600; color: var(--bar-text); transition: color 150ms var(--ease); }
+.site-links a:hover { color: var(--bar-muted); }
+.bar.solid .site-links a:hover { color: var(--accent); }
 .bar.solid .nav a:hover { color: var(--accent); }
 .nav a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
