@@ -35,7 +35,7 @@ export function useTween(ms: number, from: number) {
 
 const revealed = ".rail-h, .intro, .about p, .stats li, .project, .timeline li, .skills > div, .close-h, .close-p, .mail, .contact .links";
 const lined = ".projects, .timeline, .skills, .stats";
-const pulled = ".btn, .mail, .p-link";
+const pulled = ".btn, .p-link";
 
 /** Page-wide motion: scroll reveal, hairlines drawn on scroll, and a <=4px magnetic pull on primary links. */
 export function usePageMotion() {
