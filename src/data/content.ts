@@ -150,7 +150,7 @@ export const projects: Project[] = [
   },
   {
     title: "quilleaf",
-    url: "https://dohyun06.is-a.dev/quilleaf/",
+    url: "https://dohyun06.com/quilleaf/",
     org: "Personal",
     summary: {
       en: "An improved, Obsidian-compatible note app: the features you need built in without plugins, real-time sync across devices through my own server, and AI agents working in the vault over MCP.",

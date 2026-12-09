@@ -7,7 +7,7 @@ const contacts = [
   { label: "dohyun06b@gmail.com", href: "mailto:dohyun06b@gmail.com" },
   { label: "github.com/dohyun06", href: "https://github.com/dohyun06" },
   { label: "linkedin.com/in/dohyun06", href: "https://www.linkedin.com/in/dohyun06/" },
-  { label: "dohyun06.is-a.dev", href: "https://dohyun06.is-a.dev" },
+  { label: "dohyun06.com", href: "https://dohyun06.com" },
 ];
 
 // The CV is a plain document to submit, so it stays out of the site's metro theme.
