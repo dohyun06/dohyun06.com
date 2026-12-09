@@ -8,7 +8,7 @@ export interface Project {
   org: Org;
   /** What the service is and what I did on it. */
   summary: L;
-  /** Problems I hit and how I fixed them, one sentence each. Shown on the CV only. */
+  /** Problems I hit and how I fixed them, one sentence each, with inline marks (see src/rich.ts). */
   highlights?: L[];
   tags: string[];
   note: L;
@@ -25,8 +25,8 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Search scanned raw HTML, so it was slow and matched markup. I stored plain text in its own column and added a pg_trgm GIN index. In production, searches that took 5 to 30+ seconds now finish within 800 ms.",
-        ko: "HTML 원문을 그대로 훑던 검색이 느리고 마크업에도 걸려서, 평문을 따로 저장하고 pg_trgm GIN 인덱스를 적용했습니다. 운영 환경에서 5초에서 30초 넘게 걸리던 검색이 800ms 안으로 감소했습니다.",
+        en: "Search scanned raw HTML, so it was slow and matched markup. I stored plain text in its own column and added a pg_trgm GIN index. In production, searches that took {{5 to 30+ seconds}} now finish within [[800 ms]].",
+        ko: "HTML 원문을 그대로 훑던 검색이 느리고 마크업에도 걸려서, 평문을 따로 저장하고 pg_trgm GIN 인덱스를 적용했습니다. 운영 환경에서 {{5초에서 30초}} 넘게 걸리던 검색이 [[800ms]] 안으로 감소했습니다.",
       },
     ],
     tags: ["NestJS", "React", "Flutter", "BullMQ", "Prisma", "FCM"],
@@ -42,12 +42,12 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Passkey login still required an email first, so I switched to discoverable credentials for usernameless login.",
-        ko: "패스키로 로그인해도 이메일을 먼저 입력해야 해서, discoverable credential로 이메일 없이 바로 로그인하게 했습니다.",
+        en: "Passkey login still required an email first, so I switched to **discoverable credentials** for usernameless login.",
+        ko: "패스키로 로그인해도 이메일을 먼저 입력해야 해서, **discoverable credential**로 이메일 없이 바로 로그인하게 했습니다.",
       },
       {
-        en: "A login or token refresh still in flight at logout could bring the session back, so the web and Flutter SDKs now discard results that arrive after logout.",
-        ko: "로그아웃 직전에 시작된 로그인·토큰 갱신이 끝나면서 세션이 되살아나서, 웹·Flutter SDK가 로그아웃 이후 도착한 결과를 버리게 했습니다.",
+        en: "A login or token refresh still in flight at logout could bring the session back, so the web and Flutter SDKs now **discard results that arrive after logout**.",
+        ko: "로그아웃 직전에 시작된 로그인·토큰 갱신이 끝나면서 세션이 되살아나서, 웹·Flutter SDK가 **로그아웃 이후 도착한 결과를 버리게** 했습니다.",
       },
     ],
     tags: ["NestJS", "Fastify", "Prisma", "PostgreSQL", "Redis", "WebAuthn", "Bun", "Flutter"],
@@ -57,8 +57,8 @@ export const projects: Project[] = [
     title: "Icarus",
     org: "Infoteam",
     summary: {
-      en: "The infrastructure team within Infoteam, running the k3s cluster behind 13 campus services.\nArgo CD keeps the cluster in sync with the configuration in Git and watches its health, and Terraform manages the infrastructure.\nGrafana monitors the services, and Amplitude shows how people use them.\nI onboarded House Move-Out and News and handle rollbacks and secret rotation.",
-      ko: "인포팀 안의 인프라 팀으로, 교내 서비스 13개가 올라간 k3s 클러스터를 운영합니다.\nGit 저장소에 적힌 설정을 Argo CD가 클러스터에 그대로 맞추고 그 상태를 지켜보며, 인프라는 Terraform으로 관리합니다.\nGrafana로 서비스를 모니터링하고 Amplitude로 사용자 경험을 분석합니다.\nHouse Move-Out과 News를 클러스터에 올렸고 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
+      en: "The infrastructure team within Infoteam, running the k3s cluster behind {{13}} campus services.\nArgo CD keeps the cluster in sync with the configuration in Git and watches its health, and Terraform manages the infrastructure.\nGrafana monitors the services, and Amplitude shows how people use them.\nI onboarded House Move-Out and News and handle rollbacks and secret rotation.",
+      ko: "인포팀 안의 인프라 팀으로, 교내 서비스 {{13개}}가 올라간 k3s 클러스터를 운영합니다.\nGit 저장소에 적힌 설정을 Argo CD가 클러스터에 그대로 맞추고 그 상태를 지켜보며, 인프라는 Terraform으로 관리합니다.\nGrafana로 서비스를 모니터링하고 Amplitude로 사용자 경험을 분석합니다.\nHouse Move-Out과 News를 클러스터에 올렸고 롤백과 시크릿 교체 같은 운영을 맡고 있습니다.",
     },
     tags: ["Kubernetes", "Argo CD", "Terraform", "Grafana", "Amplitude", "Cloudflare", "Infisical", "cert-manager"],
     note: { en: "K8s · GitOps · IaC", ko: "K8s · GitOps · IaC" },
@@ -73,20 +73,20 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Concurrent requests could both pass the balance check and overdraw credits, so credits are now reserved atomically with a conditional UPDATE before each job and refunded on failure.",
-        ko: "동시 요청이 잔액 확인을 함께 통과해 크레딧이 음수가 될 수 있어서, 작업 전에 조건부 UPDATE로 크레딧을 원자적으로 예약하고 실패하면 환불하게 했습니다.",
+        en: "Concurrent requests could both pass the balance check and overdraw credits, so credits are now reserved atomically with a **conditional UPDATE** before each job and refunded on failure.",
+        ko: "동시 요청이 잔액 확인을 함께 통과해 크레딧이 음수가 될 수 있어서, 작업 전에 **조건부 UPDATE**로 크레딧을 원자적으로 예약하고 실패하면 환불하게 했습니다.",
       },
       {
-        en: "Two refresh requests arriving together could each mint a new token from the same one, so tokens are now taken out of Redis and deleted in one step (GETDEL) and only one request wins.",
-        ko: "refresh 요청이 동시에 오면 같은 토큰으로 새 토큰이 두 번 발급돼서, Redis에서 토큰을 불러오는 동시에 삭제하도록 하여(GETDEL) 한 요청만 통과시켰습니다.",
+        en: "Two refresh requests arriving together could each mint a new token from the same one, so tokens are now taken out of Redis and deleted in one step (**GETDEL**) and only one request wins.",
+        ko: "refresh 요청이 동시에 오면 같은 토큰으로 새 토큰이 두 번 발급돼서, Redis에서 토큰을 불러오는 동시에 삭제하도록 하여(**GETDEL**) 한 요청만 통과시켰습니다.",
       },
       {
-        en: "Sending ../ encoded as %2e%2e got past the path check and could reach files outside the allowed folder, so encoded paths are now rejected outright.",
-        ko: "../를 %2e%2e처럼 인코딩해 보내면 경로 검사를 통과해 허용된 폴더 밖의 파일에 접근할 수 있어서, 인코딩된 경로는 아예 거부하게 했습니다.",
+        en: "Sending ../ encoded as %2e%2e got past the path check and could reach files outside the allowed folder, so **encoded paths are now rejected** outright.",
+        ko: "../를 %2e%2e처럼 인코딩해 보내면 경로 검사를 통과해 허용된 폴더 밖의 파일에 접근할 수 있어서, **인코딩된 경로는 아예 거부**하게 했습니다.",
       },
       {
-        en: "All services shared one secret, so a single exposure weakened every service. Each service now uses its own Ed25519 key to sign JWTs and webhooks.",
-        ko: "서비스들이 secret 하나를 같이 써서 하나만 노출돼도 전체 보안이 취약해져서, 서비스별 Ed25519 키로 서명한 JWT와 웹훅을 사용했습니다.",
+        en: "All services shared one secret, so a single exposure weakened every service. Each service now uses **its own Ed25519 key** to sign JWTs and webhooks.",
+        ko: "서비스들이 secret 하나를 같이 써서 하나만 노출돼도 전체 보안이 취약해져서, **서비스별 Ed25519 키**로 서명한 JWT와 웹훅을 사용했습니다.",
       },
     ],
     tags: ["Spring Boot", "Java 21", "FastAPI", "Whisper", "vLLM", "MinIO", "GPU"],
@@ -102,16 +102,16 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Personal data had to be encrypted yet still findable by student ID, so each field is encrypted with KMS and lookups go through an HMAC blind index.",
-        ko: "개인정보를 암호화하면서도 학번으로 학생을 찾을 수 있어야 해서, 필드별 KMS 암호화에 HMAC 블라인드 인덱스를 함께 두었습니다.",
+        en: "Personal data had to be encrypted yet still findable by student ID, so each field is encrypted with KMS and lookups go through an **HMAC blind index**.",
+        ko: "개인정보를 암호화하면서도 학번으로 학생을 찾을 수 있어야 해서, 필드별 KMS 암호화에 **HMAC 블라인드 인덱스**를 함께 두었습니다.",
       },
       {
-        en: "Simultaneous bookings could overfill a slot, so the capacity check and the booking share one transaction that rolls back on overflow, and inspectors are assigned least-loaded first while their rows are locked (SELECT … FOR UPDATE).",
-        ko: "예약이 동시에 몰리면 정원을 넘길 수 있어서, 정원 확인과 예약을 한 트랜잭션으로 묶어 넘치면 롤백하고, 검사자는 행을 잠근 채(SELECT … FOR UPDATE) 배정이 가장 적은 사람에게 배정했습니다.",
+        en: "Simultaneous bookings could overfill a slot, so the capacity check and the booking share **one transaction** that rolls back on overflow, and inspectors are assigned least-loaded first while their rows are locked (SELECT … FOR UPDATE).",
+        ko: "예약이 동시에 몰리면 정원을 넘길 수 있어서, 정원 확인과 예약을 **한 트랜잭션**으로 묶어 넘치면 롤백하고, 검사자는 행을 잠근 채(SELECT … FOR UPDATE) 배정이 가장 적은 사람에게 배정했습니다.",
       },
       {
-        en: "Moving a booking locked two slot rows in varying order and could deadlock, so the rows are always locked in UUID order.",
-        ko: "예약을 다른 슬롯으로 옮길 때 두 행을 잠그는 순서가 달라 데드락이 일어날 수 있어서, 항상 UUID 순서로 잠그게 했습니다.",
+        en: "Moving a booking locked two slot rows in varying order and could deadlock, so the rows are always locked **in UUID order**.",
+        ko: "예약을 다른 슬롯으로 옮길 때 두 행을 잠그는 순서가 달라 데드락이 일어날 수 있어서, 항상 **UUID 순서로** 잠그게 했습니다.",
       },
     ],
     tags: ["NestJS", "AWS Lambda", "Prisma", "KMS", "k6", "PostgreSQL"],
@@ -137,12 +137,12 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Every article, file, and PDF had to leave WordPress, so I wrote a migration into the database and S3 with retries and capped concurrency.",
-        ko: "WordPress의 기사·파일·PDF를 모두 옮겨야 해서, 재시도와 동시 전송 제한을 둔 마이그레이션 스크립트로 DB와 S3에 이전했습니다.",
+        en: "Every article, file, and PDF had to leave WordPress, so I wrote a migration into the database and S3 with **retries and capped concurrency**.",
+        ko: "WordPress의 기사·파일·PDF를 모두 옮겨야 해서, **재시도와 동시 전송 제한**을 둔 마이그레이션 스크립트로 DB와 S3에 이전했습니다.",
       },
       {
-        en: "The static frontend needed a manual rebuild after every edit, so content changes now trigger the build through a GitHub App.",
-        ko: "글을 고칠 때마다 정적 프론트엔드를 손으로 다시 빌드해야 해서, 내용이 바뀌면 GitHub App으로 빌드가 돌게 했습니다.",
+        en: "The static frontend needed a manual rebuild after every edit, so content changes now **trigger the build through a GitHub App**.",
+        ko: "글을 고칠 때마다 정적 프론트엔드를 손으로 다시 빌드해야 해서, 내용이 바뀌면 **GitHub App으로 빌드**가 돌게 했습니다.",
       },
     ],
     tags: ["NestJS", "Drizzle", "PostgreSQL", "JWT", "AWS S3", "Bun"],
@@ -150,7 +150,7 @@ export const projects: Project[] = [
   },
   {
     title: "quilleaf",
-    url: "https://dohyun06.com/quilleaf/",
+    url: "https://quilleaf.app/",
     org: "Personal",
     summary: {
       en: "An improved, Obsidian-compatible note app: the features you need built in without plugins, real-time sync across devices through my own server, and AI agents working in the vault over MCP.",
@@ -158,16 +158,16 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        en: "Autosave could overwrite edits another program made to the same note, so saves now check whether the file changed and keep a conflict copy if it did.",
-        ko: "다른 프로그램이 고친 노트를 자동 저장이 덮어쓸 수 있어서, 저장 전에 파일이 변경되었는지 확인하고 변경되었으면 충돌 사본을 남기게 했습니다.",
+        en: "Autosave could overwrite edits another program made to the same note, so saves now check whether the file changed and keep a **conflict copy** if it did.",
+        ko: "다른 프로그램이 고친 노트를 자동 저장이 덮어쓸 수 있어서, 저장 전에 파일이 변경되었는지 확인하고 변경되었으면 **충돌 사본**을 남기게 했습니다.",
       },
       {
-        en: "Obsidian took 14.5 s to open the same 776-file vault while loading 20 plugins, so quilleaf builds those features in and loads them only when needed. The first note appears in 0.65-0.76 s.",
-        ko: "Obsidian은 플러그인 20개를 불러오느라 같은 볼트(파일 776개)를 여는 데 14.5초가 걸려서, 그 기능들을 내장하고 필요할 때만 불러오게 했습니다. 첫 노트가 0.65~0.76초에 뜹니다.",
+        en: "Obsidian took {{14.5 s}} to open the same {{776-file}} vault while loading {{20}} plugins, so quilleaf builds those features in and loads them only when needed. The first note appears in [[0.65-0.76 s]].",
+        ko: "Obsidian은 플러그인 {{20개}}를 불러오느라 같은 볼트(파일 {{776개}})를 여는 데 {{14.5초}}가 걸려서, 그 기능들을 내장하고 필요할 때만 불러오게 했습니다. 첫 노트가 [[0.65~0.76초]]에 뜹니다.",
       },
       {
-        en: "The graph view restyled every node on each layout update and stuttered, so updates now apply once per frame. Opening a 900-node graph dropped from 3.4 s to 0.8 s.",
-        ko: "그래프 뷰가 레이아웃이 바뀔 때마다 모든 노드 스타일을 다시 계산해 버벅여서, 프레임당 한 번만 반영하게 했습니다. 노드 900개 기준 여는 시간이 3.4초에서 0.8초로 감소했습니다.",
+        en: "The graph view restyled every node on each layout update and stuttered, so updates now apply once per frame. Opening a {{900-node}} graph dropped from {{3.4 s}} to {{0.8 s}}.",
+        ko: "그래프 뷰가 레이아웃이 바뀔 때마다 모든 노드 스타일을 다시 계산해 버벅여서, 프레임당 한 번만 반영하게 했습니다. 노드 {{900개}} 기준 여는 시간이 {{3.4초}}에서 {{0.8초}}로 감소했습니다.",
       },
     ],
     tags: ["Tauri 2", "Rust", "React", "CodeMirror", "Yjs", "MCP"],
@@ -181,9 +181,6 @@ export const orgLabels: Record<Org, L> = {
   Personal: { en: "Personal", ko: "개인" },
 };
 
-/** Seoul metro colour of line N for project N, and the number colour readable on it. */
-export const lineColors = ["var(--line-1)", "#00a84d", "#ef7c1c", "#00a5de", "#996cac", "#cd7c2f", "#747f00", "#e6186c"];
-export const lineInk = ["var(--line-1-ink)", "#111827", "#111827", "#111827", "#000", "#111827", "#fff", "#fff"];
 
 export interface SkillGroup {
   title: L;
@@ -292,58 +289,90 @@ export const stats: Stat[] = [
   { num: "3+", label: { en: "Hackathon awards", ko: "해커톤 수상" } },
 ];
 
-/** Static UI strings keyed by section. */
+export interface Proof {
+  project: string;
+  label: L;
+  /** Value before the change, when there is one. */
+  from?: L;
+  to: L;
+  note: L;
+}
+
+/** Measured results shown as the hero's chips; each traces to a highlight above. */
+export const proofs: Proof[] = [
+  {
+    project: "Ziggle",
+    label: { en: "Search", ko: "검색 응답" },
+    from: { en: "5–30 s+", ko: "5–30초+" },
+    to: { en: "under 800 ms", ko: "800ms 이내" },
+    note: { en: "pg_trgm GIN index · production", ko: "pg_trgm GIN 인덱스 · 운영 환경" },
+  },
+  {
+    project: "quilleaf",
+    label: { en: "First note", ko: "첫 노트 표시" },
+    to: { en: "0.65–0.76 s", ko: "0.65–0.76초" },
+    note: { en: "Obsidian 14.5 s · 776-file vault", ko: "Obsidian 14.5초 · 파일 776개 볼트" },
+  },
+  {
+    project: "quilleaf",
+    label: { en: "Graph view", ko: "그래프 열기" },
+    from: { en: "3.4 s", ko: "3.4초" },
+    to: { en: "0.8 s", ko: "0.8초" },
+    note: { en: "900 nodes", ko: "노드 900개 기준" },
+  },
+  {
+    project: "Icarus",
+    label: { en: "k3s cluster", ko: "k3s 클러스터" },
+    to: { en: "13 campus services", ko: "교내 서비스 13개" },
+    note: { en: "Argo CD · Terraform · Grafana", ko: "Argo CD · Terraform · Grafana" },
+  },
+];
+
+/** Static UI strings keyed by section. Portfolio copy may carry inline marks (see src/rich.ts). */
 export const ui = {
+  meta: {
+    title: { en: "Dohyun Kim — Full-stack product engineer", ko: "김도현 — 풀스택 프로덕트 엔지니어" },
+    brand: { en: "Dohyun Kim", ko: "김도현" },
+    sections: { en: "Sections", ko: "주요 섹션" },
+    theme: { en: "Toggle dark mode", ko: "다크 모드 전환" },
+    language: { en: "Language", ko: "언어" },
+    blog: { en: "Blog", ko: "블로그" },
+  },
   nav: {
     about: { en: "About", ko: "소개" },
     projects: { en: "Projects", ko: "프로젝트" },
     skills: { en: "Skills", ko: "기술" },
     experience: { en: "Experience", ko: "경력" },
-    contact: { en: "Contact", ko: "연락처" },
+    contact: { en: "Contact", ko: "연락" },
   },
   hero: {
-    badge: { en: "Available for collaboration", ko: "협업 가능" },
-    title1: { en: "Hi, I'm Dohyun.", ko: "안녕하세요, 김도현입니다." },
+    eyebrow: { en: "Developer · AI Researcher · GIST undergraduate", ko: "개발자 · AI 연구원 · GIST 학부생" },
+    name: { en: "Dohyun Kim", ko: "김도현" },
+    role: { en: "Full-stack product engineer", ko: "풀스택 프로덕트 엔지니어" },
     sub: {
       en: "GIST student building campus services at Infoteam and AI audio systems at AunionAI.",
       ko: "GIST에서 공부하며 Infoteam과 AunionAI에서 교내 서비스와 AI 오디오 시스템을 만듭니다.",
     },
-    cta: { en: "View Projects", ko: "프로젝트 보기" },
+    contact: { en: "Get in touch", ko: "연락하기" },
+    proofs: { en: "Measured results", ko: "측정 결과" },
   },
   about: {
-    title: { en: "A developer who ships full systems.", ko: "완성된 시스템을 만드는 개발자." },
     p1: {
-      en: "I'm an undergraduate at GIST on two teams. I'm a developer at Infoteam, GIST's in-house dev group, and a researcher at AunionAI, where I build production AI systems.",
-      ko: "GIST 학부생이고 두 팀에서 일합니다. 교내 개발팀 Infoteam에서는 개발자로, AunionAI에서는 프로덕션 AI 시스템을 만드는 연구원으로 있습니다.",
+      en: "My work spans an **OAuth 2.1 / OpenID Connect auth server**, a crawler-backed notice platform, a serverless dorm logistics system, GPU-heavy **AI dubbing and stem-separation pipelines**, and a cross-platform note app with real-time sync.",
+      ko: "제 작업은 **OAuth 2.1 / OpenID Connect 인증 서버**, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, GPU 집약적인 **AI 더빙·음원 분리 파이프라인**, 그리고 실시간 동기화되는 크로스플랫폼 노트 앱까지 아우릅니다.",
     },
     p2: {
-      en: "My work spans OAuth 2.1 / OpenID Connect identity providers, crawler-driven notice platforms, dormitory logistics on serverless infrastructure, GPU-heavy AI dubbing & stem-separation pipelines, and a cross-platform note app with real-time sync. I care about type-safe contracts, clean queues, and infrastructure that just works.",
-      ko: "제 작업은 OAuth 2.1 / OpenID Connect 인증 서버, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, GPU 집약적인 AI 더빙·음원 분리 파이프라인, 그리고 실시간 동기화되는 크로스플랫폼 노트 앱까지 아우릅니다. 타입 안전한 계약, 깔끔한 큐, 그리고 문제없이 돌아가는 인프라를 중요하게 생각합니다.",
-    },
-    p3: {
-      en: "I work across C/C++, Java, TypeScript, Python, and Rust, and I like moving between the browser, the server, and the model.",
-      ko: "C/C++, Java, TypeScript, Python, Rust를 다루며, 브라우저·서버·모델 사이를 오가는 일을 좋아합니다.",
+      en: "I care about type-safe contracts, clean queues, and **infrastructure that just runs**. I work across C/C++, Java, TypeScript, Python, and Rust.",
+      ko: "타입 안전한 계약, 깔끔한 큐, 그리고 **문제없이 돌아가는 인프라**를 중요하게 생각합니다. C/C++, Java, TypeScript, Python, Rust를 다룹니다.",
     },
   },
   projects: {
-    title: { en: "Things I've built.", ko: "제가 만든 것들." },
-    desc: {
-      en: "Services, apps, and tools I build and run, from GIST-wide SSO to AI media pipelines and a note app.",
+    intro: {
+      en: "From GIST's single sign-on to AI media pipelines and a note app: services and tools I build and run.",
       ko: "GIST 통합 로그인부터 AI 미디어 파이프라인, 노트 앱까지 직접 만들고 운영하는 서비스와 도구입니다.",
     },
   },
-  map: {
-    title: { en: "How the systems connect.", ko: "시스템은 이렇게 이어집니다." },
-    desc: {
-      en: "Each line is a project and each station a technology. Projects sharing a technology meet at an interchange.",
-      ko: "노선은 프로젝트, 역은 기술입니다. 같은 기술을 쓰는 프로젝트는 환승역에서 만납니다.",
-    },
-  },
-  skills: {
-    title: { en: "Tools of the trade.", ko: "사용하는 도구들." },
-  },
   experience: {
-    title: { en: "Experience & awards.", ko: "경력 & 수상." },
     present: { en: "present", ko: "현재" },
   },
   contact: {
@@ -352,9 +381,6 @@ export const ui = {
       en: "Open to collaboration, interesting problems, and good conversations about software, systems, and AI.",
       ko: "협업, 흥미로운 문제, 그리고 소프트웨어·시스템·AI에 대한 좋은 대화를 언제나 환영합니다.",
     },
-    github: { en: "GitHub", ko: "GitHub" },
-    email: { en: "Email me", ko: "이메일 보내기" },
-    infoteam: { en: "Infoteam", ko: "Infoteam" },
   },
   cv: {
     back: { en: "Portfolio", ko: "포트폴리오" },
@@ -370,9 +396,7 @@ export const ui = {
     education: { en: "Education", ko: "학력" },
   },
   footer: {
-    text: {
-      en: "© 2026 Dohyun Kim — built from scratch with React, Vite & Tailwind.",
-      ko: "© 2026 김도현 — React · Vite · Tailwind로 직접 제작.",
-    },
+    text: { en: "© 2026 Dohyun Kim", ko: "© 2026 김도현" },
+    top: { en: "Back to top", ko: "맨 위로" },
   },
 } satisfies Record<string, Record<string, L>>;

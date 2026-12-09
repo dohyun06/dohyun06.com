@@ -1,34 +1,82 @@
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { t, useLang } from "../i18n";
-import { ui } from "../data/content";
+import { proofs, ui, type Proof } from "../data/content";
+import { scaleNumbers } from "../rich";
+import { calm, fine, useTween } from "./motion";
 
-export const buttonClass =
-  "inline-flex items-center gap-2 rounded-lg border border-rule px-[18px] py-[9px] text-[0.95rem] font-semibold transition-colors hover:border-ink";
-export const primaryClass =
-  "inline-flex items-center gap-2 rounded-lg border border-blue bg-blue px-[18px] py-[9px] text-[0.95rem] font-semibold text-paper transition-colors hover:border-blue-dark hover:bg-blue-dark";
-
-/** Right arrow for in-page actions; `external` points it up and out. */
-export function Arrow({ external = false }: { external?: boolean }) {
+/** Up-right arrow for links that leave the site. */
+export function Arrow() {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-      {external ? <path d="M3 11l8-8M5 3h6v6" /> : <path d="M1 7h12M8 2l5 5-5 5" />}
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M3 11l8-8M5 3h6v6" />
     </svg>
+  );
+}
+
+const drift = [26, 31, 23, 29];
+const depth = [1, 0.55, 0.8, 0.45];
+
+function Chip({ proof, i }: { proof: Proof; i: number }) {
+  const { lang } = useLang();
+  const [k, start] = useTween(600, calm ? 1 : 0);
+
+  // Count up as the chip pops in.
+  useEffect(() => {
+    if (!calm) start(800 + i * 120);
+  }, [i, start]);
+
+  return (
+    <li className="chip" style={{ "--r": i, "--d": `${700 + i * 120}ms`, "--dur": `${drift[i]}s` } as CSSProperties}>
+      <div className="chip-k"><span>{proof.project}</span><span>{t(proof.label, lang)}</span></div>
+      <p className="chip-v">
+        {proof.from && <><span className="from">{scaleNumbers(t(proof.from, lang), k)}</span> → </>}
+        <span className="to">{scaleNumbers(t(proof.to, lang), k)}</span>
+      </p>
+      <p className="chip-n">{t(proof.note, lang)}</p>
+    </li>
   );
 }
 
 export default function Hero() {
   const { lang } = useLang();
+  const list = useRef<HTMLUListElement>(null);
+  const [settled, setSettled] = useState(false);
+
+  // After the entrance the chips only drift, so a re-render never replays the pop-in.
+  useEffect(() => {
+    const id = setTimeout(() => setSettled(true), 700 + 3 * 120 + 500);
+    return () => clearTimeout(id);
+  }, []);
+
+  const parallax = (e: PointerEvent) => {
+    if (innerWidth <= 900) return;
+    const x = e.clientX / innerWidth - 0.5;
+    const y = e.clientY / innerHeight - 0.5;
+    [...list.current!.children].forEach((c, i) => {
+      (c as HTMLElement).style.setProperty("--px", `${(x * 16 * depth[i]).toFixed(1)}px`);
+      (c as HTMLElement).style.setProperty("--py", `${(y * 16 * depth[i]).toFixed(1)}px`);
+    });
+  };
+
   return (
-    <header id="top" className="mx-auto max-w-[1120px] px-6 pb-16 pt-16 md:pb-28 md:pt-32">
-      <h1 className="text-balance text-[2.5rem] font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl lg:text-[4.8rem]">
-        {t(ui.hero.title1, lang)}
-      </h1>
-      <p className="mt-6 max-w-[72ch] text-[1.16rem] text-mute text-pretty">{t(ui.hero.sub, lang)}</p>
-      <div className="mt-7 flex flex-wrap gap-2.5">
-        <a className={primaryClass} href="#projects">{t(ui.hero.cta, lang)}<Arrow /></a>
-        <a className={buttonClass} href="https://github.com/dohyun06" target="_blank" rel="noopener">GitHub<Arrow external /></a>
-        <a className={buttonClass} href="https://www.linkedin.com/in/dohyun06/" target="_blank" rel="noopener">LinkedIn<Arrow external /></a>
-        <a className={buttonClass} href="/blog/">{lang === "ko" ? "블로그" : "Blog"}<Arrow /></a>
+    <div className="hero-shell" id="top">
+      <div className="hero" id="hero" onPointerMove={fine ? parallax : undefined}>
+        <div className="hero-body frame">
+          <div className="hero-copy">
+            <p className="hero-eyebrow" style={{ "--i": 0 } as CSSProperties}>{t(ui.hero.eyebrow, lang)}</p>
+            <h1 className="hero-name" style={{ "--i": 1 } as CSSProperties}>{t(ui.hero.name, lang)}</h1>
+            <p className="hero-role" style={{ "--i": 2 } as CSSProperties}>{t(ui.hero.role, lang)}</p>
+            <p className="hero-sub" style={{ "--i": 3 } as CSSProperties}>{t(ui.hero.sub, lang)}</p>
+            <div className="hero-actions" style={{ "--i": 4 } as CSSProperties}>
+              <a className="btn btn-white" href="https://github.com/dohyun06" target="_blank" rel="noopener">GitHub<Arrow /></a>
+              <a className="btn btn-ghost" href="#contact">{t(ui.hero.contact, lang)}</a>
+            </div>
+          </div>
+          <ul ref={list} className={settled ? "proofs settled" : "proofs"} aria-label={t(ui.hero.proofs, lang)}>
+            {proofs.map((p, i) => <Chip key={i} proof={p} i={i} />)}
+          </ul>
+        </div>
       </div>
-    </header>
+    </div>
   );
 }
