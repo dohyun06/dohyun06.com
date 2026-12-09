@@ -9,7 +9,7 @@ export default function Experience() {
     <Section id="experience" title={ui.nav.experience}>
       <ol className="timeline">
         {timeline.map((item) => (
-          <li key={item.title.en} className={item.dim ? "dim" : undefined}>
+          <li key={item.title.en}>
             <span className="t-date caption num">{item.date.replace("present", present)}</span>
             <div>
               <p className="t-title">{t(item.title, lang)}</p>

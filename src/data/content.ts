@@ -226,7 +226,6 @@ export interface TimelineItem {
   kind: "work" | "award" | "education";
   title: L;
   org: L;
-  dim?: boolean;
 }
 
 export const timeline: TimelineItem[] = [
@@ -274,7 +273,6 @@ export const timeline: TimelineItem[] = [
       en: "Gwangju Institute of Science and Technology (GIST)",
       ko: "광주과학기술원 (GIST)",
     },
-    dim: true,
   },
 ];
 
