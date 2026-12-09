@@ -323,7 +323,8 @@ a:hover .ext { color: var(--accent); transform: translate(1px, -1px); }
 .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 0; font-size: 14px; font-weight: 500; color: var(--muted); }
 .links li { display: flex; align-items: center; }
 .links li + li::before { content: "·"; color: var(--subtle); margin: 0 12px; }
-.links a { transition: color 150ms var(--ease); }
+.links a { display: inline-flex; align-items: center; gap: 6px; transition: color 150ms var(--ease); }
+.links svg { width: 14px; height: 14px; flex: none; }
 .links a:hover { color: var(--accent); }
 
 footer { margin-top: var(--section); border-top: 1px solid var(--border); }
