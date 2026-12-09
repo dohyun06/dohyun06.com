@@ -348,16 +348,16 @@ export const ui = {
     name: { en: "Dohyun Kim", ko: "김도현" },
     role: { en: "Full-stack engineer", ko: "풀스택 엔지니어" },
     sub: {
-      en: "GIST student building campus services at Infoteam and AI audio systems at AunionAI.",
-      ko: "GIST에서 공부하며 Infoteam과 AunionAI에서 교내 서비스와 AI 오디오 시스템을 만듭니다.",
+      en: "Taking on challenges to push past my limits.",
+      ko: "한계를 넘어서기 위한 도전",
     },
     contact: { en: "Get in touch", ko: "연락하기" },
     proofs: { en: "Measured results", ko: "측정 결과" },
   },
   about: {
     p1: {
-      en: "My work spans an **OAuth 2.1 / OpenID Connect auth server**, a crawler-backed notice platform, a serverless dorm logistics system, GPU-heavy **AI dubbing and stem-separation pipelines**, and a cross-platform note app with real-time sync.",
-      ko: "제 작업은 **OAuth 2.1 / OpenID Connect 인증 서버**, 크롤러 기반 공지 플랫폼, 서버리스 기숙사 물류 시스템, GPU 집약적인 **AI 더빙·음원 분리 파이프라인**, 그리고 실시간 동기화되는 크로스플랫폼 노트 앱까지 아우릅니다.",
+      en: "I study at GIST and build software at **Infoteam** and **AunionAI**: campus services and the infrastructure behind them at Infoteam, and AI audio systems such as dubbing and stem separation at AunionAI.",
+      ko: "GIST에서 공부하며 **인포팀**과 **AunionAI**에서 개발하고 있습니다. 인포팀에서는 교내 서비스와 이를 받치는 인프라를, AunionAI에서는 AI 더빙·음원 분리 같은 오디오 시스템을 만듭니다.",
     },
     p2: {
       en: "I care about type-safe contracts, clean queues, and **infrastructure that just runs**. I work across C/C++, Java, TypeScript, Python, and Rust.",
