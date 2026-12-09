@@ -292,6 +292,9 @@ a:hover .ext { color: var(--accent); transform: translate(1px, -1px); }
 .p-hl { margin-top: 20px; display: grid; gap: 12px; }
 .p-hl li { position: relative; padding-left: 20px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .p-hl li::before { content: ""; position: absolute; left: 0; top: .85em; width: 8px; height: 1px; background: var(--subtle); }
+.about .p-hl { margin-top: 12px; }
+.about .p-hl li { font-size: inherit; }
+.p-hl.dots li::before { top: calc(.85em - 2px); width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
 .fig { color: var(--accent); font-weight: 600; }
 .p-link { display: inline-block; margin-top: 20px; font-size: 14px; font-weight: 500; color: var(--muted); transition: color 150ms var(--ease), translate 600ms var(--ease); }
 .p-link:hover { color: var(--accent); }

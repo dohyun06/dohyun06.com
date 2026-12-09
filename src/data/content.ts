@@ -348,8 +348,8 @@ export const ui = {
     name: { en: "Dohyun Kim", ko: "김도현" },
     role: { en: "Full-stack engineer", ko: "풀스택 엔지니어" },
     sub: {
-      en: "I work to build services that last and never get in the way.",
-      ko: "지속 가능하며 불편하지 않은 서비스를 개발하기 위해 노력합니다",
+      en: "If it's broken for someone, I fix it.",
+      ko: "불편함이 보이면 끝까지 고칩니다",
     },
     contact: { en: "Get in touch", ko: "연락하기" },
     proofs: { en: "Measured results", ko: "측정 결과" },
@@ -357,16 +357,26 @@ export const ui = {
   about: {
     p1: {
       en: "Hi, I'm a full-stack developer at **Infoteam**, building campus services, and I develop audio AI services at **AunionAI**.",
-      ko: "안녕하세요. **인포팀**에서 풀스택 개발자로 교내 서비스를 만들고 **AunionAI**에서는 오디오 AI 서비스를 개발합니다.",
+      ko: "안녕하세요. **인포팀**에서 풀스택 개발자로 교내 서비스를 만들고 **AunionAI**에서는 오디오 AI 서비스를 개발하고 있습니다.",
     },
-    p2: {
-      en: "I **use metrics to find** where users get stuck, then fix it. I also aim to build **secure services**, thinking through authentication, permissions, and secret management from the start.",
-      ko: "사용자가 어디서 불편을 겪는지 **지표로 찾아서** 고칩니다. 인증과 권한, 비밀 값 관리는 처음부터 같이 고민하며 **안전한 서비스**를 만들려고 노력합니다.",
+    lead: {
+      en: "I work to build services people can rely on for years, without friction.",
+      ko: "저는 오래 믿고 쓸 수 있고 불편함 없는 서비스를 만들려고 노력합니다.",
     },
-    p3: {
-      en: "I automate deploys and monitoring to build **sustainable infrastructure**.",
-      ko: "배포와 모니터링을 자동화하여 **지속 가능한 인프라**를 만듭니다.",
-    },
+    points: [
+      {
+        en: "I **use metrics to find** where users get stuck, then fix it.",
+        ko: "사용자가 어디서 불편을 겪는지 **지표로 찾아서** 고칩니다.",
+      },
+      {
+        en: "I think through authentication, permissions, and secret management from the start to build **secure services**.",
+        ko: "인증과 권한, 비밀 값 관리를 처음부터 함께 설계해 **안전한 서비스**를 만듭니다.",
+      },
+      {
+        en: "I automate deploys and monitoring to build **sustainable infrastructure**.",
+        ko: "배포와 모니터링을 자동화해 **지속 가능한 인프라**를 만듭니다.",
+      },
+    ],
   },
   projects: {
     intro: {
@@ -401,4 +411,4 @@ export const ui = {
     text: { en: "© 2026 Dohyun Kim", ko: "© 2026 김도현" },
     top: { en: "Back to top", ko: "맨 위로" },
   },
-} satisfies Record<string, Record<string, L>>;
+} satisfies Record<string, Record<string, L | L[]>>;
