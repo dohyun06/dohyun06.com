@@ -5,7 +5,7 @@
   --accent: #2F45FF;
   --ink-end: #3F3F46;
   --tint: rgb(47 69 255 / .06); --spot: rgb(47 69 255 / .13);
-  --wash-a: rgb(47 69 255 / .14); --wash-b: rgb(56 130 255 / .10);
+  --wash-a: rgb(47 69 255 / .20); --wash-b: rgb(56 130 255 / .15);
   --bar-veil: rgb(44 62 240 / .95);
   --field-glow: rgb(255 255 255 / .12);
   --field-base: linear-gradient(155deg, #3449FF 0%, #2F45FF 50%, #2839E0 100%);
