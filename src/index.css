@@ -202,11 +202,13 @@ section { padding-top: var(--section); }
 a:hover .ext { color: var(--accent); transform: translate(1px, -1px); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: no-preference) {
+/* screen only, so printing never captures rows that have not been revealed yet */
+@media screen and (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     transition: opacity 600ms var(--ease), transform 600ms var(--ease);
     transition-delay: calc(min(var(--i, 0), 6) * 70ms);
   }
+  .mail[data-reveal] { --d: calc(min(var(--i, 0), 6) * 70ms); transition-delay: 0ms, 0ms, var(--d), var(--d), var(--d); }
   [data-reveal]:not([data-reveal="in"]) { opacity: 0; transform: translateY(12px); }
 }
 
@@ -215,7 +217,7 @@ a:hover .ext { color: var(--accent); transform: translate(1px, -1px); }
   background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--border)) 38%, var(--border) 78%) top left / 100% 1px no-repeat;
   transition: background-size 900ms var(--ease) 100ms;
 }
-[data-line]:not([data-line="in"]) { background-size: 0 1px; }
+@media screen { [data-line]:not([data-line="in"]) { background-size: 0 1px; } }
 
 /* Soft accent wash where the field hands off to the page; kept inside the About section. */
 .about { position: relative; isolation: isolate; }
