@@ -329,7 +329,6 @@ export const proofs: Proof[] = [
 /** Static UI strings keyed by section. Portfolio copy may carry inline marks (see src/rich.ts). */
 export const ui = {
   meta: {
-    title: { en: "Dohyun Kim — Full-stack engineer", ko: "김도현 — 풀스택 엔지니어" },
     brand: { en: "Dohyun Kim", ko: "김도현" },
     sections: { en: "Sections", ko: "주요 섹션" },
     theme: { en: "Toggle dark mode", ko: "다크 모드 전환" },

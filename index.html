@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dohyun Kim — Full-stack engineer</title>
+    <title>Dohyun Kim</title>
     <meta
       name="description"
-      content="Dohyun Kim — GIST undergraduate, developer at Infoteam, researcher at AunionAI. Identity providers, notice platforms, AI audio pipelines, and a note app."
+      content="김도현(Dohyun Kim) · 풀스택 엔지니어. 불편함이 보이면 끝까지 고칩니다. 오래 믿고 쓸 수 있고 불편함 없는 서비스를 만들려고 노력합니다."
     />
+    <link rel="canonical" href="https://dohyun06.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dohyun Kim" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://dohyun06.com/" />
+    <meta property="og:title" content="Dohyun Kim" />
+    <meta
+      property="og:description"
+      content="김도현(Dohyun Kim) · 풀스택 엔지니어. 불편함이 보이면 끝까지 고칩니다. 오래 믿고 쓸 수 있고 불편함 없는 서비스를 만들려고 노력합니다."
+    />
+    <meta name="twitter:card" content="summary" />
     <link
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
       rel="stylesheet"
@@ -24,7 +35,20 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Crawlable intro for bots that skip JS; React replaces it on mount, and heroIn keeps it transparent until then. -->
+    <div id="root"><div class="hero-shell"><div class="hero"><div class="hero-body frame"><div class="hero-copy">
+      <p class="hero-eyebrow" style="--i: 0">개발자 · AI 연구원 · GIST 학부생</p>
+      <h1 class="hero-name" style="--i: 1">김도현</h1>
+      <p class="hero-role" style="--i: 2">풀스택 엔지니어</p>
+      <p class="hero-sub" style="--i: 3">불편함이 보이면 끝까지 고칩니다. 오래 믿고 쓸 수 있고 불편함 없는 서비스를 만들려고 노력합니다.</p>
+      <p class="hero-actions" style="--i: 4">
+        <a href="https://github.com/dohyun06">GitHub</a>
+        <a href="https://www.linkedin.com/in/dohyun06/">LinkedIn</a>
+        <a href="https://blog.dohyun06.com">Blog</a>
+        <a href="https://cv.dohyun06.com">CV</a>
+        <a href="mailto:contact@dohyun06.com">contact@dohyun06.com</a>
+      </p>
+    </div></div></div></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

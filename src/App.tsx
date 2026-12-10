@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { LangProvider, t, useLang } from "./i18n";
 import { ui } from "./data/content";
 import Nav from "./components/Nav";
@@ -12,7 +11,6 @@ import { usePageMotion } from "./components/motion";
 
 function Page() {
   const { lang } = useLang();
-  useEffect(() => { document.title = t(ui.meta.title, lang); }, [lang]);
   usePageMotion();
   return (
     <>
