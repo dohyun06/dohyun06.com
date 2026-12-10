@@ -20,22 +20,28 @@ const LangContext = createContext<LangContextValue | null>(null);
 
 const STORAGE_KEY = "portfolio-lang";
 
+/** A language the visitor picked with the toggle; otherwise the browser/OS language decides. */
 function initialLang(): Lang {
   if (typeof window === "undefined") return "en";
-  const saved = window.localStorage.getItem(STORAGE_KEY);
+  let saved: string | null = null;
+  try { saved = window.localStorage.getItem(STORAGE_KEY); } catch { /* storage blocked */ }
   if (saved === "en" || saved === "ko") return saved;
   return navigator.language.toLowerCase().startsWith("ko") ? "ko" : "en";
 }
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(initialLang);
+  const [lang, setLangState] = useState<Lang>(initialLang);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, lang);
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const toggle = () => setLang((prev) => (prev === "en" ? "ko" : "en"));
+  // Only an explicit choice is remembered, so visitors who never toggle keep following their browser language.
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    try { window.localStorage.setItem(STORAGE_KEY, l); } catch { /* the choice lasts this visit */ }
+  };
+  const toggle = () => setLang(lang === "en" ? "ko" : "en");
 
   return (
     <LangContext.Provider value={{ lang, setLang, toggle }}>{children}</LangContext.Provider>
