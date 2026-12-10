@@ -51,20 +51,27 @@ export function usePageMotion() {
         const el = e.target as HTMLElement;
         if (el.dataset.line !== undefined) el.dataset.line = "in";
         else el.dataset.reveal = "in";
-        io.unobserve(el);
       }), { rootMargin: "0px 0px -8% 0px" });
+      // Re-arm only once an element is fully below the viewport, so scrolling back down replays it
+      // while anything still on screen or above it stays put.
+      const rearm = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting || e.boundingClientRect.top <= 0) return;
+        const el = e.target as HTMLElement;
+        if (el.dataset.line !== undefined) el.dataset.line = "";
+        else el.dataset.reveal = "";
+      }));
       document.querySelectorAll<HTMLElement>(revealed).forEach((el) => {
-        if (el.dataset.reveal === "in") return;
-        el.dataset.reveal = "";
+        if (el.dataset.reveal === undefined) el.dataset.reveal = "";
         el.style.setProperty("--i", String(Array.prototype.indexOf.call(el.parentNode!.children, el)));
         io.observe(el);
+        rearm.observe(el);
       });
       document.querySelectorAll<HTMLElement>(lined).forEach((el) => {
-        if (el.dataset.line === "in") return;
-        el.dataset.line = "";
+        if (el.dataset.line === undefined) el.dataset.line = "";
         io.observe(el);
+        rearm.observe(el);
       });
-      off.push(() => io.disconnect());
+      off.push(() => { io.disconnect(); rearm.disconnect(); });
     }
 
     if (fine) {
