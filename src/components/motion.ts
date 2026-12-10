@@ -17,6 +17,7 @@ export function useTween(ms: number, from: number) {
 
   const start = useCallback((delay: number) => {
     const run = () => {
+      cancelAnimationFrame(frame.current); // a restart replaces a count still running
       setK(0);
       const t0 = performance.now();
       const step = (now: number) => {

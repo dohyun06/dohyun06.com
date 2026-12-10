@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent, type SyntheticEvent } from "react";
+import { type PointerEvent, type SyntheticEvent } from "react";
 import Section from "./Section";
 import Rich from "./Rich";
 import { calm, fine, useTween } from "./motion";
@@ -17,13 +17,10 @@ const spot = (e: PointerEvent<HTMLElement>) => {
 function Item({ p }: { p: Project }) {
   const { lang } = useLang();
   const [k, start] = useTween(700, 1);
-  const counted = useRef(false);
 
-  // Figures count up the first time a project opens.
+  // Figures count up every time a project opens.
   const onToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
-    if (!e.currentTarget.open || counted.current || calm) return;
-    counted.current = true;
-    start(0);
+    if (e.currentTarget.open && !calm) start(0);
   };
 
   return (
