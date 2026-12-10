@@ -35,8 +35,8 @@
     </script>
   </head>
   <body>
-    <!-- Crawlable intro for bots that skip JS; React replaces it on mount, and heroIn keeps it transparent until then. -->
-    <div id="root"><div class="hero-shell"><div class="hero"><div class="hero-body frame"><div class="hero-copy">
+    <!-- Crawlable intro for bots that skip JS; kept invisible so a slow bundle never shows it and then re-animates React's copy. -->
+    <div id="root"><div class="hero-shell" style="opacity: 0"><div class="hero"><div class="hero-body frame"><div class="hero-copy">
       <p class="hero-eyebrow" style="--i: 0">개발자 · AI 연구원 · GIST 학부생</p>
       <h1 class="hero-name" style="--i: 1">김도현</h1>
       <p class="hero-role" style="--i: 2">풀스택 엔지니어</p>
