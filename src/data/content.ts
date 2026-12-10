@@ -302,7 +302,7 @@ export const proofs: Proof[] = [
     project: "Ziggle",
     label: { en: "Search", ko: "검색 응답" },
     from: { en: "5–30 s+", ko: "5–30초+" },
-    to: { en: "under 800 ms", ko: "800ms 이내" },
+    to: { en: "<0.8 s", ko: "800ms 이내" },
     note: { en: "pg_trgm GIN index · production", ko: "pg_trgm GIN 인덱스 · 운영 환경" },
   },
   {
