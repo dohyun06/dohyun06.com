@@ -22,7 +22,7 @@ export default function Contact() {
     <Section id="contact" title={ui.nav.contact} className="contact">
       <p className="close-h">{t(ui.contact.title, lang)}</p>
       <p className="close-p">{t(ui.contact.desc, lang)}</p>
-      <a className="mail" href="mailto:dohyun06b@gmail.com">dohyun06b@gmail.com<span className="ext" aria-hidden="true">→</span></a>
+      <a className="mail" href="mailto:contact@dohyun06.com">contact@dohyun06.com<span className="ext" aria-hidden="true">→</span></a>
       <ul className="links">
         {links.map((l) => (
           <li key={l.href}>

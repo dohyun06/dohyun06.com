@@ -4,7 +4,7 @@ import { orgLabels, projects, skills, timeline, ui, type TimelineItem } from "..
 import { plain } from "../rich";
 
 const contacts = [
-  { label: "dohyun06b@gmail.com", href: "mailto:dohyun06b@gmail.com" },
+  { label: "contact@dohyun06.com", href: "mailto:contact@dohyun06.com" },
   { label: "github.com/dohyun06", href: "https://github.com/dohyun06" },
   { label: "linkedin.com/in/dohyun06", href: "https://www.linkedin.com/in/dohyun06/" },
   { label: "dohyun06.com", href: "https://dohyun06.com" },
