@@ -64,7 +64,7 @@ export default function Cv() {
   return (
     <div className="min-h-screen bg-white text-[#111]">
       <nav className="mx-auto flex max-w-[800px] items-center gap-2 px-6 py-3 text-sm print:hidden">
-        <a href="/" className="font-semibold text-[#4b5563] hover:text-black">← {t(ui.cv.back, lang)}</a>
+        <a href="https://dohyun06.com" className="font-semibold text-[#4b5563] hover:text-black">← {t(ui.cv.back, lang)}</a>
         <div className="ml-auto"><LangToggle /></div>
         <button onClick={() => print()} className="rounded border border-[#d1d5db] px-3 py-1.5 font-semibold hover:border-black">{t(ui.cv.print, lang)}</button>
       </nav>

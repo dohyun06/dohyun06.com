@@ -90,7 +90,7 @@ export default function Nav() {
           <div className="tools">
             <div className="site-links">
               <a href="https://blog.dohyun06.com">{t(ui.meta.blog, lang)}</a>
-              <a href="/cv">CV</a>
+              <a href="https://cv.dohyun06.com">CV</a>
             </div>
             <div className="lang" role="group" aria-label={t(ui.meta.language, lang)}>
               {langs.map((l, i) => (
