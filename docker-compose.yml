@@ -1,3 +1,5 @@
+# Pinned so the project (and its container) survives folder renames.
+name: portfolio
 services:
   portfolio:
     build:
