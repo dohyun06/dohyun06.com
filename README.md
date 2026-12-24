@@ -59,6 +59,6 @@ Actions를 쓸 수 없을 때는 서버에서 같은 명령(`git merge --ff-only
 - **Icarus**: 인포팀 안의 인프라 팀. k3s, Argo CD, Terraform (Infoteam)
 - **AunionAI Dub**: AI 자동 더빙 서비스의 백엔드. 크레딧 정산, 보안, 서비스 간 인증 (AunionAI)
 - **House Move-Out**: 기숙사 퇴사 검사 관리 서비스. 개인정보 암호화, 동시 예약 처리 (Infoteam)
-- **stemify**: 노래를 악기별 트랙으로 나눠 연습하는 웹앱. Web Audio 실시간 믹싱 (개인)
+- **Stemify**: 노래를 악기별 트랙으로 나눠 연습하는 웹앱. Web Audio 실시간 믹싱 (개인)
 - **News**: GIST 신문사 웹사이트 백엔드. WordPress 이전 (Infoteam)
-- **quilleaf**: Obsidian을 개선한 데스크톱·안드로이드 노트 앱. 실시간 동기화, MCP (개인)
+- **Quilleaf**: Obsidian을 개선한 데스크톱·안드로이드 노트 앱. 실시간 동기화, MCP (개인)

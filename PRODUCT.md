@@ -29,7 +29,7 @@ A full-stack engineer: he builds services end to end, from backend and infrastru
 - Content lives in `src/data/content.ts` (projects with summary, highlights, tags, note, org; skills; timeline).
 
 ## Evidence on Hand
-- Eight projects with real summaries and measured highlights in `src/data/content.ts`: Ziggle, Infoteam Account, Icarus, AunionAI Dub, House Move-Out, stemify, News, quilleaf. Numbers such as Ziggle search 5-30 s to under 800 ms and quilleaf first note in 0.65-0.76 s come from his own measurements.
+- Eight projects with real summaries and measured highlights in `src/data/content.ts`: Ziggle, Infoteam Account, Icarus, AunionAI Dub, House Move-Out, Stemify, News, Quilleaf. Numbers such as Ziggle search 5-30 s to under 800 ms and Quilleaf first note in 0.65-0.76 s come from his own measurements.
 - Timeline: AunionAI researcher role, hackathon and competition awards.
 - No testimonials, user counts beyond what the copy states, or company logos; do not invent them.
 

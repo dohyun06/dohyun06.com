@@ -118,7 +118,7 @@ export const projects: Project[] = [
     note: { en: "PII encryption · Concurrent booking", ko: "개인정보 암호화 · 동시 예약" },
   },
   {
-    title: "stemify",
+    title: "Stemify",
     org: "Personal",
     summary: {
       en: "Split a song into instrument tracks and practice by soloing or muting any of them. Separation runs once at upload, and mixing happens in the browser with the Web Audio API.",
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     note: { en: "Solo backend · WordPress migration", ko: "단독 백엔드 · WordPress 이전" },
   },
   {
-    title: "quilleaf",
+    title: "Quilleaf",
     url: "https://quilleaf.app/",
     org: "Personal",
     summary: {
@@ -162,7 +162,7 @@ export const projects: Project[] = [
         ko: "다른 프로그램이 고친 노트를 자동 저장이 덮어쓸 수 있어서, 저장 전에 파일이 변경되었는지 확인하고 변경되었으면 **충돌 사본**을 남기게 했습니다.",
       },
       {
-        en: "Obsidian took {{14.5 s}} to open the same {{776-file}} vault while loading {{20}} plugins, so quilleaf builds those features in and loads them only when needed. The first note appears in [[0.65-0.76 s]].",
+        en: "Obsidian took {{14.5 s}} to open the same {{776-file}} vault while loading {{20}} plugins, so Quilleaf builds those features in and loads them only when needed. The first note appears in [[0.65-0.76 s]].",
         ko: "Obsidian은 플러그인 {{20개}}를 불러오느라 같은 볼트(파일 {{776개}})를 여는 데 {{14.5초}}가 걸려서, 그 기능들을 내장하고 필요할 때만 불러오게 했습니다. 첫 노트가 [[0.65~0.76초]]에 뜹니다.",
       },
       {
@@ -306,13 +306,13 @@ export const proofs: Proof[] = [
     note: { en: "pg_trgm GIN index · production", ko: "pg_trgm GIN 인덱스 · 운영 환경" },
   },
   {
-    project: "quilleaf",
+    project: "Quilleaf",
     label: { en: "First note", ko: "첫 노트 표시" },
     to: { en: "0.65–0.76 s", ko: "0.65–0.76초" },
     note: { en: "Obsidian 14.5 s · 776-file vault", ko: "Obsidian 14.5초 · 파일 776개 볼트" },
   },
   {
-    project: "quilleaf",
+    project: "Quilleaf",
     label: { en: "Graph view", ko: "그래프 열기" },
     from: { en: "3.4 s", ko: "3.4초" },
     to: { en: "0.8 s", ko: "0.8초" },
