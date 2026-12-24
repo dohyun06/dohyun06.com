@@ -23,7 +23,7 @@ export function makeRace(el: HTMLElement) {
         const t = calm ? Infinity : Math.max(0, now - t0) / 1000;
         ends.forEach((end, j) => {
           const s = Math.min(t, end), text = s.toFixed(1);
-          bars[j].style.transform = `scaleX(${s / end})`;
+          bars[j].style.transform = `scaleX(${s / ends[0]})`;
           if (secs[j].textContent !== text) secs[j].textContent = text;
         });
         if (t < ends[0] + (brief ? LINGER : 0)) frame = requestAnimationFrame(draw);
