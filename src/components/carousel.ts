@@ -4,7 +4,7 @@ import { calm } from "./motion";
 const STEP = 4000; // ms between automatic moves
 const HOLD = 250; // ms of touch before a race replays, so a swipe does not start one
 
-/** Narrow screens: a native scroll-snap row that moves on by itself until the visitor touches it. */
+/** Narrow screens: a native scroll-snap row that moves on by itself until the visitor swipes or uses it. */
 export function carousel(row: Row, signal: AbortSignal) {
   const { ul, cards } = row;
   const dots = [...ul.nextElementSibling!.children] as HTMLElement[];
@@ -27,14 +27,25 @@ export function carousel(row: Row, signal: AbortSignal) {
     mark();
   };
 
+  let from: Touch | null = null;
   const run = () => {
     clearInterval(timer);
-    if (calm || row.touched || !onScreen || document.hidden || signal.aborted) return;
+    if (calm || row.touched || from || !onScreen || document.hidden || signal.aborted) return;
     timer = setInterval(() => ul.scrollTo({ left: stops[(at() + 1) % stops.length], behavior: "smooth" }), STEP);
   };
   if (ul.contains(document.activeElement)) row.touched = true;
   const touch = () => { row.touched = true; run(); };
-  for (const type of ["pointerdown", "wheel", "focusin"]) ul.addEventListener(type, touch, { signal, passive: true });
+  // Safari does not focus a tapped link, so click is needed too.
+  for (const type of ["focusin", "click"]) ul.addEventListener(type, touch, { signal });
+  ul.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) touch(); }, { signal, passive: true });
+  // Scrolling the page often starts on a card, so only a sideways swipe stops the row; any finger holds it.
+  ul.addEventListener("touchstart", (e) => { from = e.touches[0]; run(); }, { signal, passive: true });
+  ul.addEventListener("touchend", (e) => {
+    const to = e.changedTouches[0], dx = from ? Math.abs(to.clientX - from.clientX) : 0, dy = from ? Math.abs(to.clientY - from.clientY) : 0;
+    from = null;
+    if (dx > 10 && dx > dy) touch(); else run();
+  }, { signal, passive: true });
+  ul.addEventListener("touchcancel", () => { from = null; run(); }, { signal, passive: true });
   ul.addEventListener("scroll", mark, { signal, passive: true });
   document.addEventListener("visibilitychange", run, { signal });
 

@@ -165,7 +165,7 @@ Pretendard Variable (dynamic subset from jsDelivr), `word-break: keep-all` for K
 ## Layout
 
 - Frame: 1120px max plus 24px gutters (20px under 720px).
-- Hero: min-height `min(100svh - 32px, 860px)`, copy left, chips right in a 520px column (440px under 1100px). The five cards sit on a 2-column, 5-row zigzag tall enough (5 × 108px + 40px) that no two rows overlap, so a card may grow wider than 268px (236px under 1100px) when its words need it. At 900px and below they become one scroll-snap row that bleeds to the field's edge: 3 whole cards and a 32px peek of the next, 2 at 720px and below (24px peek on phones), 1 with an 84px peek at 350px and below, with position dots under it. Subgrid aligns label, figure and caption rows, so all cards share one height; figures are 18px there, 17px on phones, 15.5px at 351–380px. "Before →" and the result each wrap as a whole.
+- Hero: min-height `min(100svh - 32px, 860px)`, copy left, chips right in a 520px column (440px under 1100px). The five cards sit on a 2-column, 5-row zigzag tall enough (5 × 108px + 40px) that no two rows overlap, so a card may grow wider than 268px (236px under 1100px) when its words need it. At 900px and below they become one scroll-snap row that bleeds to the field's edge: exactly 3 cards, 2 at 720px and below, with position dots under it. Subgrid aligns label, figure and caption rows, so all cards share one height; figures are 18px there, 17px on phones, 15.5px at 351–380px. "Before →" and the result each wrap as a whole.
 - Body rows: `grid-template-columns: 160px minmax(0, 680px)` with a 64px gap (120px / 40px under 960px; one column under 800px). Sections are 96px apart (64px under 720px).
 - The top bar is fixed: transparent with white text over the field, then a blurred bar (`--bg` at 88%, `saturate(1.4) blur(10px)`, hairline bottom) once the field's bottom edge passes under it. The section nav hides under 800px; the KO/EN switch and theme toggle stay.
 
@@ -179,7 +179,7 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 | Cards pop in | 500ms at 700ms + i×120ms | `.proofs li` |
 | Cards drift at home | 11.5–15.5s loops of ≤3.5px / 5px, >900px only | `physics.ts` |
 | Cards are thrown | >900px only; release velocity over the last 80ms (≤3200px/s), 0.7 bounce off the field's edges and each other, tilt ≤9°, spring home 1.5s after resting | `physics.ts`, `cards.ts` |
-| Carousel | ≤900px only; one card every 4s by smooth scroll, back to the first after the last; stops for good on touch, wheel or focus inside, pauses off screen or in a hidden tab | `carousel.ts` |
+| Carousel | ≤900px only; one card every 4s by smooth scroll, back to the first after the last; stops for good on a sideways swipe or wheel, a tap or focus inside; pauses under a finger, off screen or in a hidden tab | `carousel.ts` |
 | Speed race | two bars in real seconds on hover, keyboard focus or touch; only cards with `race`. In the carousel each plays once when its card is first fully visible, and replays on a 250ms press. The note is back 1.5s after the slow bar ends | `race.ts` |
 | Chip figures count up | 600ms ease-out cubic, starting 800ms + i×120ms | `Hero.tsx` |
 | Hero eases out on scroll | opacity → .35, -40px, scroll-driven `view()` timeline | `.hero-body` |
