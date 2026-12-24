@@ -369,6 +369,7 @@ export const ui = {
       en: "If it's broken for someone, I fix it.",
       ko: "불편함이 보이면 끝까지 고칩니다",
     },
+    projects: { en: "View projects", ko: "프로젝트 보기" },
     contact: { en: "Get in touch", ko: "연락하기" },
     proofs: { en: "Key results", ko: "주요 성과" },
     seconds: { en: " s", ko: "초" },

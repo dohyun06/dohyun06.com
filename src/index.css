@@ -362,6 +362,11 @@ footer .frame { padding-top: 24px; padding-bottom: 40px; display: flex; justify-
 footer a { transition: color 150ms var(--ease); }
 footer a:hover { color: var(--accent); }
 
+/* The four buttons no longer fit on one line beside the cards. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .hero-actions { display: grid; grid-template-columns: repeat(2, 160px); }
+  .hero-actions .btn { justify-content: center; }
+}
 @media (max-width: 1100px) {
   .hero-body { grid-template-columns: minmax(0, 1fr) 440px; }
   .proofs { --cw: 236px; }
@@ -411,7 +416,8 @@ footer a:hover { color: var(--accent); }
   .hero-name { font-size: clamp(3rem, 15vw, 4rem); }
   .hero-role { font-size: 22px; margin-top: 20px; }
   .hero-sub { font-size: 16px; }
-  .hero-actions .btn { flex: 1; justify-content: center; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-actions .btn { justify-content: center; }
   .chip { padding: 12px; }
   .chip-k { flex-direction: column; gap: 0; }
   .race { left: 11px; right: 11px; column-gap: 6px; }
