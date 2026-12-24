@@ -13,6 +13,7 @@
   --on-field: #FFFFFF; --on-field-muted: rgb(255 255 255 / .92);  /* .92, not .86: bar links sit on the glow, where .86 drops to 4.3:1. */
   --btn-ink: #2F45FF;
   --chip-bg: #FFFFFF; --chip-border: transparent; --chip-text: #18181B; --chip-muted: #63636B; --chip-accent: #2F45FF;
+  --chip-track: rgb(24 24 27 / .1);
   --chip-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px -12px rgb(10 20 120 / .35);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -35,6 +36,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --btn-ink: #1C2766;
   --chip-bg: rgb(255 255 255 / .06); --chip-border: rgb(255 255 255 / .1); --chip-text: #EDEDEF; --chip-muted: #BCC2DD; --chip-accent: #8EA6FF;
+  --chip-track: rgb(255 255 255 / .14);
   --chip-shadow: 0 8px 24px -12px rgb(0 0 0 / .6);
   color-scheme: dark;
 }
@@ -139,7 +141,7 @@ b, strong { font-weight: 600; color: var(--text); }
   flex: 1; width: 100%;
   display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 32px;
   align-items: end;
-  padding-top: 48px; padding-bottom: 56px;
+  padding-top: 32px; padding-bottom: 48px;
 }
 .hero-eyebrow { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--on-field-muted); letter-spacing: .01em; }
 .hero-name { margin-top: 16px; font-size: clamp(4rem, 10.5vw, 9rem); font-weight: 800; line-height: .95; letter-spacing: -0.035em;
@@ -162,35 +164,49 @@ b, strong { font-weight: 600; color: var(--text); }
 .hero-copy > * { animation: heroIn 600ms var(--ease) calc(120ms + var(--i) * 80ms) both; }
 @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } }
 
-/* Proof chips: one size, one internal grid, placed on a 2-column x 4-row zigzag. */
-.proofs { --cw: 268px; --ch: 112px; position: relative; align-self: stretch; min-height: 520px; }
+/* Proof cards: one internal grid on a 2-column x 5-row zigzag. The li pops in, cards.ts moves the .chip inside it. */
+.proofs { --cw: 268px; --ch: 108px; position: relative; z-index: 2; align-self: stretch; min-height: calc(var(--ch) * 5 + 40px); }
+.proofs li {
+  position: absolute; min-width: var(--cw); height: var(--ch); display: grid;
+  top: calc((100% - var(--ch)) * var(--r) / 4);
+  animation: chipIn 500ms var(--ease) var(--d) backwards;
+}
+.proofs li:nth-child(odd) { left: 0; }
+.proofs li:nth-child(even) { right: 0; }
 .chip {
-  position: absolute; width: var(--cw); height: var(--ch);
-  top: calc((100% - var(--ch)) * var(--r) / 3);
+  position: relative;
   display: grid; grid-template-rows: auto auto 1fr; row-gap: 6px;
   background: var(--chip-bg); color: var(--chip-text);
-  border: 1px solid var(--chip-border); border-radius: 12px; padding: 15px 16px;
+  border: 1px solid var(--chip-border); border-radius: 12px; padding: 14px 16px;
   box-shadow: var(--chip-shadow);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  translate: var(--px, 0) var(--py, 0);
-  transition: translate 600ms var(--ease);
-  animation: chipIn 500ms var(--ease) var(--d) both, drift var(--dur) ease-in-out calc(var(--d) + 500ms) infinite;
+  will-change: transform; cursor: grab; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
 }
-.proofs.settled .chip { animation: drift var(--dur) ease-in-out infinite; }
-.chip:nth-child(odd) { left: 0; }
-.chip:nth-child(even) { right: 0; }
+.chip.held { cursor: grabbing; }
 .chip-k { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--chip-muted); }
 .chip-k span:last-child { font-weight: 500; }
 .chip-v { white-space: nowrap; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+/* Each side wraps as a whole before anything breaks inside it. */
+.chip-v .was, .chip-v .to { display: inline-block; }
 .chip-v .to { color: var(--chip-accent); }
 .chip-v .from { color: var(--chip-muted); font-weight: 600; }
-.chip-n { align-self: end; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.5; color: var(--chip-muted); }
-@keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0); }
-  33% { transform: translate(4px, -6px); }
-  66% { transform: translate(-3px, 4px); }
+.chip-n { align-self: end; white-space: nowrap; font-size: 13px; line-height: 1.5; color: var(--chip-muted); transition: opacity 200ms; }
+/* Out of flow, so the race can never resize the card. */
+.race {
+  position: absolute; left: 16px; right: 16px; bottom: 7px; height: 30px; opacity: 0; transition: opacity 200ms;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 8px;
+  font-size: 11px; font-weight: 500; line-height: 15px; color: var(--chip-muted);
 }
+.racing .race { opacity: 1; }
+.racing .chip-n { opacity: 0; }
+.race i { display: block; height: 4px; border-radius: 2px; background: var(--chip-track); overflow: hidden; }
+.race b { display: block; height: 100%; border-radius: 2px; background: var(--chip-muted); transform: scaleX(0); transform-origin: left; }
+.race .s { min-width: 3.3em; text-align: right; font-variant-numeric: tabular-nums; }
+/* The second runner is the fast one. */
+.race > :nth-child(n + 4) { color: var(--chip-accent); font-weight: 700; }
+.race > :nth-child(n + 4) b { background: var(--chip-accent); }
+@keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 /* Hand-off to the page: the field's contents ease back as the card scrolls out under the bar. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -334,7 +350,7 @@ footer a:hover { color: var(--accent); }
 
 @media (max-width: 1100px) {
   .hero-body { grid-template-columns: minmax(0, 1fr) 440px; }
-  .proofs { --cw: 236px; --ch: 108px; }
+  .proofs { --cw: 236px; }
   .chip-v { font-size: 20px; }
 }
 @media (max-width: 960px) {
@@ -344,9 +360,10 @@ footer a:hover { color: var(--accent); }
   .hero { min-height: 0; }
   .hero-body { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 20px; gap: 40px; align-items: start; }
   /* Subgrid keeps label, figure and caption rows aligned across each pair of chips. */
-  .proofs { min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, auto minmax(41px, auto) minmax(36px, 1fr)); gap: 8px; }
-  .chip { position: static; width: auto; height: auto; grid-row: span 3; grid-template-rows: subgrid; row-gap: 6px; translate: none; animation: chipIn 500ms var(--ease) var(--d) both; }
-  .proofs.settled .chip { animation: none; }
+  .proofs { min-height: 0; align-self: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, auto auto minmax(36px, 1fr)); gap: 8px; }
+  .proofs li { position: relative; inset: auto; min-width: 0; height: auto; grid-row: span 3; grid-template-rows: subgrid; row-gap: 6px; }
+  .proofs li:last-child { grid-column: 1 / -1; }
+  .chip { grid-row: 1 / -1; grid-template-rows: subgrid; }
   .chip-v { white-space: normal; align-self: end; }
   .chip-n { white-space: normal; align-self: start; }
 }
@@ -364,8 +381,12 @@ footer a:hover { color: var(--accent); }
   .hero-role { font-size: 22px; margin-top: 20px; }
   .hero-sub { font-size: 16px; }
   .hero-actions .btn { flex: 1; justify-content: center; }
+  .proofs { grid-template-rows: repeat(2, auto minmax(41px, auto) minmax(36px, 1fr)); }
   .chip { padding: 12px; }
   .chip-k { flex-direction: column; gap: 0; }
+  li:last-child .chip-k { flex-direction: row; }
+  .race { left: 11px; right: 11px; column-gap: 6px; }
+  .race .s { min-width: 2.9em; }
   .chip-v { font-size: 17px; }
   .chip-n { font-size: 12px; }
   .timeline li, .skills > div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }

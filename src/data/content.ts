@@ -175,6 +175,9 @@ export const projects: Project[] = [
   },
 ];
 
+/** Anchor of a project row; the hero cards link to it. */
+export const projectId = (title: string) => `project-${title.toLowerCase().replace(/\s+/g, "-")}`;
+
 export const orgLabels: Record<Org, L> = {
   Infoteam: { en: "Infoteam", ko: "Infoteam" },
   AunionAI: { en: "AunionAI", ko: "AunionAI" },
@@ -288,28 +291,43 @@ export const stats: Stat[] = [
 ];
 
 export interface Proof {
+  /** Title of the project the card opens. */
   project: string;
   label: L;
   /** Value before the change, when there is one. */
   from?: L;
   to: L;
   note: L;
+  /** Seconds raced as bars on hover, slower one first. */
+  race?: { label: L; s: number }[];
 }
 
-/** Measured results shown as the hero's chips; each traces to a highlight above. */
+const before: L = { en: "Before", ko: "이전" };
+const now: L = { en: "Now", ko: "지금" };
+
+/** Key results shown as the hero's cards. Ziggle's 10 s average comes from the project owner; the rest trace to a project above. */
 export const proofs: Proof[] = [
   {
     project: "Ziggle",
     label: { en: "Search", ko: "검색 응답" },
-    from: { en: "5–30 s+", ko: "5–30초+" },
-    to: { en: "<0.8 s", ko: "800ms 이내" },
+    from: { en: "avg. 10 s", ko: "평균 10초" },
+    to: { en: "~0.4 s", ko: "약 0.4초" },
     note: { en: "pg_trgm GIN index · production", ko: "pg_trgm GIN 인덱스 · 운영 환경" },
+    race: [{ label: before, s: 10 }, { label: now, s: 0.4 }],
   },
   {
     project: "Quilleaf",
     label: { en: "First note", ko: "첫 노트 표시" },
     to: { en: "0.65–0.76 s", ko: "0.65–0.76초" },
     note: { en: "Obsidian 14.5 s · 776-file vault", ko: "Obsidian 14.5초 · 파일 776개 볼트" },
+    race: [{ label: { en: "Obsidian", ko: "Obsidian" }, s: 14.5 }, { label: { en: "Quilleaf", ko: "Quilleaf" }, s: 0.7 }],
+  },
+  {
+    project: "AunionAI Dub",
+    label: { en: "Service auth", ko: "서버 간 인증" },
+    from: { en: "Shared key", ko: "공유 키" },
+    to: { en: "Per-service keys", ko: "서비스별 키" },
+    note: { en: "Ed25519-signed · 60 s expiry", ko: "Ed25519 서명 · 60초 만료" },
   },
   {
     project: "Quilleaf",
@@ -317,6 +335,7 @@ export const proofs: Proof[] = [
     from: { en: "3.4 s", ko: "3.4초" },
     to: { en: "0.8 s", ko: "0.8초" },
     note: { en: "900 nodes", ko: "노드 900개 기준" },
+    race: [{ label: before, s: 3.4 }, { label: now, s: 0.8 }],
   },
   {
     project: "Icarus",
@@ -351,7 +370,8 @@ export const ui = {
       ko: "불편함이 보이면 끝까지 고칩니다",
     },
     contact: { en: "Get in touch", ko: "연락하기" },
-    proofs: { en: "Measured results", ko: "측정 결과" },
+    proofs: { en: "Key results", ko: "주요 성과" },
+    seconds: { en: " s", ko: "초" },
   },
   about: {
     p1: {

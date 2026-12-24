@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-/** Pointer touches (parallax, spotlight, magnetic pull) only for mice and trackpads. */
+/** Pointer touches (spotlight, magnetic pull) only for mice and trackpads. */
 export const fine = !calm && matchMedia("(pointer: fine)").matches;
 
 /** Eased 0..1 progress that runs once per `start(delay)`; starts at `from` until then. */

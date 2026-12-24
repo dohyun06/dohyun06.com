@@ -22,4 +22,8 @@ test("scaleNumbers keeps decimals and leaves k=1 alone", () => {
   assert.equal(scaleNumbers("0.65–0.76 s, 13", 0), "0.00–0.00 s, 0");
   assert.equal(scaleNumbers("3.4 s to 10", 0.5), "1.7 s to 5");
   assert.equal(scaleNumbers("5–30+", 1), "5–30+");
+  assert.equal(scaleNumbers("avg. 10 s", 0.5), "avg. 5 s");
+  assert.equal(scaleNumbers("~0.4 s", 0.5), "~0.2 s");
+  assert.equal(scaleNumbers("약 0.4초", 0), "약 0.0초");
+  assert.equal(scaleNumbers("Per-service keys", 0), "Per-service keys");
 });

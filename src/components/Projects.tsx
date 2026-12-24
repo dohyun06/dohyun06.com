@@ -1,9 +1,9 @@
-import { type PointerEvent, type SyntheticEvent } from "react";
+import { useEffect, type PointerEvent, type SyntheticEvent } from "react";
 import Section from "./Section";
 import Rich from "./Rich";
 import { calm, fine, useTween } from "./motion";
 import { t, useLang } from "../i18n";
-import { orgLabels, projects, ui, type Project } from "../data/content";
+import { orgLabels, projectId, projects, ui, type Project } from "../data/content";
 
 const host = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
@@ -24,7 +24,7 @@ function Item({ p }: { p: Project }) {
   };
 
   return (
-    <details className="project" onToggle={onToggle}>
+    <details className="project" id={projectId(p.title)} onToggle={onToggle}>
       <summary onPointerMove={fine ? spot : undefined}>
         <div>
           <div className="p-head">
@@ -55,6 +55,17 @@ function Item({ p }: { p: Project }) {
 
 export default function Projects() {
   const { lang } = useLang();
+
+  // The browser looks for the hash before React has rendered the row.
+  useEffect(() => {
+    const row = document.getElementById(location.hash.slice(1));
+    if (!(row instanceof HTMLDetailsElement)) return;
+    row.open = true;
+    const [nav] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    // A reload or Back restores the old scroll position instead.
+    if (nav?.type === "navigate") row.scrollIntoView();
+  }, []);
+
   return (
     <Section id="projects" title={ui.nav.projects}>
       <p className="intro">{t(ui.projects.intro, lang)}</p>

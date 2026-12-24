@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { Fragment, useEffect, useRef, type CSSProperties, type MouseEvent } from "react";
 import { t, useLang } from "../i18n";
-import { proofs, ui, type Proof } from "../data/content";
+import { projectId, proofs, ui, type Proof } from "../data/content";
 import { scaleNumbers } from "../rich";
-import { calm, fine, useTween } from "./motion";
+import { useCards } from "./cards";
+import { calm, useTween } from "./motion";
 
 /** Brand marks for the outbound profile buttons; the logo already says the link leaves the site. */
 export function GitHubMark() {
@@ -21,26 +22,43 @@ export function LinkedInMark() {
   );
 }
 
-const drift = [26, 31, 23, 29];
-const depth = [1, 0.55, 0.8, 0.45];
-
 function Chip({ proof, i }: { proof: Proof; i: number }) {
   const { lang } = useLang();
   const [k, start] = useTween(600, calm ? 1 : 0);
+  const id = projectId(proof.project);
 
   // Count up as the chip pops in.
   useEffect(() => {
     if (!calm) start(800 + i * 120);
   }, [i, start]);
 
+  // The link itself scrolls there; a throw has already cancelled the click.
+  const open = (e: MouseEvent) => {
+    if (!e.defaultPrevented) (document.getElementById(id) as HTMLDetailsElement).open = true;
+  };
+
   return (
-    <li className="chip" style={{ "--r": i, "--d": `${700 + i * 120}ms`, "--dur": `${drift[i]}s` } as CSSProperties}>
-      <div className="chip-k"><span>{proof.project}</span><span>{t(proof.label, lang)}</span></div>
-      <p className="chip-v">
-        {proof.from && <><span className="from">{scaleNumbers(t(proof.from, lang), k)}</span> → </>}
-        <span className="to">{scaleNumbers(t(proof.to, lang), k)}</span>
-      </p>
-      <p className="chip-n">{t(proof.note, lang)}</p>
+    <li style={{ "--r": i, "--d": `${700 + i * 120}ms` } as CSSProperties}>
+      <a className="chip" href={`#${id}`} draggable={false} onClick={open}>
+        <div className="chip-k"><span>{proof.project}</span><span>{t(proof.label, lang)}</span></div>
+        <p className="chip-v">
+          {proof.from && <><span className="was"><span className="from">{scaleNumbers(t(proof.from, lang), k)}</span> →</span> </>}
+          <span className="to">{scaleNumbers(t(proof.to, lang), k)}</span>
+        </p>
+        <p className="chip-n">{t(proof.note, lang)}</p>
+        {proof.race && (
+          <div className="race" aria-hidden="true">
+            {proof.race.map(({ label, s }) => (
+              <Fragment key={s}>
+                <span>{t(label, lang)}</span>
+                <i><b data-s={s} /></i>
+                {/* cards.ts writes the running seconds into the empty span. */}
+                <span className="s"><span />{t(ui.hero.seconds, lang)}</span>
+              </Fragment>
+            ))}
+          </div>
+        )}
+      </a>
     </li>
   );
 }
@@ -48,27 +66,11 @@ function Chip({ proof, i }: { proof: Proof; i: number }) {
 export default function Hero() {
   const { lang } = useLang();
   const list = useRef<HTMLUListElement>(null);
-  const [settled, setSettled] = useState(false);
-
-  // After the entrance the chips only drift, so a re-render never replays the pop-in.
-  useEffect(() => {
-    const id = setTimeout(() => setSettled(true), 700 + 3 * 120 + 500);
-    return () => clearTimeout(id);
-  }, []);
-
-  const parallax = (e: PointerEvent) => {
-    if (innerWidth <= 900) return;
-    const x = e.clientX / innerWidth - 0.5;
-    const y = e.clientY / innerHeight - 0.5;
-    [...list.current!.children].forEach((c, i) => {
-      (c as HTMLElement).style.setProperty("--px", `${(x * 16 * depth[i]).toFixed(1)}px`);
-      (c as HTMLElement).style.setProperty("--py", `${(y * 16 * depth[i]).toFixed(1)}px`);
-    });
-  };
+  useCards(list);
 
   return (
     <div className="hero-shell" id="top">
-      <div className="hero" id="hero" onPointerMove={fine ? parallax : undefined}>
+      <div className="hero" id="hero">
         <div className="hero-body frame">
           <div className="hero-copy">
             <p className="hero-eyebrow" style={{ "--i": 0 } as CSSProperties}>{t(ui.hero.eyebrow, lang)}</p>
@@ -81,7 +83,7 @@ export default function Hero() {
               <a className="btn btn-ghost" href="#contact">{t(ui.hero.contact, lang)}</a>
             </div>
           </div>
-          <ul ref={list} className={settled ? "proofs settled" : "proofs"} aria-label={t(ui.hero.proofs, lang)}>
+          <ul ref={list} className="proofs" aria-label={t(ui.hero.proofs, lang)}>
             {proofs.map((p, i) => <Chip key={i} proof={p} i={i} />)}
           </ul>
         </div>
