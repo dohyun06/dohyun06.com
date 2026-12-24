@@ -360,12 +360,12 @@ footer a:hover { color: var(--accent); }
 @media (max-width: 900px) {
   .hero { min-height: 0; }
   .hero-body { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 20px; gap: 0; align-items: start; }
-  /* Carousel: --n whole cards plus --peek of the next. It bleeds to the field's edge; the block padding leaves room for shadow and focus ring. */
+  /* Carousel: --n whole cards. It bleeds to the field's edge, and the gap equals the gutter so the next card stays just out of sight. The block padding leaves room for shadow and focus ring. */
   .proofs {
-    --n: 3; --peek: 32px;
+    --n: 3;
     min-height: 0; margin: 32px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter) 20px;
-    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% + var(--gutter) - var(--n) * 8px - var(--peek)) / var(--n));
-    grid-template-rows: auto auto minmax(36px, 1fr); gap: 6px 8px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--n) - 1) * var(--gutter)) / var(--n));
+    grid-template-rows: auto auto minmax(36px, 1fr); gap: 6px var(--gutter);
     overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
     scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
   }
@@ -397,7 +397,6 @@ footer a:hover { color: var(--accent); }
   .hero-role { font-size: 22px; margin-top: 20px; }
   .hero-sub { font-size: 16px; }
   .hero-actions .btn { flex: 1; justify-content: center; }
-  .proofs { --peek: 24px; }
   .chip { padding: 12px; }
   .chip-k { flex-direction: column; gap: 0; }
   .race { left: 11px; right: 11px; column-gap: 6px; }
@@ -415,12 +414,7 @@ footer a:hover { color: var(--accent); }
   .mail { font-size: 18px; }
 }
 @media (max-width: 380px) {
-  .proofs { --peek: 20px; }
   .chip-v { font-size: 15.5px; }
-}
-@media (max-width: 350px) {
-  .proofs { --n: 1; --peek: 84px; }
-  .chip-v { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
