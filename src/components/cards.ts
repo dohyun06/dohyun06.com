@@ -61,7 +61,7 @@ export function useCards(list: RefObject<HTMLUListElement | null>) {
       const { el } = c;
       const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (e: HTMLElementEventMap[K]) => void) =>
         el.addEventListener(type, fn, { signal: off.signal });
-      let grab: { sx: number; sy: number; x: number; y: number; far: number; caught: boolean; touch: boolean; log: Sample[] } | null = null;
+      let grab: { id: number; sx: number; sy: number; x: number; y: number; far: number; caught: boolean; touch: boolean; log: Sample[] } | null = null;
       let thrown = false;
 
       // Relative to the list, which moves with the page and with the hero's scroll-out transform.
@@ -93,12 +93,12 @@ export function useCards(list: RefObject<HTMLUListElement | null>) {
         c.vx = c.vy = 0; c.tx = c.x; c.ty = c.y;
         c.li.style.zIndex = String(++top);
         const p = at(e);
-        grab = { sx: p.x, sy: p.y, x: c.hx + c.x - p.x, y: c.hy + c.y - p.y, far: 0, caught, touch, log: [p] };
+        grab = { id: e.pointerId, sx: p.x, sy: p.y, x: c.hx + c.x - p.x, y: c.hy + c.y - p.y, far: 0, caught, touch, log: [p] };
         el.setPointerCapture(e.pointerId);
         el.classList.add("held");
       });
       on("pointermove", (e) => {
-        if (!grab) return;
+        if (!grab || e.pointerId !== grab.id) return;
         const p = at(e), { log } = grab;
         grab.far = Math.max(grab.far, Math.hypot(p.x - grab.sx, p.y - grab.sy));
         c.tx = clamp(grab.x + p.x, 0, field.w - c.w) - c.hx;
@@ -108,15 +108,15 @@ export function useCards(list: RefObject<HTMLUListElement | null>) {
         while (log.length > 2 && p.t - log[0].t > T.sampleMs) log.shift();
       });
       on("pointerup", (e) => {
-        if (!grab) return;
+        if (!grab || e.pointerId !== grab.id) return;
         const { far, caught, log } = grab;
         drop();
         thrown = caught || far >= T.clickPx;
         if (far >= T.clickPx) release(c, log, e.timeStamp);
         else { c.vx = c.vy = 0; c.mode = caught ? "free" : "return"; }
       });
-      on("pointercancel", cancel);
-      on("lostpointercapture", cancel);
+      on("pointercancel", (e) => { if (e.pointerId === grab?.id) cancel(); });
+      on("lostpointercapture", (e) => { if (e.pointerId === grab?.id) cancel(); });
       // A long press would otherwise open the link menu and end the drag.
       on("contextmenu", (e) => { if (grab?.touch) e.preventDefault(); else cancel(); });
       // The link does the scrolling; detail 0 is the keyboard.

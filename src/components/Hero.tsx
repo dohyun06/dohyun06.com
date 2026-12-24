@@ -34,7 +34,8 @@ function Chip({ proof, i }: { proof: Proof; i: number }) {
 
   // The link itself scrolls there; a throw has already cancelled the click.
   const open = (e: MouseEvent) => {
-    if (!e.defaultPrevented) (document.getElementById(id) as HTMLDetailsElement).open = true;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    (document.getElementById(id) as HTMLDetailsElement).open = true;
   };
 
   return (

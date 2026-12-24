@@ -192,7 +192,7 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 
 Rules:
 - Content never depends on motion to appear. Hidden reveal states are armed by script after render (`data-reveal`, `data-line`); without the script, or with reduced motion, everything is visible.
-- Pointer effects (spotlight, magnetic pull) run only on fine pointers. Throwing works with touch too; `touch-action: pan-y` leaves vertical swipes to the page.
+- Pointer effects (spotlight, magnetic pull) run only on fine pointers. Throwing works with touch too; `touch-action: pan-y pinch-zoom` leaves vertical swipes and zooming to the page.
 - Card positions live outside React: the `li` holds the layout and the pop-in, `cards.ts` writes the transform of the `.chip` inside it. The loop stops while the hero is off screen.
 - `.hero` clips with `overflow: clip`; `hidden` would make it the scroller of the `view()` timeline and freeze the scroll-out.
 - `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition. Cards stay still, a race shows its final values at once, and links still work.
