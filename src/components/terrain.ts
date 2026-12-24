@@ -14,7 +14,7 @@ export function useTerrain(ref: RefObject<HTMLCanvasElement | null>) {
     const full = grid(72, 31), sparse = grid(44, 24);
     const look = { x: 0, y: 0, o: 0 }, mouse = { x: 0, y: 0, in: false };
     const scene: Scene = { w: 0, h: 0, copy: { x0: 0, y0: 0, x1: 0, y1: 0 }, look };
-    let clock = 0;
+    let clock = 0, dpr = 0;
 
     const draw = () => {
       const d = narrow.matches ? sparse : full;
@@ -29,7 +29,8 @@ export function useTerrain(ref: RefObject<HTMLCanvasElement | null>) {
     };
     const paint = () => { ctx.fillStyle = getComputedStyle(hero).getPropertyValue("--field-dot"); };
     const measure = () => {
-      const { width, height } = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
+      const { width, height } = canvas.getBoundingClientRect();
+      dpr = Math.min(devicePixelRatio, 2);
       scene.w = width; scene.h = height;
       canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -47,6 +48,7 @@ export function useTerrain(ref: RefObject<HTMLCanvasElement | null>) {
     const tick = (now: number) => {
       const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
       last = now;
+      if (dpr !== Math.min(devicePixelRatio, 2)) measure(); // another monitor can change it without a resize
       clock += dt;
       if (mouse.in) {
         const k = look.o < 0.02 ? 1 : ease(6, dt); // a new hill starts under the pointer

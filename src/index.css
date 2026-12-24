@@ -84,7 +84,7 @@ b, strong { font-weight: 600; color: var(--text); }
 }
 .bar:not(.solid) :focus-visible { outline-color: #fff; }
 /* Once the field starts moving, veil the bar so hero content never runs through the nav text. */
-.bar.raised:not(.solid) { background: var(--bar-veil); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.bar.raised:not(.solid) { clip-path: inset(0 var(--shell)); background: var(--bar-veil); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .bar.solid {
   --bar-text: var(--text); --bar-muted: var(--muted); --bar-line: var(--border); --bar-hover: var(--surface);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -120,6 +120,9 @@ b, strong { font-weight: 600; color: var(--text); }
 }
 .theme:hover { color: var(--bar-text); background: var(--bar-hover); }
 .theme svg { width: 16px; height: 16px; }
+/* 44px touch targets around the small labels, without moving anything. */
+.site-links a, .lang button, .theme { position: relative; }
+.site-links a::after, .lang button::after, .theme::after { content: ""; position: absolute; inset: -11px -7px; }
 .theme .moon { display: none; }
 :root[saved-theme="dark"] .theme .sun { display: none; }
 :root[saved-theme="dark"] .theme .moon { display: block; }
@@ -179,6 +182,7 @@ b, strong { font-weight: 600; color: var(--text); }
 .chip {
   position: relative;
   display: grid; grid-template-rows: auto auto 1fr; row-gap: 6px;
+  animation: chipFade 500ms var(--ease) var(--d) backwards; /* fading the li would cut the backdrop blur off from the terrain */
   background: var(--chip-bg); color: var(--chip-text);
   border: 1px solid var(--chip-border); border-radius: 12px; padding: 14px 16px;
   box-shadow: var(--chip-shadow);
@@ -210,14 +214,15 @@ b, strong { font-weight: 600; color: var(--text); }
 .race > :nth-child(n + 4) { color: var(--chip-accent); font-weight: 700; }
 .race > :nth-child(n + 4) b { background: var(--chip-accent); }
 .proof-dots { display: none; }
-@keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes chipIn { from { transform: translateY(10px) scale(.96); } }
+@keyframes chipFade { from { opacity: 0; } }
 /* Hand-off to the page: the field's contents ease back as the card scrolls out under the bar. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .hero-body { view-timeline: --hero-out; }
-    .hero-body, .hero-copy, .chip, .proof-dots { animation: heroOut linear both; animation-timeline: --hero-out; animation-range: exit 0% exit 80%; }
-    /* Fading the body itself would cut the cards' backdrop blur off from the terrain. */
-    .hero-copy, .chip, .proof-dots { animation-name: heroFade; }
+    .hero-body, .hero-copy, .proof-dots { animation: heroOut linear both; animation-timeline: --hero-out; animation-range: exit 0% exit 80%; }
+    /* The cards stay opaque, or the terrain would show through their text. */
+    .hero-copy, .proof-dots { animation-name: heroFade; }
     @keyframes heroOut { to { transform: translateY(-40px); } }
     @keyframes heroFade { to { opacity: .35; } }
   }
@@ -366,7 +371,8 @@ footer a:hover { color: var(--accent); }
 }
 @media (max-width: 900px) {
   .hero { min-height: 0; }
-  .terrain { opacity: .7; }
+  /* Ends above the position dots, which would otherwise read as part of it. */
+  .terrain { opacity: .7; -webkit-mask-image: linear-gradient(#000 calc(100% - 72px), transparent calc(100% - 44px)); mask-image: linear-gradient(#000 calc(100% - 72px), transparent calc(100% - 44px)); }
   .hero-body { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 20px; gap: 0; align-items: start; }
   /* Carousel: --n whole cards. It bleeds to the field's edge, and the gap equals the gutter so the next card stays just out of sight. The block padding leaves room for shadow and focus ring. */
   .proofs {
@@ -383,7 +389,7 @@ footer a:hover { color: var(--accent); }
   .chip { grid-row: 1 / -1; grid-template-rows: subgrid; will-change: auto; cursor: pointer; touch-action: auto; }
   .proof-dots { display: flex; justify-content: center; gap: 6px; }
   .proof-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-field); opacity: .35; transition: opacity 250ms var(--ease); }
-  .proof-dots i.on { opacity: 1; }
+  .proof-dots i.on { opacity: 1; width: 18px; border-radius: 3px; }
   .proof-dots i[hidden] { display: none; }
   .chip-v { font-size: 18px; white-space: normal; align-self: end; }
   .chip-n { white-space: normal; align-self: start; }
