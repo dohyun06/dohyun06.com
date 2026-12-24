@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { advance, newBody, release, speed, T, type Body, type Field } from "./physics.ts";
 
 const field = (...homes: [number, number][]): Field => ({
-  w: 1000, h: 600, drift: 1, ghosts: new Set(),
+  w: 1000, h: 600, ghosts: new Set(),
   bodies: homes.map(([hx, hy], i) => ({ ...newBody(i), hx, hy, w: 200, h: 100 })),
 });
 const run = (f: Field, seconds: number, each?: () => void) => {

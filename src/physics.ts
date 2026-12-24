@@ -11,7 +11,6 @@ export const T = {
   tilt: 0.007, tiltMax: 9, // deg per px/s, deg
   clickPx: 6,
   maxPush: 14, // px per substep of overlap correction
-  touchLinger: 1.5, // s the race stays after a touch
 };
 const STEP = 1 / 120;
 const driftPeriod = [13, 15.5, 11.5, 14.5, 12.5];
@@ -26,8 +25,6 @@ export interface Body {
 }
 export interface Field {
   w: number; h: number;
-  /** Scale of the idle drift. */
-  drift: number;
   bodies: Body[];
   /** Pairs allowed to overlap until they separate. */
   ghosts: Set<number>;
@@ -129,8 +126,8 @@ export function advance(f: Field, now: number, dt: number) {
       c.vx += ((c.tx - c.x) / dt - c.vx) * k; c.vy += ((c.ty - c.y) / dt - c.vy) * k;
     } else if (c.mode === "home") {
       c.drift += (1 - c.drift) * ease(1.5, dt);
-      const a = now * 2 * Math.PI / driftPeriod[c.i % driftPeriod.length] + c.i * 1.7, k = c.drift * f.drift;
-      c.dx = Math.sin(a) * 3.5 * k; c.dy = Math.cos(a * 1.3) * 5 * k;
+      const a = now * 2 * Math.PI / driftPeriod[c.i % driftPeriod.length] + c.i * 1.7;
+      c.dx = Math.sin(a) * 3.5 * c.drift; c.dy = Math.cos(a * 1.3) * 5 * c.drift;
     }
   }
   const n = Math.ceil(dt / STEP);

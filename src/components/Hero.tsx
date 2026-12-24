@@ -53,7 +53,7 @@ function Chip({ proof, i }: { proof: Proof; i: number }) {
               <Fragment key={s}>
                 <span>{t(label, lang)}</span>
                 <i><b data-s={s} /></i>
-                {/* cards.ts writes the running seconds into the empty span. */}
+                {/* race.ts writes the running seconds into the empty span. */}
                 <span className="s"><span />{t(ui.hero.seconds, lang)}</span>
               </Fragment>
             ))}
@@ -87,6 +87,7 @@ export default function Hero() {
           <ul ref={list} className="proofs" aria-label={t(ui.hero.proofs, lang)}>
             {proofs.map((p, i) => <Chip key={i} proof={p} i={i} />)}
           </ul>
+          <div className="dots" aria-hidden="true">{proofs.map((_, i) => <i key={i} />)}</div>
         </div>
       </div>
     </div>

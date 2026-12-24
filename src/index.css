@@ -206,6 +206,7 @@ b, strong { font-weight: 600; color: var(--text); }
 /* The second runner is the fast one. */
 .race > :nth-child(n + 4) { color: var(--chip-accent); font-weight: 700; }
 .race > :nth-child(n + 4) b { background: var(--chip-accent); }
+.dots { display: none; }
 @keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 /* Hand-off to the page: the field's contents ease back as the card scrolls out under the bar. */
 @media (prefers-reduced-motion: no-preference) {
@@ -358,13 +359,25 @@ footer a:hover { color: var(--accent); }
 }
 @media (max-width: 900px) {
   .hero { min-height: 0; }
-  .hero-body { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 20px; gap: 40px; align-items: start; }
-  /* Subgrid keeps label, figure and caption rows aligned across each pair of chips. */
-  .proofs { min-height: 0; align-self: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, auto auto minmax(36px, 1fr)); gap: 8px; }
-  .proofs li { position: relative; inset: auto; min-width: 0; height: auto; grid-row: span 3; grid-template-rows: subgrid; row-gap: 6px; }
-  .proofs li:last-child { grid-column: 1 / -1; }
-  .chip { grid-row: 1 / -1; grid-template-rows: subgrid; }
-  .chip-v { white-space: normal; align-self: end; }
+  .hero-body { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 20px; gap: 0; align-items: start; }
+  /* Carousel: --n whole cards plus --peek of the next. It bleeds to the field's edge; the block padding leaves room for shadow and focus ring. */
+  .proofs {
+    --n: 3; --peek: 32px;
+    min-height: 0; margin: 32px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter) 20px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% + var(--gutter) - var(--n) * 8px - var(--peek)) / var(--n));
+    grid-template-rows: auto auto minmax(36px, 1fr); gap: 6px 8px;
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  }
+  .proofs::-webkit-scrollbar { display: none; }
+  /* Subgrid keeps label, figure and caption rows aligned across the cards. */
+  .proofs li { position: relative; inset: auto; min-width: 0; height: auto; grid-row: 1 / -1; grid-template-rows: subgrid; scroll-snap-align: start; }
+  .chip { grid-row: 1 / -1; grid-template-rows: subgrid; will-change: auto; cursor: pointer; touch-action: auto; }
+  .dots { display: flex; justify-content: center; gap: 6px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-field); opacity: .35; transition: opacity 250ms var(--ease); }
+  .dots i.on { opacity: 1; }
+  .dots i[hidden] { display: none; }
+  .chip-v { font-size: 18px; white-space: normal; align-self: end; }
   .chip-n { white-space: normal; align-self: start; }
 }
 @media (max-width: 800px) {
@@ -374,17 +387,19 @@ footer a:hover { color: var(--accent); }
   .nav { display: none; }
   .tools { padding-left: 0; border-left: 0; }
 }
+@media (max-width: 720px) {
+  .proofs { --n: 2; }
+}
 @media (max-width: 520px) {
   .hero { border-radius: 14px; }
-  .hero-body { padding-left: 12px; padding-right: 12px; }
+  .hero-body { --gutter: 12px; }
   .hero-name { font-size: clamp(3rem, 15vw, 4rem); }
   .hero-role { font-size: 22px; margin-top: 20px; }
   .hero-sub { font-size: 16px; }
   .hero-actions .btn { flex: 1; justify-content: center; }
-  .proofs { grid-template-rows: repeat(2, auto minmax(41px, auto) minmax(36px, 1fr)); }
+  .proofs { --peek: 24px; }
   .chip { padding: 12px; }
   .chip-k { flex-direction: column; gap: 0; }
-  li:last-child .chip-k { flex-direction: row; }
   .race { left: 11px; right: 11px; column-gap: 6px; }
   .race .s { min-width: 2.9em; }
   .chip-v { font-size: 17px; }
@@ -398,6 +413,14 @@ footer a:hover { color: var(--accent); }
   .stats .n { font-size: 20px; min-width: 32px; }
   .stats .l { margin-top: 0; }
   .mail { font-size: 18px; }
+}
+@media (max-width: 380px) {
+  .proofs { --peek: 20px; }
+  .chip-v { font-size: 15.5px; }
+}
+@media (max-width: 350px) {
+  .proofs { --n: 1; --peek: 84px; }
+  .chip-v { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
