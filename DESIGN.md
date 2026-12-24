@@ -22,9 +22,9 @@ colors:
   dark-muted: "#8B8B94"
   dark-subtle: "#7C7C86"
   dark-accent: "#8EA6FF"
-  dark-field-start: "#1C2766"
-  dark-field-mid: "#121733"
-  dark-field-end: "#0B0C16"
+  dark-field-start: "#131A42"
+  dark-field-mid: "#0C1024"
+  dark-field-end: "#08090F"
   dark-name-end: "#C3CCF5"
   dark-chip-muted: "#BCC2DD"
 typography:
@@ -116,8 +116,8 @@ components:
     backgroundColor: "#FFFFFF"
     textColor: "{colors.text}"
     rounded: "{rounded.chip}"
-    size: "268px x 112px"
-    padding: "15px 16px"
+    size: "268px (min) x 108px"
+    padding: "14px 16px"
 ---
 
 # Design System: Dohyun Kim Portfolio
@@ -126,7 +126,7 @@ Source of truth for the CSS: `src/index.css`. The CV (`/cv`) does not use this s
 
 ## Overview
 
-The page has one loud moment and then gets out of the way. The hero is a rounded blue field (inset 16px from the viewport) carrying the name, role, two actions and four proof chips with measured results. Everything after it is a calm document: a 160px label rail on the left with the section name, a 680px reading column on the right. Proof over adjectives: the chips and the project highlights carry real figures from `src/data/content.ts`.
+The page has one loud moment and then gets out of the way. The hero is a rounded blue field (inset 16px from the viewport) carrying the name, role, three actions and five proof cards with key results that can be picked up and thrown. Everything after it is a calm document: a 160px label rail on the left with the section name, a 680px reading column on the right. Proof over adjectives: the cards and the project highlights carry real results from `src/data/content.ts`.
 
 ## Colors
 
@@ -145,12 +145,14 @@ All colors are CSS custom properties on `:root`, redefined under `:root[saved-th
 Contrast rules (checked in both themes):
 - `--subtle` is for text on `--bg` only. Over the hovered row tint and spotlight it steps up to `--muted` so it stays above 4.5:1.
 - `--on-field-muted` is white at .92, not lower: the bar's links sit on the hero glow, where .86 drops to 4.3:1.
+- `--bar-veil` follows the top of the field in each theme (dark: `rgb(16 21 52 / .95)`).
+- `--chip-track` is the empty part of a race bar: text at 10% in light, white at 14% in dark.
 - Dark chips use `--chip-muted: #BCC2DD` and the dark accent so captions stay above 4.5:1 on the translucent chip.
 
 ### Gradient system
 
 One gradient language, expressed through tokens, so it reads the same in both themes:
-- **Field** (`--field-base`): 155deg linear, `#3449FF → #2F45FF → #2839E0` in light, `#1C2766 → #121733 → #0B0C16` in dark, with a radial glow (`--field-glow`) at 85% 12% and the grain on top.
+- **Field** (`--field-base`): 155deg linear, `#3449FF → #2F45FF → #2839E0` in light, `#131A42 → #0C1024 → #08090F` in dark, with a radial glow (`--field-glow`) at 85% 12% and the grain on top.
 - **Name**: the hero name is text-clipped from `--on-field` (40%) to `--name-end`.
 - **Hairlines**: lists (`.stats`, `.projects`, `.timeline`, `.skills`) start with a 1px line that runs accent → 40% accent mixed into border (38%) → border (78%).
 - **Washes**: `--tint` (row hover sweep, 90deg tint → transparent), `--spot` (pointer spotlight, 260px radial), `--wash-a` / `--wash-b` (two soft radials behind About where the field hands off to the page).
@@ -163,7 +165,7 @@ Pretendard Variable (dynamic subset from jsDelivr), `word-break: keep-all` for K
 ## Layout
 
 - Frame: 1120px max plus 24px gutters (20px under 720px).
-- Hero: min-height `min(100svh - 32px, 860px)`, copy left, chips right in a 520px column (440px under 1100px). Chips sit on a 2-column, 4-row zigzag. Under 900px the chips become a 2×2 grid that uses subgrid so label, figure and caption rows align across each pair.
+- Hero: min-height `min(100svh - 32px, 860px)`, copy left, chips right in a 520px column (440px under 1100px). The five cards sit on a 2-column, 5-row zigzag tall enough (5 × 108px + 40px) that no two rows overlap, so a card may grow wider than 268px (236px under 1100px) when its words need it. Under 900px they become a 2×2 grid plus a full-width last card; subgrid aligns label, figure and caption rows across each pair. "Before →" and the result each wrap as a whole.
 - Body rows: `grid-template-columns: 160px minmax(0, 680px)` with a 64px gap (120px / 40px under 960px; one column under 800px). Sections are 96px apart (64px under 720px).
 - The top bar is fixed: transparent with white text over the field, then a blurred bar (`--bg` at 88%, `saturate(1.4) blur(10px)`, hairline bottom) once the field's bottom edge passes under it. The section nav hides under 800px; the KO/EN switch and theme toggle stay.
 
@@ -174,9 +176,11 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 | Effect | Timing | Where |
 |---|---|---|
 | Hero copy rises in | 600ms, 120ms + i×80ms stagger | `.hero-copy > *` |
-| Chips pop in, then drift | 500ms at 700ms + i×120ms; drift 23–31s loops of ≤6px | `.chip` |
+| Cards pop in | 500ms at 700ms + i×120ms | `.proofs li` |
+| Cards drift at home | 11.5–15.5s loops of ≤3.5px / 5px, 30% of that under 900px | `physics.ts` |
+| Cards are thrown | release velocity over the last 80ms (≤3200px/s), 0.7 bounce off the field's edges and each other, tilt ≤9°, spring home 1.5s after resting | `physics.ts`, `cards.ts` |
+| Speed race | two bars in real seconds on hover, keyboard focus or touch; only cards with `race` | `cards.ts` |
 | Chip figures count up | 600ms ease-out cubic, starting 800ms + i×120ms | `Hero.tsx` |
-| Pointer parallax | ≤8px per chip, depth 1 / .55 / .8 / .45, desktop >900px only | `Hero.tsx` |
 | Hero eases out on scroll | opacity → .35, -40px, scroll-driven `view()` timeline | `.hero-body` |
 | Reveal on scroll | 600ms fade + 12px rise, 70ms stagger capped at 6 | `motion.ts` |
 | Hairline draw | `background-size` 0 → 100% over 900ms | `[data-line]` |
@@ -188,13 +192,15 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 
 Rules:
 - Content never depends on motion to appear. Hidden reveal states are armed by script after render (`data-reveal`, `data-line`); without the script, or with reduced motion, everything is visible.
-- Pointer effects (parallax, spotlight, magnetic pull) run only on fine pointers.
-- `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition.
+- Pointer effects (spotlight, magnetic pull) run only on fine pointers. Throwing works with touch too; `touch-action: pan-y` leaves vertical swipes to the page.
+- Card positions live outside React: the `li` holds the layout and the pop-in, `cards.ts` writes the transform of the `.chip` inside it. The loop stops while the hero is off screen.
+- `.hero` clips with `overflow: clip`; `hidden` would make it the scroller of the `view()` timeline and freeze the scroll-out.
+- `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition. Cards stay still, a race shows its final values at once, and links still work.
 
 ## Components
 
 - **Top bar** (`Nav.tsx`): brand, section links with a gradient underline for the current section (IntersectionObserver), KO/EN as two `aria-pressed` buttons, a theme button.
-- **Hero** (`Hero.tsx`): eyebrow, name (`h1`), role, sub line, white primary button and ghost button, proof chip list (`proofs` in `content.ts`).
+- **Hero** (`Hero.tsx`): eyebrow, name (`h1`), role, sub line, two white buttons and a ghost button, proof card list (`proofs` in `content.ts`). Each card links to its project row (`#project-…`) and opens it; moving it 6px or more, or catching it in flight, is not a click.
 - **Section** (`Section.tsx`): one body row, `h2` in the rail and content in the column.
 - **About**: two paragraphs with bold marks and three stats.
 - **Projects**: a list of native `<details>`; summary shows title, org, note and tags with a plus icon; the body shows the summary, highlights with figures, and the link.
@@ -217,7 +223,7 @@ The CV is a plain document to submit. It uses its own Tailwind stylesheet (`src/
 Do:
 - Add new colors as tokens with a light and a dark value, and check 4.5:1 for text in both.
 - Put every visible string in `src/data/content.ts` with both languages.
-- Keep figures traceable to a project highlight.
+- Keep figures traceable to a project highlight, or to the project owner (Ziggle's 10 s average).
 
 Don't:
 - Add a second loud surface; the field is the only one.
