@@ -126,7 +126,7 @@ Source of truth for the CSS: `src/index.css`. The CV (`/cv`) does not use this s
 
 ## Overview
 
-The page has one loud moment and then gets out of the way. The hero is a rounded blue field (inset 16px from the viewport) carrying the name, role, three actions and five proof cards with key results that can be picked up and thrown. Everything after it is a calm document: a 160px label rail on the left with the section name, a 680px reading column on the right. Proof over adjectives: the cards and the project highlights carry real results from `src/data/content.ts`.
+The page has one loud moment and then gets out of the way. The hero is a rounded blue field (inset 16px from the viewport) carrying the name, role, three actions and five proof cards with key results that can be picked up and thrown (a self-moving carousel on narrow screens). Everything after it is a calm document: a 160px label rail on the left with the section name, a 680px reading column on the right. Proof over adjectives: the cards and the project highlights carry real results from `src/data/content.ts`.
 
 ## Colors
 
@@ -165,7 +165,7 @@ Pretendard Variable (dynamic subset from jsDelivr), `word-break: keep-all` for K
 ## Layout
 
 - Frame: 1120px max plus 24px gutters (20px under 720px).
-- Hero: min-height `min(100svh - 32px, 860px)`, copy left, chips right in a 520px column (440px under 1100px). The five cards sit on a 2-column, 5-row zigzag tall enough (5 × 108px + 40px) that no two rows overlap, so a card may grow wider than 268px (236px under 1100px) when its words need it. Under 900px they become a 2×2 grid plus a full-width last card; subgrid aligns label, figure and caption rows across each pair. "Before →" and the result each wrap as a whole.
+- Hero: min-height `min(100svh - 32px, 860px)`, copy left, chips right in a 520px column (440px under 1100px). The five cards sit on a 2-column, 5-row zigzag tall enough (5 × 108px + 40px) that no two rows overlap, so a card may grow wider than 268px (236px under 1100px) when its words need it. At 900px and below they become one scroll-snap row that bleeds to the field's edge: 3 whole cards and a 32px peek of the next, 2 at 720px and below (24px peek on phones), 1 with an 84px peek at 350px and below, with position dots under it. Subgrid aligns label, figure and caption rows, so all cards share one height; figures are 18px there, 17px on phones, 15.5px at 351–380px. "Before →" and the result each wrap as a whole.
 - Body rows: `grid-template-columns: 160px minmax(0, 680px)` with a 64px gap (120px / 40px under 960px; one column under 800px). Sections are 96px apart (64px under 720px).
 - The top bar is fixed: transparent with white text over the field, then a blurred bar (`--bg` at 88%, `saturate(1.4) blur(10px)`, hairline bottom) once the field's bottom edge passes under it. The section nav hides under 800px; the KO/EN switch and theme toggle stay.
 
@@ -177,9 +177,10 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 |---|---|---|
 | Hero copy rises in | 600ms, 120ms + i×80ms stagger | `.hero-copy > *` |
 | Cards pop in | 500ms at 700ms + i×120ms | `.proofs li` |
-| Cards drift at home | 11.5–15.5s loops of ≤3.5px / 5px, 30% of that under 900px | `physics.ts` |
-| Cards are thrown | release velocity over the last 80ms (≤3200px/s), 0.7 bounce off the field's edges and each other, tilt ≤9°, spring home 1.5s after resting | `physics.ts`, `cards.ts` |
-| Speed race | two bars in real seconds on hover, keyboard focus or touch; only cards with `race` | `cards.ts` |
+| Cards drift at home | 11.5–15.5s loops of ≤3.5px / 5px, >900px only | `physics.ts` |
+| Cards are thrown | >900px only; release velocity over the last 80ms (≤3200px/s), 0.7 bounce off the field's edges and each other, tilt ≤9°, spring home 1.5s after resting | `physics.ts`, `cards.ts` |
+| Carousel | ≤900px only; one card every 4s by smooth scroll, back to the first after the last; stops for good on touch, wheel or focus inside, pauses off screen or in a hidden tab | `carousel.ts` |
+| Speed race | two bars in real seconds on hover, keyboard focus or touch; only cards with `race`. In the carousel each plays once when its card is first fully visible, and replays on a 250ms press. The note is back 1.5s after the slow bar ends | `race.ts` |
 | Chip figures count up | 600ms ease-out cubic, starting 800ms + i×120ms | `Hero.tsx` |
 | Hero eases out on scroll | opacity → .35, -40px, scroll-driven `view()` timeline | `.hero-body` |
 | Reveal on scroll | 600ms fade + 12px rise, 70ms stagger capped at 6 | `motion.ts` |
@@ -192,15 +193,16 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 
 Rules:
 - Content never depends on motion to appear. Hidden reveal states are armed by script after render (`data-reveal`, `data-line`); without the script, or with reduced motion, everything is visible.
-- Pointer effects (spotlight, magnetic pull) run only on fine pointers. Throwing works with touch too; `touch-action: pan-y pinch-zoom` leaves vertical swipes and zooming to the page.
-- Card positions live outside React: the `li` holds the layout and the pop-in, `cards.ts` writes the transform of the `.chip` inside it. The loop stops while the hero is off screen.
+- Pointer effects (spotlight, magnetic pull) run only on fine pointers. Throwing works with touch too (tablets over 900px); `touch-action: pan-y pinch-zoom` leaves vertical swipes and zooming to the page.
+- Card positions live outside React: the `li` holds the layout and the pop-in, `cards.ts` writes the transform of the `.chip` inside it. The loop stops while the hero is off screen. Crossing 900px tears one mode down and starts the other, so the carousel never carries a transform.
+- The carousel scrolls with `scrollTo` on the row; `scrollIntoView` could move the page. There is one dot per reachable position, because the last cards share the end of the row.
 - `.hero` clips with `overflow: clip`; `hidden` would make it the scroller of the `view()` timeline and freeze the scroll-out.
-- `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition. Cards stay still, a race shows its final values at once, and links still work.
+- `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition. Cards stay still, the carousel only moves by hand, a race shows its final values at once, and links still work.
 
 ## Components
 
 - **Top bar** (`Nav.tsx`): brand, section links with a gradient underline for the current section (IntersectionObserver), KO/EN as two `aria-pressed` buttons, a theme button.
-- **Hero** (`Hero.tsx`): eyebrow, name (`h1`), role, sub line, two white buttons and a ghost button, proof card list (`proofs` in `content.ts`). Each card links to its project row (`#project-…`) and opens it; moving it 6px or more, or catching it in flight, is not a click.
+- **Hero** (`Hero.tsx`): eyebrow, name (`h1`), role, sub line, two white buttons and a ghost button, proof card list (`proofs` in `content.ts`) with decorative carousel dots. Each card links to its project row (`#project-…`) and opens it; moving it 6px or more, or catching it in flight, is not a click.
 - **Section** (`Section.tsx`): one body row, `h2` in the rail and content in the column.
 - **About**: two paragraphs with bold marks and three stats.
 - **Projects**: a list of native `<details>`; summary shows title, org, note and tags with a plus icon; the body shows the summary, highlights with figures, and the link.
