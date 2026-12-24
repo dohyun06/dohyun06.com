@@ -132,7 +132,7 @@ b, strong { font-weight: 600; color: var(--text); }
   min-height: min(calc(100svh - var(--shell) * 2), 860px);
   padding-top: var(--bar);
   display: flex; flex-direction: column;
-  overflow: hidden;
+  overflow: clip; /* hidden would make this the scroller of .hero-body's view() timeline and freeze it */
 }
 .hero :focus-visible { outline-color: #fff; }
 .hero-body {
