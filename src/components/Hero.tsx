@@ -87,7 +87,7 @@ export default function Hero() {
           <ul ref={list} className="proofs" aria-label={t(ui.hero.proofs, lang)}>
             {proofs.map((p, i) => <Chip key={i} proof={p} i={i} />)}
           </ul>
-          <div className="dots" aria-hidden="true">{proofs.map((_, i) => <i key={i} />)}</div>
+          <div className="proof-dots" aria-hidden="true">{proofs.map((_, i) => <i key={i} />)}</div>
         </div>
       </div>
     </div>

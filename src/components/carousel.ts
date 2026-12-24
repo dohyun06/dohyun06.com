@@ -32,6 +32,7 @@ export function carousel(row: Row, signal: AbortSignal) {
     if (calm || row.touched || !onScreen || document.hidden || signal.aborted) return;
     timer = setInterval(() => ul.scrollTo({ left: stops[(at() + 1) % stops.length], behavior: "smooth" }), STEP);
   };
+  if (ul.contains(document.activeElement)) row.touched = true;
   const touch = () => { row.touched = true; run(); };
   for (const type of ["pointerdown", "wheel", "focusin"]) ul.addEventListener(type, touch, { signal, passive: true });
   ul.addEventListener("scroll", mark, { signal, passive: true });

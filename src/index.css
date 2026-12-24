@@ -206,7 +206,7 @@ b, strong { font-weight: 600; color: var(--text); }
 /* The second runner is the fast one. */
 .race > :nth-child(n + 4) { color: var(--chip-accent); font-weight: 700; }
 .race > :nth-child(n + 4) b { background: var(--chip-accent); }
-.dots { display: none; }
+.proof-dots { display: none; }
 @keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 /* Hand-off to the page: the field's contents ease back as the card scrolls out under the bar. */
 @media (prefers-reduced-motion: no-preference) {
@@ -373,10 +373,10 @@ footer a:hover { color: var(--accent); }
   /* Subgrid keeps label, figure and caption rows aligned across the cards. */
   .proofs li { position: relative; inset: auto; min-width: 0; height: auto; grid-row: 1 / -1; grid-template-rows: subgrid; scroll-snap-align: start; }
   .chip { grid-row: 1 / -1; grid-template-rows: subgrid; will-change: auto; cursor: pointer; touch-action: auto; }
-  .dots { display: flex; justify-content: center; gap: 6px; }
-  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-field); opacity: .35; transition: opacity 250ms var(--ease); }
-  .dots i.on { opacity: 1; }
-  .dots i[hidden] { display: none; }
+  .proof-dots { display: flex; justify-content: center; gap: 6px; }
+  .proof-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--on-field); opacity: .35; transition: opacity 250ms var(--ease); }
+  .proof-dots i.on { opacity: 1; }
+  .proof-dots i[hidden] { display: none; }
   .chip-v { font-size: 18px; white-space: normal; align-self: end; }
   .chip-n { white-space: normal; align-self: start; }
 }
