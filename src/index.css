@@ -7,7 +7,7 @@
   --tint: rgb(47 69 255 / .06); --spot: rgb(47 69 255 / .13);
   --wash-a: rgb(47 69 255 / .20); --wash-b: rgb(56 130 255 / .15);
   --bar-veil: rgb(44 62 240 / .95);
-  --field-glow: rgb(255 255 255 / .12);
+  --field-glow: rgb(255 255 255 / .12); --field-dot: rgb(255 255 255 / .82);
   --field-base: linear-gradient(155deg, #3449FF 0%, #2F45FF 50%, #2839E0 100%);
   --name-end: #E6E9FF;
   --on-field: #FFFFFF; --on-field-muted: rgb(255 255 255 / .92);  /* .92, not .86: bar links sit on the glow, where .86 drops to 4.3:1. */
@@ -29,7 +29,7 @@
   --ink-end: #A9A9B3;
   --tint: rgb(142 166 255 / .05); --spot: rgb(142 166 255 / .09);
   --wash-a: rgb(124 156 255 / .10); --wash-b: rgb(180 190 220 / .04);
-  --field-glow: rgb(142 166 255 / .16);
+  --field-glow: rgb(142 166 255 / .16); --field-dot: rgb(142 166 255 / .7);
   --field-base: linear-gradient(155deg, #131A42 0%, #0C1024 55%, #08090F 100%);
   --bar-veil: rgb(16 21 52 / .95);
   --name-end: #C3CCF5;
@@ -137,6 +137,9 @@ b, strong { font-weight: 600; color: var(--text); }
   overflow: clip; /* hidden would make this the scroller of .hero-body's view() timeline and freeze it */
 }
 .hero :focus-visible { outline-color: #fff; }
+.terrain { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: terrainIn 1200ms var(--ease) backwards; }
+@keyframes terrainIn { from { opacity: 0; } }
+@media print { .terrain { display: none; } }
 .hero-body {
   flex: 1; width: 100%;
   display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 32px;
@@ -211,8 +214,12 @@ b, strong { font-weight: 600; color: var(--text); }
 /* Hand-off to the page: the field's contents ease back as the card scrolls out under the bar. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .hero-body { animation: heroOut linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; }
-    @keyframes heroOut { to { opacity: .35; transform: translateY(-40px); } }
+    .hero-body { view-timeline: --hero-out; }
+    .hero-body, .hero-copy, .chip, .proof-dots { animation: heroOut linear both; animation-timeline: --hero-out; animation-range: exit 0% exit 80%; }
+    /* Fading the body itself would cut the cards' backdrop blur off from the terrain. */
+    .hero-copy, .chip, .proof-dots { animation-name: heroFade; }
+    @keyframes heroOut { to { transform: translateY(-40px); } }
+    @keyframes heroFade { to { opacity: .35; } }
   }
 }
 
@@ -359,6 +366,7 @@ footer a:hover { color: var(--accent); }
 }
 @media (max-width: 900px) {
   .hero { min-height: 0; }
+  .terrain { opacity: .7; }
   .hero-body { grid-template-columns: minmax(0, 1fr); padding-top: 40px; padding-bottom: 20px; gap: 0; align-items: start; }
   /* Carousel: --n whole cards. It bleeds to the field's edge, and the gap equals the gutter so the next card stays just out of sight. The block padding leaves room for shadow and focus ring. */
   .proofs {

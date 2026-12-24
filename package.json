@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --test src/rich.test.ts src/physics.test.ts"
+    "test": "node --test src/rich.test.ts src/physics.test.ts src/relief.test.ts"
   },
   "dependencies": {
     "react": "^19.1.0",

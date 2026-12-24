@@ -152,7 +152,7 @@ Contrast rules (checked in both themes):
 ### Gradient system
 
 One gradient language, expressed through tokens, so it reads the same in both themes:
-- **Field** (`--field-base`): 155deg linear, `#3449FF → #2F45FF → #2839E0` in light, `#131A42 → #0C1024 → #08090F` in dark, with a radial glow (`--field-glow`) at 85% 12% and the grain on top.
+- **Field** (`--field-base`): 155deg linear, `#3449FF → #2F45FF → #2839E0` in light, `#131A42 → #0C1024 → #08090F` in dark, with a radial glow (`--field-glow`) at 85% 12% and the grain on top. The terrain's dots are `--field-dot`: white at .82 in light, `#8EA6FF` at .7 in dark.
 - **Name**: the hero name is text-clipped from `--on-field` (40%) to `--name-end`.
 - **Hairlines**: lists (`.stats`, `.projects`, `.timeline`, `.skills`) start with a 1px line that runs accent → 40% accent mixed into border (38%) → border (78%).
 - **Washes**: `--tint` (row hover sweep, 90deg tint → transparent), `--spot` (pointer spotlight, 260px radial), `--wash-a` / `--wash-b` (two soft radials behind About where the field hands off to the page).
@@ -175,6 +175,7 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 
 | Effect | Timing | Where |
 |---|---|---|
+| Dot terrain | rolling waves (.15 / .19 / .24 rad/s) behind the hero, 1200ms fade-in, a 40px hill under a mouse; faint behind the copy; 72×31 dots, 44×24 at 70% opacity at 900px and below | `relief.ts`, `terrain.ts` |
 | Hero copy rises in | 600ms, 120ms + i×80ms stagger | `.hero-copy > *` |
 | Cards pop in | 500ms at 700ms + i×120ms | `.proofs li` |
 | Cards drift at home | 11.5–15.5s loops of ≤3.5px / 5px, >900px only | `physics.ts` |
@@ -182,7 +183,7 @@ Easing is one curve everywhere: `--ease: cubic-bezier(.2, .8, .2, 1)`.
 | Carousel | ≤900px only; one card every 4s by smooth scroll, back to the first after the last; stops for good on a sideways swipe or wheel, a tap or focus inside; pauses under a finger, off screen or in a hidden tab | `carousel.ts` |
 | Speed race | two bars in real seconds on hover, keyboard focus or touch; only cards with `race`. In the carousel each plays once when its card is first fully visible, and replays on a 250ms press. The note is back 1.5s after the slow bar ends | `race.ts` |
 | Chip figures count up | 600ms ease-out cubic, starting 800ms + i×120ms | `Hero.tsx` |
-| Hero eases out on scroll | opacity → .35, -40px, scroll-driven `view()` timeline | `.hero-body` |
+| Hero eases out on scroll | opacity → .35, -40px, scroll-driven `view()` timeline | `.hero-body` moves; `.hero-copy`, `.chip`, `.proof-dots` fade |
 | Reveal on scroll | 600ms fade + 12px rise, 70ms stagger capped at 6 | `motion.ts` |
 | Hairline draw | `background-size` 0 → 100% over 900ms | `[data-line]` |
 | Row hover | tint sweep 450ms, title nudges 2px, plus rotates 90deg | `.project summary` |
@@ -196,8 +197,9 @@ Rules:
 - Pointer effects (spotlight, magnetic pull) run only on fine pointers. Throwing works with touch too (tablets over 900px); `touch-action: pan-y pinch-zoom` leaves vertical swipes and zooming to the page.
 - Card positions live outside React: the `li` holds the layout and the pop-in, `cards.ts` writes the transform of the `.chip` inside it. The loop stops while the hero is off screen. Crossing 900px tears one mode down and starts the other, so the carousel never carries a transform.
 - The carousel scrolls with `scrollTo` on the row; `scrollIntoView` could move the page. There is one dot per reachable position, because the last cards share the end of the row.
+- The fade sits on the hero's parts, not on `.hero-body`: opacity there would cut the cards' `backdrop-filter` off from the terrain, and dots would show through the dark cards' text.
 - `.hero` clips with `overflow: clip`; `hidden` would make it the scroller of the `view()` timeline and freeze the scroll-out.
-- `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition. Cards stay still, the carousel only moves by hand, a race shows its final values at once, and links still work.
+- `prefers-reduced-motion: reduce` turns off every animation and transition, skips the count-ups and the view transition. The terrain is one static frame, cards stay still, the carousel only moves by hand, a race shows its final values at once, and links still work.
 
 ## Components
 

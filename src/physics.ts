@@ -37,7 +37,7 @@ export const newBody = (i: number): Body => ({
 
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 export const speed = (c: Body) => Math.hypot(c.vx, c.vy);
-const ease = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
+export const ease = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 
 /** Folds the idle drift into the position so nothing jumps when a card leaves home. */
 export function wake(c: Body, mode: Body["mode"]) {

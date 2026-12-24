@@ -4,6 +4,7 @@ import { projectId, proofs, ui, type Proof } from "../data/content";
 import { scaleNumbers } from "../rich";
 import { useCards } from "./cards";
 import { calm, useTween } from "./motion";
+import { useTerrain } from "./terrain";
 
 /** Brand marks for the outbound profile buttons; the logo already says the link leaves the site. */
 export function GitHubMark() {
@@ -67,11 +68,14 @@ function Chip({ proof, i }: { proof: Proof; i: number }) {
 export default function Hero() {
   const { lang } = useLang();
   const list = useRef<HTMLUListElement>(null);
+  const terrain = useRef<HTMLCanvasElement>(null);
   useCards(list);
+  useTerrain(terrain);
 
   return (
     <div className="hero-shell" id="top">
       <div className="hero" id="hero">
+        <canvas ref={terrain} className="terrain" aria-hidden="true" />
         <div className="hero-body frame">
           <div className="hero-copy">
             <p className="hero-eyebrow" style={{ "--i": 0 } as CSSProperties}>{t(ui.hero.eyebrow, lang)}</p>
